@@ -21,8 +21,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
 
 
 header('Content-Type: application/json; charset=utf-8');
+// Dane sesji i konta nie mogą być buforowane w przeglądarce ani pośrednikach.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('X-Content-Type-Options: nosniff');
 
-if (!isset($_SESSION['user']['id'])) {
+// Odrzucamy brak sesji i niepoprawny format tożsamości przed jakimkolwiek odczytem danych.
+$sessionUser = $_SESSION['user'] ?? null;
+if (!is_array($sessionUser) || empty($sessionUser['id']) || empty($sessionUser['tenant_id'])) {
     http_response_code(401);
     echo json_encode([
         'success' => false,
@@ -31,8 +36,19 @@ if (!isset($_SESSION['user']['id'])) {
     exit;
 }
 
-$userId = (string) ($_SESSION['user']['id'] ?? '');
-$tenantId = (string) ($_SESSION['user']['tenant_id'] ?? '');
+$userId = (string) ($sessionUser['id'] ?? '');
+$tenantId = (string) ($sessionUser['tenant_id'] ?? '');
+
+// Rola z sesji jest wyłącznie wstępnym filtrem; ostatecznie sprawdzamy ją w bazie.
+$sessionRole = $sessionUser['role'] ?? null;
+if (!is_string($sessionRole) || !in_array(strtolower(trim($sessionRole)), ['admin', 'administrator'], true)) {
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Brak uprawnień administratora'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 $supabaseUrl = rtrim((string) getenv('SUPABASE_URL'), '/');
 $supabaseKey = (string) (getenv('SUPABASE_SERVICE_ROLE_KEY') ?: getenv('SUPABASE_KEY') ?: '');
@@ -65,22 +81,10 @@ if (!session_tenant_matches_current_host($supabaseUrl, $supabaseKey, $schema)) {
     exit;
 }
 
-$planContext = plan_features_get_context('');
-
-try {
-    $resolvedPlanContext = plan_features_get_context($tenantId);
-
-    if (is_array($resolvedPlanContext)) {
-        $planContext = $resolvedPlanContext;
-    }
-} catch (Throwable $e) {
-    $planContext = plan_features_get_context('');
-}
-
 $headers = supabaseHeaders($supabaseKey, $schema);
 
 $userUrl = $supabaseUrl
-    . '/rest/v1/users?select=email,role'
+    . '/rest/v1/users?select=email,role,is_active'
     . '&id=eq.' . rawurlencode($userId)
     . '&tenant_id=eq.' . rawurlencode($tenantId)
     . '&limit=1';
@@ -97,33 +101,85 @@ $userHttpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $userCurlError = curl_error($ch);
 curl_close($ch);
 
-if ($userCurlError) {
-    http_response_code(500);
+// Błąd transportu lub PostgREST nie jest dowodem dezaktywacji konta: odmowa bez niszczenia sesji.
+if ($userResponse === false || $userCurlError !== '' || (int) $userHttpCode !== 200) {
+    http_response_code(502);
     echo json_encode([
         'success' => false,
-        'error' => 'Błąd połączenia z Supabase',
+        'error' => 'Usługa chwilowo niedostępna.'
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-if ($userHttpCode !== 200) {
-    http_response_code($userHttpCode ?: 500);
+// Zachowujemy typy JSON: rekord użytkownika musi być obiektem, a nie zagnieżdżoną listą.
+// json_decode bez trybu asocjacyjnego odróżnia {} od [], co chroni sesję przy wadliwej odpowiedzi.
+$userData = json_decode((string) $userResponse);
+if (!is_array($userData)) {
+    http_response_code(502);
     echo json_encode([
         'success' => false,
-        'error' => 'Błąd Supabase przy pobieraniu użytkownika',
+        'error' => 'Usługa chwilowo niedostępna.'
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$userData = json_decode((string) $userResponse, true);
-
-if (!is_array($userData) || empty($userData[0])) {
-    http_response_code(404);
+// Brak użytkownika w zweryfikowanej odpowiedzi unieważnia historyczną sesję.
+if (count($userData) === 0) {
+    clear_secure_session();
+    http_response_code(401);
     echo json_encode([
         'success' => false,
-        'error' => 'Nie znaleziono użytkownika'
+        'error' => 'Niezalogowany'
     ], JSON_UNESCAPED_UNICODE);
     exit;
+}
+
+// Odrzucamy nieprawidłową liczność i elementy listowe; błąd upstream nie unieważnia sesji.
+if (count($userData) !== 1 || !($userData[0] instanceof stdClass)) {
+    http_response_code(502);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Usługa chwilowo niedostępna.'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Dopiero po sprawdzeniu typu obiektu konwertujemy pola rekordu do tablicy asocjacyjnej.
+$user = (array) $userData[0];
+
+// Brak boolean true oznacza konto nieaktywne; sesja nie może zachować dostępu do planu i brandingu.
+if (($user['is_active'] ?? null) !== true) {
+    clear_secure_session();
+    http_response_code(401);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Niezalogowany'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Sesja nie zastępuje uprawnienia w bazie; rolę weryfikujemy ponownie przed odczytem planu.
+$dbRole = $user['role'] ?? null;
+if (!is_string($dbRole) || !in_array(strtolower(trim($dbRole)), ['admin', 'administrator'], true)) {
+    clear_secure_session();
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Brak uprawnień administratora'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Plan i jego cache odczytujemy dopiero po potwierdzeniu aktywnego administratora właściwego tenanta.
+$planContext = plan_features_get_context('');
+try {
+    $resolvedPlanContext = plan_features_get_context($tenantId);
+    if (is_array($resolvedPlanContext)) {
+        $planContext = $resolvedPlanContext;
+    }
+} catch (Throwable $e) {
+    // Zachowujemy dotychczasowy fallback do planu domyślnego; ryzyko F3 wymaga osobnego audytu i naprawy.
+    $planContext = plan_features_get_context('');
 }
 
 $brandingUrl = $supabaseUrl
@@ -173,7 +229,11 @@ if (is_array($branding)) {
 
 $payload = [
     'success' => true,
-    'user' => $userData[0],
+    // Zwracamy wyłącznie dotychczasowe pola publicznego kontraktu użytkownika.
+    'user' => [
+        'email' => (string) ($user['email'] ?? ''),
+        'role' => (string) ($user['role'] ?? ''),
+    ],
     'branding' => $branding,
     'public_identity' => public_response_identity(is_array($branding) ? $branding : null),
     'plan_context' => $planContext
