@@ -531,6 +531,82 @@ function plan_features_access_state(array $subscription): array
     ];
 }
 
+// Odróżnia listę rekordów [] / [{...}] od obiektu {} i innych kształtów JSON.
+function plan_features_raw_record_list(array $result): ?array
+{
+    $raw = $result['raw'] ?? null;
+
+    if (!is_string($raw)) {
+        return null;
+    }
+
+    $decoded = json_decode($raw);
+
+    if (!is_array($decoded)) {
+        return null;
+    }
+
+    foreach ($decoded as $row) {
+        if (!($row instanceof stdClass)) {
+            return null;
+        }
+    }
+
+    return $decoded;
+}
+
+// Zwraca stan nieznanego planu bez ujawniania technicznych szczegółów odczytu.
+function plan_features_subscription_unavailable(string $reason, array $result = []): array
+{
+    plan_features_temporary_error_flag(true);
+    plan_features_log('subscription_unavailable', [
+        'reason' => $reason,
+        'http_code' => $result['http_code'] ?? null,
+    ]);
+
+    return array_merge(plan_features_default_subscription(), [
+        'source' => 'temporary_error',
+        'temporary_error' => true,
+    ]);
+}
+
+// Waliduje pełny rekord subskrypcji. tenant_id to TEXT, więc jego porównanie musi być dokładne.
+function plan_features_subscription_row_valid(?array $row, string $tenantId): bool
+{
+    if (!is_array($row)) {
+        return false;
+    }
+
+    foreach (['tenant_id', 'plan_code', 'status', 'current_period_end', 'grace_period_days'] as $field) {
+        if (!array_key_exists($field, $row)) {
+            return false;
+        }
+    }
+
+    if (
+        !is_string($row['tenant_id'])
+        || $row['tenant_id'] !== $tenantId
+        || !is_string($row['plan_code'])
+        || !in_array($row['plan_code'], ['free', 'pro', 'vip', 'business'], true)
+        || !is_string($row['status'])
+        || !in_array($row['status'], ['trial', 'active', 'payment_due', 'overdue', 'suspended', 'cancelled'], true)
+        || ($row['grace_period_days'] !== null && (!is_int($row['grace_period_days']) || $row['grace_period_days'] < 0))
+    ) {
+        return false;
+    }
+
+    if ($row['current_period_end'] !== null) {
+        if (!is_string($row['current_period_end']) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $row['current_period_end'], $m)) {
+            return false;
+        }
+        if (!checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 function plan_features_get_subscription_from_config(
     string $tenantId,
     array $config,
@@ -544,7 +620,7 @@ function plan_features_get_subscription_from_config(
     }
 
     if ($config['supabase_url'] === '' || $config['supabase_key'] === '') {
-        return plan_features_default_subscription();
+        return plan_features_subscription_unavailable('config_missing');
     }
 
     $url = $config['supabase_url']
@@ -562,20 +638,23 @@ function plan_features_get_subscription_from_config(
         $diagnosticLogger
     );
 
-    if (!empty($result['temporary'])) {
-        plan_features_temporary_error_flag(true);
+    $rows = !empty($result['ok']) ? plan_features_raw_record_list($result) : null;
 
-        return array_merge(plan_features_default_subscription(), [
-            'source' => 'temporary_error',
-            'temporary_error' => true,
-        ]);
+    // Tylko pusta lista oznacza brak subskrypcji; 4xx, 5xx, timeout i zły kształt to stan nieznany.
+    if (!empty($result['temporary']) || $rows === null || count($rows) > 1) {
+        return plan_features_subscription_unavailable(!empty($result['ok']) ? 'invalid_shape' : 'read_failed', $result);
     }
 
-    if (!$result['ok'] || !is_array($result['data'] ?? null) || empty($result['data'][0]) || !is_array($result['data'][0])) {
+    if ($rows === []) {
         return plan_features_default_subscription();
     }
 
-    $subscription = $result['data'][0];
+    $subscription = $result['data'][0] ?? null;
+
+    if (!plan_features_subscription_row_valid($subscription, $tenantId)) {
+        return plan_features_subscription_unavailable('invalid_row', $result);
+    }
+
     $planCode = plan_features_normalize_plan_code((string) ($subscription['plan_code'] ?? 'free'));
     $status = strtolower(trim((string) ($subscription['status'] ?? '')));
 
@@ -604,10 +683,14 @@ function plan_features_fetch_single(
     string $query,
     array $config,
     string $tenantId = '',
-    ?callable $diagnosticLogger = null
+    ?callable $diagnosticLogger = null,
+    ?string &$readState = null
 ): ?array
 {
+    $readState = 'error';
+
     if ($config['supabase_url'] === '' || $config['supabase_key'] === '') {
+        plan_features_temporary_error_flag(true);
         return null;
     }
 
@@ -621,21 +704,82 @@ function plan_features_fetch_single(
         $diagnosticLogger
     );
 
-    if (!empty($result['temporary'])) {
-        plan_features_temporary_error_flag(true);
-    }
+    $rows = !empty($result['ok']) ? plan_features_raw_record_list($result) : null;
 
-    if (!$result['ok'] || !is_array($result['data'] ?? null)) {
+    // Wyłącznie JSON [] oznacza brak rekordu; każdy inny wynik jest błędem odczytu.
+    if ($rows === null || count($rows) > 1 || !is_array($result['data'] ?? null)) {
+        plan_features_temporary_error_flag(true);
         plan_features_log('database_read_failed', [
             'table' => $table,
             'http_code' => $result['http_code'] ?? null,
             'has_error' => !empty($result['error']),
+            'reason' => !empty($result['ok']) ? 'invalid_shape' : 'read_failed',
         ]);
 
         return null;
     }
 
+    if ($rows === []) {
+        $readState = 'absent';
+        return null;
+    }
+
+    $readState = 'present';
+
     return is_array($result['data'][0] ?? null) ? $result['data'][0] : null;
+}
+
+// Rekord override musi odpowiadać typom PROD: uuid, boolean, integer, text z CHECK.
+function plan_features_override_row_valid(?array $row, string $tenantId): bool
+{
+    $integerKeys = ['max_services', 'max_staff'];
+    $booleanKeys = [
+        'staff_enabled', 'payments_enabled', 'google_calendar_enabled', 'legal_documents_enabled',
+        'branding_enabled', 'custom_domain_enabled', 'sms_enabled', 'service_payments_enabled',
+        'reminders_enabled', 'reschedule_enabled',
+    ];
+
+    if (!is_array($row)) {
+        return false;
+    }
+
+    foreach (array_merge(['tenant_id', 'plan_code', 'is_active'], $integerKeys, $booleanKeys) as $key) {
+        if (!array_key_exists($key, $row)) {
+            return false;
+        }
+    }
+
+    if (
+        !is_string($row['tenant_id'])
+        || !is_string($tenantId)
+        || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iD', $row['tenant_id']) !== 1
+        || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iD', $tenantId) !== 1
+        || strtolower($row['tenant_id']) !== strtolower($tenantId)
+        || $row['is_active'] !== true
+    ) {
+        return false;
+    }
+
+    if ($row['plan_code'] !== null && (
+        !is_string($row['plan_code'])
+        || !in_array($row['plan_code'], ['free', 'pro', 'vip', 'business', 'biznes'], true)
+    )) {
+        return false;
+    }
+
+    foreach ($integerKeys as $key) {
+        if ($row[$key] !== null && (!is_int($row[$key]) || $row[$key] < 0)) {
+            return false;
+        }
+    }
+
+    foreach ($booleanKeys as $key) {
+        if ($row[$key] !== null && !is_bool($row[$key])) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 /**
@@ -667,6 +811,37 @@ function plan_features_global_limits_select(): string
  * Gdy cache nie jest wczytany, wykonuje bezpośrednio bezpieczny odczyt RPC.
  * Błąd katalogu nie powoduje przejścia na service_role.
  */
+// Sprawdza kompletność i rzeczywiste typy wiersza katalogu RPC przed użyciem uprawnień.
+function plan_features_catalog_row_valid(array $row, array $requiredFields): bool
+{
+    if (array_diff($requiredFields, array_keys($row)) !== []) {
+        return false;
+    }
+
+    if (!is_string($row['plan_code']) || !is_string($row['plan_name'])
+        || trim($row['plan_name']) === '' || !is_bool($row['is_active'])) {
+        return false;
+    }
+
+    foreach (['max_services', 'max_staff'] as $key) {
+        if ($row[$key] !== null && (!is_int($row[$key]) || $row[$key] < 0)) {
+            return false;
+        }
+    }
+
+    foreach ([
+        'staff_enabled', 'payments_enabled', 'google_calendar_enabled',
+        'legal_documents_enabled', 'branding_enabled', 'custom_domain_enabled',
+        'sms_enabled', 'service_payments_enabled', 'reminders_enabled', 'reschedule_enabled',
+    ] as $key) {
+        if ($row[$key] !== null && !is_bool($row[$key])) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 function plan_features_get_global_limits_dictionary(
     array $config,
     ?callable $diagnosticLogger = null
@@ -681,7 +856,7 @@ function plan_features_get_global_limits_dictionary(
 
     $requestKey = hash(
         'sha256',
-        $config['supabase_url'] . "\n" . ($config['schema'] ?? '') . "\nreadonly_catalog_v2"
+        $config['supabase_url'] . "\n" . ($config['schema'] ?? '') . "\nreadonly_catalog_v3"
     );
 
     if (isset($requestCache[$requestKey])) {
@@ -703,7 +878,7 @@ function plan_features_get_global_limits_dictionary(
         $cacheKey = booking_context_cache_key($stage, [
             'supabase_url' => $config['supabase_url'],
             'schema' => $config['schema'],
-            'version' => 2,
+            'version' => 3,
             'source' => 'readonly_rpc',
         ]);
         $cached = booking_context_cache_read($stage, $cacheKey);
@@ -741,7 +916,7 @@ function plan_features_get_global_limits_dictionary(
         $requiredFields = explode(',', plan_features_global_limits_select());
 
         foreach ($result['data'] as $row) {
-            if (!is_array($row) || array_diff($requiredFields, array_keys($row)) !== []) {
+            if (!is_array($row) || !plan_features_catalog_row_valid($row, $requiredFields)) {
                 plan_features_catalog_unavailable_flag(true);
                 plan_features_temporary_error_flag(true);
                 return null;
@@ -955,7 +1130,12 @@ function plan_features_get_context_from_database(
 {
     $tenantId = trim($tenantId);
 
-    if ($tenantId === '' || $config['supabase_url'] === '' || $config['supabase_key'] === '') {
+    if ($tenantId === '') {
+        return null;
+    }
+
+    if ($config['supabase_url'] === '' || $config['supabase_key'] === '') {
+        plan_features_temporary_error_flag(true);
         return null;
     }
 
@@ -988,17 +1168,31 @@ function plan_features_get_context_from_database(
         return null;
     }
 
+    $overrideState = 'not_applicable';
     $override = $hasProAccess
         ? plan_features_fetch_single(
             'tenant_plan_overrides',
-            'select=' . rawurlencode('plan_code,max_services,max_staff,staff_enabled,payments_enabled,google_calendar_enabled,legal_documents_enabled,branding_enabled,custom_domain_enabled,sms_enabled,service_payments_enabled,reminders_enabled,reschedule_enabled,is_active')
+            'select=' . rawurlencode('tenant_id,plan_code,max_services,max_staff,staff_enabled,payments_enabled,google_calendar_enabled,legal_documents_enabled,branding_enabled,custom_domain_enabled,sms_enabled,service_payments_enabled,reminders_enabled,reschedule_enabled,is_active')
                 . '&tenant_id=eq.' . rawurlencode($tenantId)
                 . '&is_active=eq.true',
             $config,
             $tenantId,
-            $diagnosticLogger
+            $diagnosticLogger,
+            $overrideState
         )
         : null;
+
+    // Płatny plan wymaga jednoznacznego odczytu override: [] albo poprawny rekord.
+    if ($hasProAccess && (
+        $overrideState === 'error'
+        || ($overrideState === 'present' && !plan_features_override_row_valid($override, $tenantId))
+    )) {
+        plan_features_temporary_error_flag(true);
+        plan_features_log('tenant_override_unavailable', [
+            'reason' => $overrideState === 'error' ? 'read_failed' : 'invalid_row',
+        ]);
+        return null;
+    }
 
     if (is_array($override) && $override['plan_code'] !== null && trim((string) $override['plan_code']) !== '') {
         $overridePlanCode = plan_features_normalize_plan_code((string) $override['plan_code']);
@@ -1067,7 +1261,7 @@ function plan_features_get_context(string $tenantId, ?callable $diagnosticLogger
             'tenant_id' => trim($tenantId),
             'supabase_url' => $config['supabase_url'],
             'schema' => $config['schema'],
-            'version' => 2,
+            'version' => 3,
             'global_catalog' => 'readonly_rpc',
         ]);
         $cachedContext = booking_context_cache_read('plan_context', $persistentCacheKey);
@@ -1110,6 +1304,19 @@ function plan_features_get_context(string $tenantId, ?callable $diagnosticLogger
         return $context;
     }
 
+    // Stan nieznany kończy się kontekstem błędu bez ponownego odczytu subskrypcji.
+    if (plan_features_temporary_error_flag() && !plan_features_catalog_unavailable_flag()) {
+        $context = plan_features_get_context_fallback(
+            $tenantId,
+            plan_features_default_subscription(),
+            $diagnosticLogger
+        );
+        $context['source'] = 'plan_unavailable';
+        $context['temporary_error'] = true;
+        $cache[$cacheKey] = $context;
+        return $context;
+    }
+
     // Błąd katalogu nie może uruchomić domyślnych uprawnień Pro/VIP/Business.
     if (plan_features_catalog_unavailable_flag()) {
         plan_features_log('catalog_unavailable_restricted_context', [
@@ -1133,7 +1340,8 @@ function plan_features_get_context(string $tenantId, ?callable $diagnosticLogger
 
     $context = plan_features_get_context_fallback($tenantId, null, $diagnosticLogger);
 
-    if (plan_features_temporary_error_flag()) {
+    // Płatny kontekst bez katalogu i override nie jest potwierdzony.
+    if (plan_features_temporary_error_flag() || !empty($context['has_pro_access'])) {
         $context['temporary_error'] = true;
     }
 
@@ -1173,9 +1381,47 @@ function tenant_has_feature(
     return !empty($features[$featureKey]);
 }
 
+// Zwraca enabled / disabled / unknown; unknown nie może oznaczać pominięcia ani braku wymogu.
+function tenant_feature_state(string $tenantId, string $featureKey, ?callable $diagnosticLogger = null): string
+{
+    $featureKey = trim($featureKey);
+    $context = plan_features_get_context($tenantId, $diagnosticLogger);
+
+    if (!empty($context['temporary_error'])) {
+        return 'unknown';
+    }
+
+    $features = is_array($context['features'] ?? null) ? $context['features'] : [];
+
+    return $featureKey !== '' && !empty($features[$featureKey]) ? 'enabled' : 'disabled';
+}
+
+// Kończy żądanie odpowiedzią 503, gdy uprawnień nie da się potwierdzić.
+function plan_features_respond_unavailable(): void
+{
+    http_response_code(503);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('Retry-After: 30');
+
+    echo json_encode([
+        'success' => false,
+        'error' => 'temporary_unavailable',
+        'message' => 'Nie można chwilowo potwierdzić uprawnień. Spróbuj ponownie za moment.',
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+    exit;
+}
+
 function require_tenant_feature(string $tenantId, string $featureKey, string $message = ''): void
 {
-    if (tenant_has_feature($tenantId, $featureKey)) {
+    $state = tenant_feature_state($tenantId, $featureKey);
+
+    if ($state === 'unknown') {
+        plan_features_respond_unavailable();
+    }
+
+    if ($state === 'enabled') {
         return;
     }
 

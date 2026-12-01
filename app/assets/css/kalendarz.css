@@ -489,3 +489,191 @@ label[for="time"] {
 .front-payment-redirect-info.hidden {
   display: none !important;
 }
+
+/* === Rezerwia Modern 1.0 — E3K3: tylko publiczny formularz === */
+/* Zmienne motywu są lokalne dla formularza. PRO/VIP dziedziczy konfigurację API. */
+body:has(> main > #bookingApp.front-modern-booking) {
+  display: flex; justify-content: flex-start; gap: 0; padding: 28px 20px 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+main:has(> #bookingApp.front-modern-booking) { width: 100%; min-width: 0; }
+#bookingApp.front-modern-booking {
+  --modern-active: var(--front-active-color, #2563eb);
+  --modern-active-text: var(--front-calendar-active-text-color, #ffffff);
+  --modern-card: var(--front-card-color, #ffffff);
+  --modern-cell: var(--front-cell-color, #ffffff);
+  --modern-cell-text: var(--front-calendar-cell-text-color, #17233a);
+  --modern-text: var(--front-text-color, #17233a);
+  --modern-muted: var(--modern-text);
+  --modern-blocked: var(--front-blocked-color, #e9edf3);
+  --modern-blocked-text: var(--front-calendar-blocked-text-color, #374151);
+  --modern-border: color-mix(in srgb, var(--modern-text) 17%, var(--modern-card));
+  --modern-input-border: var(--modern-text);
+  --modern-radius: var(--front-radius, 16px);
+  --modern-button: var(--front-button-color, var(--modern-active));
+  --modern-button-text: var(--front-button-text-color, var(--modern-active-text));
+  --modern-brand: var(--modern-card);
+  --modern-brand-text: var(--modern-text);
+  width: 100%; max-width: clamp(800px, var(--front-width, 1040px), 1400px);
+  margin: 0 auto; padding: 0; overflow: hidden; text-align: left;
+  color: var(--modern-text); border: 1px solid var(--modern-border);
+  background: var(--modern-card) !important; border-radius: var(--modern-radius) !important;
+  box-shadow: 0 12px 35px rgba(21,43,76,.08);
+}
+:root.front-plan-free body:has(> main > #bookingApp.front-modern-booking) { background: #f1f5f9 !important; }
+:root.front-plan-free #bookingApp.front-modern-booking {
+  --modern-active: #2563eb; --modern-active-text: #ffffff;
+  --modern-card: #ffffff; --modern-cell: #ffffff; --modern-cell-text: #17233a;
+  --modern-text: #17233a; --modern-muted: #526379; --modern-blocked: #e9edf3;
+  --modern-blocked-text: #526379; --modern-border: #dce4ef; --modern-radius: 16px;
+  --modern-button: #2563eb; --modern-button-text: #ffffff;
+  --modern-brand: #14253f; --modern-brand-text: #ffffff;
+  max-width: 1040px;
+}
+#bookingApp.front-modern-booking[hidden], #bookingApp.front-modern-booking [hidden], #bookingApp.front-modern-booking .hidden, body:has(> main > #bookingApp.front-modern-booking) #tenantNotFoundView[hidden] { display: none !important; }
+#bookingApp.front-modern-booking .front-modern-brand {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  text-align: left; gap: 24px; margin: 0; min-height: 108px;
+  padding: 20px 30px; background: var(--modern-brand); color: var(--modern-brand-text);
+  border-bottom: 1px solid var(--modern-border);
+}
+#bookingApp.front-modern-booking .front-modern-brand #frontLogo { display: block; margin: 0; width: 205px; height: 68px; max-width: 100%; max-height: 90px; object-fit: contain; }
+#bookingApp.front-modern-booking .front-modern-brand #frontLogo[hidden] { display: none !important; }
+#bookingApp.front-modern-booking .front-modern-brand-name { font-size: 25px; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+#bookingApp.front-modern-booking .front-modern-brand-caption { display: grid; gap: 3px; margin-left: auto; text-align: right; min-width: 0; }
+#bookingApp.front-modern-booking .front-modern-brand-caption > span { font-size: 11px; font-weight: 650; letter-spacing: .13em; text-transform: uppercase; }
+#bookingApp.front-modern-booking .front-modern-brand-caption h1 { font-size: 17px; font-weight: 650; line-height: 1.35; color: inherit; margin: 0; }
+#bookingApp.front-modern-booking .front-modern-body { padding: 26px 30px 28px; min-width: 0; }
+#bookingApp.front-modern-booking .front-modern-section + .front-modern-section { border-top: 1px solid var(--modern-border); margin-top: 21px; padding-top: 21px; }
+#bookingApp.front-modern-booking .front-modern-heading { display: flex; align-items: center; gap: 11px; margin: 0 0 15px; }
+#bookingApp.front-modern-booking .front-modern-step { display: grid; place-items: center; flex: 0 0 29px; width: 29px; height: 29px; border-radius: 50%; background: var(--modern-active); color: var(--modern-active-text); font-size: 13px; font-weight: 700; }
+#bookingApp.front-modern-booking .front-modern-heading h2 { margin: 0; color: var(--modern-text); font-size: 19px; line-height: 1.35; letter-spacing: -.025em; font-weight: 700; }
+#bookingApp.front-modern-booking #serviceTitleFront { margin: 0 0 12px; font-size: 20px; font-weight: 700; color: var(--modern-text); overflow-wrap: anywhere; }
+#bookingApp.front-modern-booking .front-modern-service-fields { display: flex; flex-wrap: wrap; gap: 16px; }
+#bookingApp.front-modern-booking .front-modern-service-fields > * { flex: 1 1 260px; min-width: 0; margin: 0; }
+#bookingApp.front-modern-booking .front-modern-service-fields:has(> :not(.hidden)) { margin-top: 8px; }
+#bookingApp.front-modern-booking .front-service-box { min-height: 0; margin: 12px 0 0; padding: 14px; background: var(--modern-card); border: 1px solid var(--modern-border); border-radius: min(var(--modern-radius), 12px); }
+#bookingApp.front-modern-booking .front-service-text p, #bookingApp.front-modern-booking .front-payment-message, #bookingApp.front-modern-booking .front-staff-single-info { color: var(--modern-text); overflow-wrap: anywhere; }
+/* Pojedynczy specjalista: osobna etykieta i ta sama wysokość co select usługi. */
+#bookingApp.front-modern-booking .front-staff-single-label { display: none; }
+#bookingApp.front-modern-booking .front-staff-box.is-single .front-staff-single-label { display: block; margin: 0 0 6px; color: var(--modern-text); font-size: 13px; font-weight: 650; line-height: normal; }
+#bookingApp.front-modern-booking .front-staff-single-info { display: flex; align-items: center; min-height: 45px; box-sizing: border-box; margin: 0; padding: 12px 13px; font: inherit; font-size: 15px; line-height: normal; background: var(--modern-card); border-color: var(--modern-input-border); border-radius: min(var(--modern-radius), 10px); }
+#bookingApp.front-modern-booking .front-service-payment-box { border-color: var(--modern-border); }
+#bookingApp.front-modern-booking .front-service-payment-box:not(:has(.front-payment-message:not(:empty))) .front-service-price-row { margin-bottom: 0; }
+#bookingApp.front-modern-booking .front-service-price-row span, #bookingApp.front-modern-booking .front-service-price-row strong { color: var(--modern-text); }
+/* Delikatniejsza typografia ceny bez zmiany rozmiaru i kolorów. */
+#bookingApp.front-modern-booking .front-service-price-row span { font-weight: 400; }
+#bookingApp.front-modern-booking .front-service-price-row strong { font-weight: 500; }
+#bookingApp.front-modern-booking .front-modern-choice { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+#bookingApp.front-modern-booking .front-modern-panel { min-width: 0; padding: 18px; border: 1px solid var(--modern-border); border-radius: min(var(--modern-radius), 14px); }
+#bookingApp.front-modern-booking .front-modern-panel h3 { margin: 0 0 14px; font-size: 15px; font-weight: 700; }
+#bookingApp.front-modern-booking #calendar { min-height: 0; }
+#bookingApp.front-modern-booking .calendar-header { gap: 6px; margin: 0 0 15px; }
+#bookingApp.front-modern-booking .calendar-header button { width: 34px; height: 34px; flex: 0 0 34px; padding: 0; border-radius: min(var(--modern-radius), 9px); border: 1px solid var(--modern-border); background: var(--modern-cell); color: var(--modern-cell-text); font-size: 22px; }
+#bookingApp.front-modern-booking .calendar-header button:disabled { opacity: .65; cursor: not-allowed; }
+#bookingApp.front-modern-booking .month-title { font-size: 16px; font-weight: 700; text-align: center; }
+#bookingApp.front-modern-booking .calendar-weekdays, #bookingApp.front-modern-booking .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+#bookingApp.front-modern-booking .calendar-weekdays { color: var(--modern-muted); font-weight: 650; font-size: 11px; margin: 0 0 7px; }
+#bookingApp.front-modern-booking .calendar-grid { margin: 0; }
+#bookingApp.front-modern-booking .calendar-grid .day:not(.empty) { display: grid; place-items: center; min-width: 0; height: 38px; padding: 0; border: 1px solid var(--modern-border); border-radius: min(var(--modern-radius), 8px); background: var(--modern-cell); color: var(--modern-cell-text); font-size: 14px; font-weight: 650; transform: none; box-shadow: none; }
+#bookingApp.front-modern-booking .calendar-grid .day.empty { visibility: hidden; transform: none; }
+#bookingApp.front-modern-booking .calendar-grid .day.disabled, #bookingApp.front-modern-booking .front-modern-time-grid button:disabled { background: var(--modern-blocked); color: var(--modern-blocked-text); cursor: not-allowed; text-decoration: line-through; border-color: transparent; opacity: 1; transform: none; }
+#bookingApp.front-modern-booking .calendar-grid .day.today:not(.selected):not(.disabled) { outline: 1px solid var(--modern-active); outline-offset: -2px; }
+#bookingApp.front-modern-booking .calendar-grid .day.selected:not(.disabled), #bookingApp.front-modern-booking .front-modern-time-grid button.selected:not(:disabled), #bookingApp.front-modern-booking .front-modern-time-grid button[aria-pressed="true"]:not(:disabled) { background: var(--modern-active) !important; color: var(--modern-active-text) !important; border-color: var(--modern-active) !important; box-shadow: none !important; transform: none; }
+#bookingApp.front-modern-booking .front-modern-legend { display: flex; flex-wrap: wrap; gap: 6px 13px; margin-top: 12px; font-size: 11px; color: var(--modern-muted); }
+#bookingApp.front-modern-booking .front-modern-legend span { display: inline-flex; align-items: center; gap: 5px; }
+#bookingApp.front-modern-booking .front-modern-dot { width: 10px; height: 10px; border: 1px solid var(--modern-border); border-radius: 3px; background: var(--modern-cell); }
+#bookingApp.front-modern-booking .front-modern-dot.is-unavailable { background: var(--modern-blocked); }
+#bookingApp.front-modern-booking .front-modern-dot.is-selected { background: var(--modern-active); }
+#bookingApp.front-modern-booking .front-modern-date-label { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--modern-text); }
+#bookingApp.front-modern-booking .front-modern-time-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 15px 0; }
+#bookingApp.front-modern-booking .front-modern-time-grid button { width: 100%; min-width: 0; height: 42px; padding: 0; border: 1px solid var(--modern-border); border-radius: min(var(--modern-radius), 8px); color: var(--modern-cell-text); background: var(--modern-cell); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; transform: none; }
+#bookingApp.front-modern-booking .front-modern-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 15px; padding: 11px 13px; background: color-mix(in srgb, var(--modern-active) 7%, var(--modern-card)); border: 1px solid var(--modern-border); border-radius: min(var(--modern-radius), 10px); font-size: 13px; }
+#bookingApp.front-modern-booking .front-modern-summary strong { color: var(--modern-text); overflow-wrap: anywhere; }
+#bookingApp.front-modern-booking .front-modern-time-legend { font-size: 12px; color: var(--modern-muted); margin: 10px 0 0; }
+#bookingApp.front-modern-booking .front-modern-customer-fields { display: flex; flex-wrap: wrap; gap: 12px; }
+#bookingApp.front-modern-booking .front-modern-field { flex: 1 1 180px; min-width: 0; }
+/* Istniejący JS ukrywa input i label; pusty wrapper nie zajmuje kolumny. */
+#bookingApp.front-modern-booking .front-modern-field:has(> #phone:disabled) { display: none; }
+#bookingApp.front-modern-booking .front-modern-message { margin-top: 12px; }
+#bookingApp.front-modern-booking .front-modern-message:has(> #note:disabled) { display: none; }
+#bookingApp.front-modern-booking label:not(.front-consent) { display: block; margin: 0 0 6px; color: var(--modern-text); font-size: 13px; font-weight: 650; text-align: left; overflow-wrap: anywhere; }
+#bookingApp.front-modern-booking .front-staff-box.is-single label, #bookingApp.front-modern-booking .front-staff-box.is-single select { display: none !important; }
+#bookingApp.front-modern-booking input:not([type=hidden]):not([type=checkbox]):not(.booking-honeypot), #bookingApp.front-modern-booking select, #bookingApp.front-modern-booking textarea { width: 100%; min-width: 0; min-height: 45px; margin: 0; padding: 12px 13px; border: 1px solid var(--modern-input-border); border-radius: min(var(--modern-radius), 10px); background: var(--modern-card); color: var(--modern-text); font: inherit; font-size: 15px; }
+#bookingApp.front-modern-booking textarea { min-height: 68px; resize: vertical; }
+#bookingApp.front-modern-booking input::placeholder, #bookingApp.front-modern-booking textarea::placeholder { color: var(--modern-text); opacity: .75; }
+#bookingApp.front-modern-booking .helper { margin: 7px 0 0; color: var(--modern-muted); font-size: 12px; line-height: 1.5; }
+#bookingApp.front-modern-booking .front-consent { background: var(--modern-card); color: var(--modern-text); border-color: var(--modern-border); border-radius: min(var(--modern-radius), 10px); }
+#bookingApp.front-modern-booking .front-consent input { flex: 0 0 18px; width: 18px; height: 18px; accent-color: var(--modern-active); }
+#bookingApp.front-modern-booking .front-consent a { color: var(--modern-text); text-decoration: underline; }
+#bookingApp.front-modern-booking .front-modern-actions { margin-top: 20px; }
+#bookingApp.front-modern-booking #bookBtn { width: 100%; min-height: 49px; padding: 13px 15px; border-radius: min(var(--modern-radius), 11px); background: var(--modern-button) !important; color: var(--modern-button-text) !important; font-size: 15px; font-weight: 700; white-space: normal; line-height: 1.4; }
+#bookingApp.front-modern-booking #bookBtn:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+#bookingApp.front-modern-booking .front-payment-redirect-info { color: var(--modern-muted); overflow-wrap: anywhere; }
+#bookingApp.front-modern-booking .success, #bookingApp.front-modern-booking .error-box { padding: 12px; border-radius: min(var(--modern-radius), 10px); overflow-wrap: anywhere; }
+#bookingApp.front-modern-booking .success { background: #ecfdf3; color: #166534; }
+#bookingApp.front-modern-booking .error-box { background: #fef2f2; color: #991b1b; }
+#bookingApp.front-modern-booking button:focus-visible, #bookingApp.front-modern-booking input:focus-visible, #bookingApp.front-modern-booking select:focus-visible, #bookingApp.front-modern-booking textarea:focus-visible, #bookingApp.front-modern-booking a:focus-visible { outline: 2px solid var(--modern-text); outline-offset: 3px; }
+#bookingApp.front-modern-booking input:focus, #bookingApp.front-modern-booking select:focus, #bookingApp.front-modern-booking textarea:focus { border-color: var(--modern-active) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--modern-active) 18%, transparent) !important; }
+#bookingApp.front-modern-booking .field-error { border: 2px solid #d32f2f !important; }
+#bookingApp.front-modern-booking .calendar-disabled-message { min-height: 150px; overflow-wrap: anywhere; }
+body:has(> main > #bookingApp.front-modern-booking) > .front-footer { max-width: 1040px; margin-top: 0; }
+:root.front-plan-free body:has(> main > #bookingApp.front-modern-booking) > .front-footer { --front-muted-text-color: #526379; }
+body:has(> main > #bookingApp.front-modern-booking) #tenantNotFoundView { margin: auto; }
+@media (max-width: 899px) {
+  body:has(> main > #bookingApp.front-modern-booking) { padding: 12px 12px 0; }
+  #bookingApp.front-modern-booking, :root.front-plan-free #bookingApp.front-modern-booking { max-width: min(100%, 640px); }
+  #bookingApp.front-modern-booking .front-modern-brand { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 14px 17px; }
+  #bookingApp.front-modern-booking .front-modern-brand #frontLogo { width: 190px; height: 58px; }
+  #bookingApp.front-modern-booking .front-modern-brand-caption { text-align: center; margin-left: 0; }
+  #bookingApp.front-modern-booking .front-modern-brand-caption h1 { font-size: 15px; }
+  #bookingApp.front-modern-booking .front-modern-body { padding: 18px 16px 20px; }
+  #bookingApp.front-modern-booking .front-modern-choice { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #bookingApp.front-modern-booking .front-modern-service-fields, #bookingApp.front-modern-booking .front-modern-customer-fields { flex-direction: column; gap: 10px; }
+  #bookingApp.front-modern-booking .front-modern-service-fields > *, #bookingApp.front-modern-booking .front-modern-field { flex: 0 1 auto; }
+  #bookingApp.front-modern-booking .front-modern-panel { padding: 12px; }
+  #bookingApp.front-modern-booking .front-modern-heading h2 { font-size: 18px; }
+  #bookingApp.front-modern-booking .front-modern-section + .front-modern-section { margin-top: 18px; padding-top: 18px; }
+  #bookingApp.front-modern-booking .calendar-header button { width: 44px; height: 44px; flex-basis: 44px; }
+  #bookingApp.front-modern-booking .calendar-grid .day:not(.empty) { height: 44px; }
+  #bookingApp.front-modern-booking .front-modern-time-grid button { height: 46px; }
+  #bookingApp.front-modern-booking input:not([type=hidden]):not([type=checkbox]):not(.booking-honeypot), #bookingApp.front-modern-booking select, #bookingApp.front-modern-booking textarea { min-height: 48px; font-size: 16px; }
+  #bookingApp.front-modern-booking textarea { min-height: 82px; }
+  #bookingApp.front-modern-booking #bookBtn { min-height: 52px; }
+  #bookingApp.front-modern-booking .front-consent input { flex-basis: 20px; width: 20px; height: 20px; }
+}
+@media (max-width: 420px) {
+  body:has(> main > #bookingApp.front-modern-booking) { padding: 12px 8px 0; }
+  #bookingApp.front-modern-booking .front-modern-body { padding: 15px 12px 18px; }
+  #bookingApp.front-modern-booking .front-modern-panel { padding: 10px; }
+  #bookingApp.front-modern-booking .calendar-weekdays, #bookingApp.front-modern-booking .calendar-grid { gap: 3px; }
+  #bookingApp.front-modern-booking .calendar-grid .day:not(.empty) { font-size: 13px; }
+  #bookingApp.front-modern-booking .front-modern-brand #frontLogo { width: 175px; height: 54px; }
+  #bookingApp.front-modern-booking .front-modern-heading h2 { font-size: 17px; }
+}
+@media (max-width: 350px) {
+  #bookingApp.front-modern-booking .front-modern-body { padding: 13px 10px 16px; }
+  #bookingApp.front-modern-booking .front-modern-panel { padding: 8px; }
+  #bookingApp.front-modern-booking .calendar-weekdays, #bookingApp.front-modern-booking .calendar-grid { gap: 2px; }
+  #bookingApp.front-modern-booking .front-modern-time-grid { gap: 5px; }
+  #bookingApp.front-modern-booking .month-title { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #bookingApp.front-modern-booking *, #bookingApp.front-modern-booking *::before, #bookingApp.front-modern-booking *::after { transition: none !important; animation: none !important; } }
+
+#bookingApp.front-modern-booking .front-modern-date:has(#calendar.calendar-disabled) .front-modern-legend { display: none; }
+
+/* Natywne przyciski dni: zachowanie wyglądu i obsługi klawiaturą. */
+#bookingApp.front-modern-booking .calendar-grid button.day { min-width: 0; width: 100%; margin: 0; font-family: inherit; }
+#bookingApp.front-modern-booking .calendar-grid button.day:focus-visible { outline: 2px solid var(--modern-text); outline-offset: 2px; }
+
+/* Dostępność: widoczna nazwa usługodawcy oraz stabilne komunikaty dla czytników ekranu. */
+#bookingApp.front-modern-booking .front-modern-brand-identity { display: grid; gap: 5px; min-width: 0; }
+#bookingApp.front-modern-booking .front-modern-brand-identity:has(#frontLogo:not([hidden])) .front-modern-brand-name { font-size: 13px; font-weight: 600; }
+#bookingApp.front-modern-booking .front-modern-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+#bookingApp.front-modern-booking .month-title:focus-visible { outline: 2px solid var(--modern-text); outline-offset: 2px; }
+#bookingApp.front-modern-booking .front-modern-summary { display: grid; gap: 5px; }
+#bookingApp.front-modern-booking .front-modern-summary strong { font-weight: 600; }
+@media (max-width: 899px) {
+  #bookingApp.front-modern-booking .front-modern-brand-identity { justify-items: center; }
+  #bookingApp.front-modern-booking .front-staff-single-info { min-height: 48px; font-size: 16px; }
+}

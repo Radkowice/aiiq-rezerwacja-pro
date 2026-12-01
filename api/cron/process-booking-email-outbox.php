@@ -551,10 +551,23 @@ function booking_email_worker_fetch_context(
         // Sprawdza plan i identyfikator usługi przed odczytem prywatnej polityki.
         $serviceId = trim((string)($booking['service_id'] ?? ''));
         $featureAllowed = false;
-        try {
-            $featureAllowed = tenant_has_feature($tenantId, 'reschedule_booking') === true;
-        } catch (Throwable $e) {
-            $featureAllowed = false;
+        // Plan wpływa wyłącznie na link przełożenia i stopkę tych dwóch zdarzeń.
+        if (in_array($eventType, ['booking_created_customer', 'payment_paid_customer'], true)) {
+            try {
+                $featureState = tenant_feature_state($tenantId, 'reschedule_booking');
+            } catch (Throwable $e) {
+                $featureState = 'unknown';
+            }
+
+            if ($featureState === 'unknown') {
+                return [
+                    'ok' => false,
+                    'retryable' => true,
+                    'error_code' => 'plan_context_unavailable',
+                ];
+            }
+
+            $featureAllowed = $featureState === 'enabled';
         }
 
         if ($featureAllowed && booking_email_worker_uuid($serviceId)) {
@@ -854,12 +867,16 @@ function booking_email_worker_render_paid_customer(
     $planCode = 'free';
     try {
         $planContext = plan_features_get_context($tenantId);
+        if (!empty($planContext['temporary_error'])) {
+            return ['ok' => false, 'retryable' => true, 'error_code' => 'plan_context_unavailable'];
+        }
         $candidatePlan = strtolower(trim((string) ($planContext['plan_code'] ?? 'free')));
         if (in_array($candidatePlan, ['free', 'pro', 'vip', 'business'], true)) {
             $planCode = $candidatePlan;
         }
     } catch (Throwable $e) {
-        $planCode = 'free';
+        // Wyjątek przed SMTP nie może skutkować nieodwracalną wysyłką ze złą stopką.
+        return ['ok' => false, 'retryable' => true, 'error_code' => 'plan_context_unavailable'];
     }
 
     $footerPlan = match ($planCode) {

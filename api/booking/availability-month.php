@@ -375,7 +375,13 @@ $staffId = '';
 $bookingId = '';
 
 if ($isRescheduleMode) {
-    if (!tenant_has_feature($tenantId, 'reschedule_booking')) {
+    $rescheduleState = tenant_feature_state($tenantId, 'reschedule_booking');
+
+    if ($rescheduleState === 'unknown') {
+        availability_month_error('Nie można chwilowo sprawdzić rezerwacji. Spróbuj ponownie za moment.', 'temporary_unavailable', 503);
+    }
+
+    if ($rescheduleState === 'disabled') {
         availability_month_error('Funkcja przełożenia rezerwacji jest dostępna w wyższych planach.', 'feature_unavailable', 403);
     }
 
@@ -435,6 +441,22 @@ if ($isRescheduleMode) {
     }
 
     $bookingId = '';
+}
+
+// Rozszerzenie tylko dla publicznej usługi bez personelu; pozostałe wywołania zachowują kontrakt.
+$includeTimes = !$isRescheduleMode && $serviceId !== '' && $staffId === ''
+    && ($_GET['include_times'] ?? '') === '1';
+
+// Nowe dane są dostępne wyłącznie w planie dopuszczającym publiczne usługi.
+if ($includeTimes) {
+    $serviceState = tenant_feature_state($tenantId, 'multiple_services');
+    if ($serviceState === 'unknown') {
+        availability_month_error('Nie można chwilowo sprawdzić dostępności usługi.', 'temporary_unavailable', 503);
+    }
+    if ($serviceState !== 'enabled') {
+        availability_month_error('Wybrana usługa jest niedostępna.', 'feature_unavailable', 403);
+    }
+    header('Cache-Control: no-store');
 }
 
 $calendar = availability_month_fetch_single_required($supabaseUrl, $supabaseKey, $schema, 'calendar_settings', [
@@ -649,6 +671,10 @@ foreach ($dates as $date) {
         'available' => count($times) > 0,
         'times_count' => count($times),
     ];
+
+    if ($includeTimes) {
+        $days[$date]['times'] = array_values($times);
+    }
 }
 
 availability_month_json([

@@ -141,7 +141,86 @@ function services_request(
     ];
 }
 
-// Weryfikuje metodę HTTP, sesję administratora, zgodność tenanta z domeną i token CSRF.
+// Potwierdza w bazie aktywne konto i aktualną rolę administratora przed dostępem do usług.
+function services_require_active_admin_account(
+    string $supabaseUrl,
+    string $supabaseKey,
+    string $schema,
+    string $tenantId,
+    string $userId
+): void {
+    // Filtrujemy jednocześnie po użytkowniku i tenancie; pobieramy do dwóch rekordów, aby wykryć niejednoznaczność.
+    $url = $supabaseUrl
+        . '/rest/v1/users?select=role,is_active'
+        . '&id=eq.' . rawurlencode($userId)
+        . '&tenant_id=eq.' . rawurlencode($tenantId)
+        . '&limit=2';
+
+    $result = services_request('GET', $url, $supabaseKey, $schema);
+
+    // Awaria transportu, odmowa PostgREST lub nieprawidłowy status nie dowodzą utraty uprawnień.
+    if ($result['response'] === false || $result['error'] !== '' || $result['httpCode'] !== 200) {
+        services_security_event('services_manage_account_check_failed', [
+            'severity' => 'high',
+            'response_status' => 502,
+            'result' => 'error',
+            'reason' => 'account_upstream_error',
+        ]);
+        services_json(['success' => false, 'error' => 'Usługa chwilowo niedostępna.'], 502);
+    }
+
+    // Bez asocjacyjnego json_decode odróżniamy rekord-obiekt od zagnieżdżonej listy.
+    $rows = json_decode((string) $result['response']);
+    if (!is_array($rows) || count($rows) > 1 || (count($rows) === 1 && !($rows[0] instanceof stdClass))) {
+        services_security_event('services_manage_account_check_failed', [
+            'severity' => 'high',
+            'response_status' => 502,
+            'result' => 'error',
+            'reason' => 'account_response_invalid',
+        ]);
+        services_json(['success' => false, 'error' => 'Usługa chwilowo niedostępna.'], 502);
+    }
+
+    // Brak rekordu przy jednoczesnym filtrze id i tenant_id oznacza nieważną tożsamość sesyjną.
+    if (count($rows) === 0) {
+        clear_secure_session();
+        services_security_event('services_manage_account_denied', [
+            'severity' => 'high',
+            'response_status' => 401,
+            'result' => 'denied',
+            'reason' => 'account_not_found',
+        ]);
+        services_json(['success' => false, 'error' => 'Brak autoryzacji'], 401);
+    }
+
+    // Tylko rzeczywista wartość logiczna true uprawnia do używania istniejącej sesji.
+    $user = (array) $rows[0];
+    if (($user['is_active'] ?? null) !== true) {
+        clear_secure_session();
+        services_security_event('services_manage_account_denied', [
+            'severity' => 'high',
+            'response_status' => 401,
+            'result' => 'denied',
+            'reason' => 'account_inactive',
+        ]);
+        services_json(['success' => false, 'error' => 'Brak autoryzacji'], 401);
+    }
+
+    // Rola w sesji nie wystarcza: obowiązuje bieżąca rola z bazy danych.
+    $role = $user['role'] ?? null;
+    if (!is_string($role) || !in_array(strtolower(trim($role)), ['admin', 'administrator'], true)) {
+        clear_secure_session();
+        services_security_event('services_manage_account_denied', [
+            'severity' => 'high',
+            'response_status' => 403,
+            'result' => 'denied',
+            'reason' => 'account_role_revoked',
+        ]);
+        services_json(['success' => false, 'error' => 'Brak uprawnień'], 403);
+    }
+}
+
+// Weryfikuje metodę HTTP, sesję, domenę, CSRF oraz aktualną aktywność i rolę administratora.
 function services_require_context(array $allowedMethods): array
 {
     $method = $_SERVER['REQUEST_METHOD'] ?? '';
@@ -242,6 +321,15 @@ function services_require_context(array $allowedMethods): array
     if ($method === 'POST') {
         require_csrf_token();
     }
+
+    // Kontrola konta jest obowiązkowa przed udostępnieniem kontekstu dowolnemu endpointowi usług.
+    services_require_active_admin_account(
+        $supabaseUrl,
+        $supabaseKey,
+        $schema,
+        $tenantId,
+        (string) $_SESSION['user']['id']
+    );
 
     return [
         'method' => $method,

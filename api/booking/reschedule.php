@@ -1507,7 +1507,13 @@ if (!$tenantId) {
 $tenantId = (string) $tenantId;
 $refSecret = public_response_ref_secret($supabaseKey);
 
-if (!tenant_has_feature($tenantId, 'reschedule_booking')) {
+$rescheduleState = tenant_feature_state($tenantId, 'reschedule_booking');
+
+if ($rescheduleState === 'unknown') {
+    reschedule_error('Nie można chwilowo sprawdzić rezerwacji. Spróbuj ponownie za moment.', 'temporary_unavailable', 503);
+}
+
+if ($rescheduleState === 'disabled') {
     reschedule_error('Funkcja przełożenia rezerwacji jest dostępna w wyższych planach.', 'feature_unavailable', 403);
 }
 

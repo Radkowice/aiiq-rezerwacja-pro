@@ -214,16 +214,23 @@ function booking_postprocess_execute_job(array $job): array
     if ($needsCalendar) {
         if (trim((string)($booking['google_event_id'] ?? '')) !== '') {
             $tasks['google_calendar'] = 'done';
-        } elseif (!tenant_has_feature($tenantId, 'google_calendar')) {
-            $tasks['google_calendar'] = 'skipped';
         } else {
-            $enqueueCalendar = true;
+            $calendarState = tenant_feature_state($tenantId, 'google_calendar');
+
+            if ($calendarState === 'unknown') {
+                // Brak pewności planu daje ponowienie, nigdy końcowe skipped.
+                $tasks['google_calendar'] = 'failed';
+            } elseif ($calendarState === 'disabled') {
+                $tasks['google_calendar'] = 'skipped';
+            } else {
+                $enqueueCalendar = true;
+            }
         }
     }
 
     if (!$enqueueCalendar && !$needsClientEmail && !$needsAdminEmail) {
         return [
-            'success' => true,
+            'success' => !in_array('failed', $tasks, true),
             'tasks' => $tasks,
         ];
     }

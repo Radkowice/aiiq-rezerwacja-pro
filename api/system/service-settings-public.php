@@ -65,6 +65,28 @@ function publicServiceSupabaseRequest(
     ];
 }
 
+// Zwraca listę co najwyżej jednego rekordu PostgREST; odrzuca obiekty i puste wiersze.
+function publicServiceReadRows(array $result): ?array
+{
+    if (empty($result['ok']) || !is_string($result['body'] ?? null)) {
+        return null;
+    }
+
+    $decoded = json_decode($result['body']);
+    if (!is_array($decoded) || count($decoded) > 1) {
+        return null;
+    }
+
+    foreach ($decoded as $row) {
+        if (!($row instanceof stdClass) || get_object_vars($row) === []) {
+            return null;
+        }
+    }
+
+    $rows = json_decode($result['body'], true);
+    return is_array($rows) && array_is_list($rows) ? $rows : null;
+}
+
 try {
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         sendPublicServiceJson([
@@ -91,6 +113,16 @@ if (!$tenantId) {
 
 $tenantId = (string) $tenantId;
 
+    // Stan planu ustalamy PRZED jakąkolwiek odpowiedzią success:true.
+    $planContext = plan_features_get_context($tenantId);
+    if (!empty($planContext['temporary_error'])) {
+        header('Cache-Control: no-store');
+        sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
+    }
+
+    $onlinePaymentsEnabled = !empty($planContext['features']['online_payments'])
+        && !empty($planContext['features']['payu']);
+
     $url = $supabaseUrl
         . '/rest/v1/tenant_service_settings'
         . '?tenant_id=eq.' . urlencode($tenantId)
@@ -104,16 +136,25 @@ $tenantId = (string) $tenantId;
         $schema
     );
 
-    if (!$result['ok']) {
-        sendPublicServiceJson([
-            'success' => false,
-            'error' => 'Nie udało się pobrać danych usługi.',
-        ], 500);
+    $settingsRows = publicServiceReadRows($result);
+    if ($settingsRows === null) {
+        header('Cache-Control: no-store');
+        sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
     }
 
-       $settings = $result['json'][0] ?? null;
-
-    if (!$settings) {
+    $settings = $settingsRows[0] ?? null;
+    if ($settings !== null && (
+        array_diff([
+            'service_name', 'service_description', 'price_amount',
+            'price_currency', 'payment_required', 'payment_message',
+        ], array_keys($settings)) !== []
+        || !is_bool($settings['payment_required'] ?? null)
+    )) {
+        // Częściowy wiersz nie może wyzerować wymogu płatności.
+        header('Cache-Control: no-store');
+        sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
+    }
+    if ($settings === null) {
         sendPublicServiceJson([
             'success' => true,
             'service' => null,
@@ -135,12 +176,21 @@ $tenantId = (string) $tenantId;
     );
 
     $payuEnabled = false;
-    $onlinePaymentsEnabled = tenant_has_feature($tenantId, 'online_payments') && tenant_has_feature($tenantId, 'payu');
+    $payuRows = publicServiceReadRows($payuResult);
 
-    if ($payuResult['ok']) {
-        $payuIntegration = $payuResult['json'][0] ?? null;
-        $payuEnabled = !empty($payuIntegration['enabled']);
+    // Odczyt PayU nie może zamienić wymaganej przedpłaty w fałsz.
+    if ($payuRows === null && $onlinePaymentsEnabled) {
+        header('Cache-Control: no-store');
+        sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
     }
+
+    // Dla Free odczyt integracji PayU nie jest wymagany do bezpiecznego widoku.
+    $payuIntegration = ($payuRows ?? [])[0] ?? null;
+    if ($onlinePaymentsEnabled && $payuIntegration !== null && !is_bool($payuIntegration['enabled'] ?? null)) {
+        header('Cache-Control: no-store');
+        sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
+    }
+    $payuEnabled = ($payuIntegration['enabled'] ?? false) === true;
     
     $calendarUrl = $supabaseUrl
     . '/rest/v1/calendar_settings'
@@ -155,13 +205,17 @@ $calendarResult = publicServiceSupabaseRequest(
     $schema
 );
 
-$calendarSettings = [];
+$calendarRows = publicServiceReadRows($calendarResult);
+if ($calendarRows === null) {
+    header('Cache-Control: no-store');
+    sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
+}
 
-if ($calendarResult['ok']) {
-    $calendarSettings = $calendarResult['json'][0] ?? [];
-    if (!is_array($calendarSettings)) {
-        $calendarSettings = [];
-    }
+// Pusta poprawna lista jest brakiem konfiguracji, a nie błędem transportu.
+$calendarSettings = $calendarRows[0] ?? [];
+if ($calendarSettings !== [] && !is_bool($calendarSettings['calendar_enabled'] ?? null)) {
+    header('Cache-Control: no-store');
+    sendPublicServiceJson(['success' => false, 'error' => 'temporary_unavailable'], 503);
 }
 
 $settings['calendar_enabled'] = (bool)($calendarSettings['calendar_enabled'] ?? false);

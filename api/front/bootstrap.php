@@ -25,12 +25,12 @@ function front_bootstrap_cache_dir(): string
     return __DIR__ . '/../../data/cache/front-bootstrap';
 }
 
-function front_bootstrap_cache_key(): string
+function front_bootstrap_cache_key(string $supabaseUrl, string $schema): string
 {
     $hosts = host_candidates();
     $hostKey = !empty($hosts) ? implode('|', $hosts) : (string)($_SERVER['HTTP_HOST'] ?? '');
 
-    return hash('sha256', strtolower($hostKey));
+    return hash('sha256', 'k177_115_corrected|' . $supabaseUrl . '|' . $schema . '|' . strtolower($hostKey));
 }
 
 function front_bootstrap_cache_file(string $cacheKey): string
@@ -167,6 +167,25 @@ function front_bootstrap_technical_status(array $result): int
     return (int)($result['httpCode'] ?? 0) === 429 ? 429 : 503;
 }
 
+// Akceptuje wyłącznie listę wierszy REST, nie obiekt błędu udający JSON 200.
+function front_bootstrap_table_rows_valid($response): bool
+{
+    if (!is_string($response)) {
+        return false;
+    }
+
+    $raw = json_decode($response);
+    if (!is_array($raw)) {
+        return false;
+    }
+    foreach ($raw as $row) {
+        if (!($row instanceof stdClass) || get_object_vars($row) === []) {
+            return false;
+        }
+    }
+    return true;
+}
+
 function front_bootstrap_request(string $url, string $key, string $schema): array
 {
     $attempts = 2;
@@ -211,7 +230,8 @@ function front_bootstrap_request(string $url, string $key, string $schema): arra
                 && $httpCode >= 200
                 && $httpCode < 300
                 && $jsonValid
-                && is_array($data),
+                && is_array($data)
+                && front_bootstrap_table_rows_valid($response),
             'response' => $response,
             'error' => $error,
             'httpCode' => $httpCode,
@@ -421,7 +441,8 @@ function front_bootstrap_multi_request(array $requests, string $key, string $sch
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
         $results[$name] = [
-            'ok' => $response !== false && $error === '' && $httpCode >= 200 && $httpCode < 300,
+            'ok' => $response !== false && $error === '' && $httpCode >= 200 && $httpCode < 300
+                && front_bootstrap_table_rows_valid($response),
             'response' => $response,
             'error' => $error,
             'httpCode' => $httpCode,
@@ -687,6 +708,27 @@ function front_bootstrap_build_service(
         ], front_bootstrap_technical_status($settingsResult));
     }
 
+    $payuResult = $results['payu'] ?? ['ok' => false];
+    $calendarResult = $results['calendar'] ?? ['ok' => false];
+    $needsPaymentProvider = front_bootstrap_feature($planContext, 'online_payments')
+        && front_bootstrap_feature($planContext, 'payu');
+
+    // Awaria PayU lub kalendarza nie jest równoważna ich wyłączeniu przez administratora.
+    if ($needsPaymentProvider && empty($payuResult['ok'])) {
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo pobrać ustawień płatności.',
+        ], front_bootstrap_technical_status($payuResult));
+    }
+    if (empty($calendarResult['ok'])) {
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo pobrać ustawień kalendarza.',
+        ], front_bootstrap_technical_status($calendarResult));
+    }
+
     $settings = front_bootstrap_first_row($settingsResult);
 
     if (empty($settings)) {
@@ -699,11 +741,9 @@ function front_bootstrap_build_service(
         ];
     }
 
-    $payuResult = $results['payu'] ?? ['ok' => false];
     $payuIntegration = $payuResult['ok'] ? front_bootstrap_first_row($payuResult) : [];
     $payuEnabled = !empty($payuIntegration['enabled']);
 
-    $calendarResult = $results['calendar'] ?? ['ok' => false];
     $calendarSettings = $calendarResult['ok'] ? front_bootstrap_first_row($calendarResult) : [];
 
     $settings['calendar_enabled'] = (bool)($calendarSettings['calendar_enabled'] ?? false);
@@ -820,7 +860,11 @@ function front_bootstrap_build_services(
             . '&service_id=in.(' . $serviceIdList . ')';
 
         $relationsResult = front_bootstrap_request($relationsUrl, $serviceRoleKey, $schema);
-        $relationRows = $relationsResult['ok'] ? front_bootstrap_rows($relationsResult) : [];
+        if (empty($relationsResult['ok'])) {
+            // Błędny odczyt relacji nie jest informacją, że usługi nie mają personelu.
+            return ['success' => false, 'services' => [], 'error' => 'temporary_unavailable'];
+        }
+        $relationRows = front_bootstrap_rows($relationsResult);
 
         foreach ($relationRows as $relationRow) {
             if (!is_array($relationRow)) {
@@ -855,7 +899,11 @@ function front_bootstrap_build_services(
             . '&order=display_name.asc';
 
         $staffResult = front_bootstrap_request($staffUrl, $serviceRoleKey, $schema);
-        $staffRows = $staffResult['ok'] ? front_bootstrap_rows($staffResult) : [];
+        if (empty($staffResult['ok'])) {
+            // Nie zwracamy sukcesu ze znikającymi pracownikami wskutek awarii API.
+            return ['success' => false, 'services' => [], 'error' => 'temporary_unavailable'];
+        }
+        $staffRows = front_bootstrap_rows($staffResult);
 
         foreach ($staffRows as $staffRow) {
             if (!is_array($staffRow) || empty($staffRow['id'])) {
@@ -1133,8 +1181,8 @@ function front_bootstrap_build_blocked(
 
     foreach (['dates', 'times', 'settings', 'exceptions'] as $resultKey) {
         if (empty($results[$resultKey]['ok'])) {
-            $blockedCacheable = false;
-            break;
+            // Nie zwracamy domyślnych pustych blokad jako potwierdzonej dostępności.
+            return ['success' => false, '_cacheable' => false];
         }
     }
 
@@ -1327,6 +1375,15 @@ function front_bootstrap_build_static_bundle(string $supabaseUrl, string $servic
 
     $tenantId = (string) $tenantLookup['tenant_id'];
     $planContext = plan_features_get_context($tenantId);
+
+    if (!empty($planContext['temporary_error'])) {
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo wczytać konfiguracji kalendarza. Spróbuj ponownie za moment.',
+        ], 503);
+    }
+
     $brandingBundle = front_bootstrap_build_branding($supabaseUrl, $serviceRoleKey, $schema, $tenantId, $planContext);
     $serviceBundle = front_bootstrap_build_service($supabaseUrl, $serviceRoleKey, $schema, $tenantId, $planContext);
     $publicPlanContext = $brandingBundle['plan_context'];
@@ -1340,6 +1397,15 @@ function front_bootstrap_build_static_bundle(string $supabaseUrl, string $servic
         $publicPlanContext,
         !empty($serviceBundle['payu_enabled'])
     );
+
+    if (($services['success'] ?? null) !== true) {
+        // Błąd bazy nie może zostać zachowany jako pusty zestaw usług.
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo pobrać kompletnej listy usług.',
+        ], 503);
+    }
 
     $hasAssignedStaffInServices = false;
 
@@ -1368,6 +1434,19 @@ function front_bootstrap_build_static_bundle(string $supabaseUrl, string $servic
         $publicPlanContext,
         (string)($serviceBundle['company_full_name'] ?? '')
     );
+
+    if (
+        ($legal['success'] ?? null) !== true
+        || (front_bootstrap_feature($publicPlanContext, 'staff_module') && ($staff['success'] ?? null) !== true)
+    ) {
+        // Brak danych prawnych lub personelu nie jest zgodą na okrojony formularz.
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo pobrać pełnej konfiguracji kalendarza.',
+        ], 503);
+    }
+
     $seo = front_bootstrap_build_seo($supabaseUrl, $serviceRoleKey, $schema, $tenantId);
 
     return [
@@ -1400,17 +1479,38 @@ try {
         front_bootstrap_fail('Brak konfiguracji Supabase', 500);
     }
 
-    $cacheKey = front_bootstrap_cache_key();
+    $cacheKey = front_bootstrap_cache_key($supabaseUrl, $schema);
     $staticBundle = front_bootstrap_read_cache($cacheKey);
+    $refreshCachedBundle = false;
 
-    if (!is_array($staticBundle)) {
+    if (is_array($staticBundle)) {
+        // Cache hosta musi nadal należeć do bieżącego tenanta i jego bieżącego planu.
+        $liveLookup = getTenantLookupFromHost($supabaseUrl, '', $schema);
+        if (($liveLookup['status'] ?? '') === 'not_found') {
+            front_bootstrap_json(['success' => false, 'error' => 'tenant_not_found'], 404);
+        }
+        if (($liveLookup['status'] ?? '') !== 'found' || empty($liveLookup['tenant_id'])) {
+            front_bootstrap_json(['success' => false, 'error' => 'temporary_unavailable'], 503);
+        }
+
+        $liveTenantId = (string) $liveLookup['tenant_id'];
+        $livePlan = plan_features_get_context($liveTenantId);
+        if (!empty($livePlan['temporary_error'])) {
+            front_bootstrap_json(['success' => false, 'error' => 'temporary_unavailable'], 503);
+        }
+
+        $refreshCachedBundle = (string)($staticBundle['tenant_id'] ?? '') !== $liveTenantId
+            || ($staticBundle['plan_context'] ?? null) !== front_bootstrap_public_plan_context($livePlan);
+    }
+
+    if (!is_array($staticBundle) || $refreshCachedBundle) {
         $cacheLockHandle = front_bootstrap_lock_cache($cacheKey);
 
-        if ($cacheLockHandle) {
+        if ($cacheLockHandle && !$refreshCachedBundle) {
             $staticBundle = front_bootstrap_read_cache($cacheKey);
         }
 
-        if (!is_array($staticBundle)) {
+        if (!is_array($staticBundle) || $refreshCachedBundle) {
             $staticBundle = front_bootstrap_build_static_bundle($supabaseUrl, $serviceRoleKey, $schema);
             front_bootstrap_write_cache($cacheKey, $staticBundle);
         }
@@ -1440,10 +1540,38 @@ try {
     }
 
     $currentPlanContext = plan_features_get_context($tenantId);
+
+    if (!empty($currentPlanContext['temporary_error'])) {
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo wczytać konfiguracji kalendarza. Spróbuj ponownie za moment.',
+        ], 503);
+    }
+
     $publicPlanContext = front_bootstrap_public_plan_context($currentPlanContext);
+    // Nie mieszamy danych usług i dokumentów z kontekstem innego planu lub tenanta.
+    if (($staticBundle['plan_context'] ?? null) !== $publicPlanContext) {
+        front_bootstrap_json(['success' => false, 'error' => 'temporary_unavailable'], 503);
+    }
+    if (
+        ($services['success'] ?? null) !== true
+        || ($legal['success'] ?? null) !== true
+        || (front_bootstrap_feature($publicPlanContext, 'staff_module') && ($staff['success'] ?? null) !== true)
+    ) {
+        // Starszy zapis w cache nie może maskować niekompletnych usług i dokumentów.
+        front_bootstrap_json([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie udało się chwilowo pobrać pełnej konfiguracji kalendarza.',
+        ], 503);
+    }
     $branding = front_bootstrap_filter_branding_for_plan($branding, $publicPlanContext);
     $seo = front_bootstrap_feature($currentPlanContext, 'seo_google') ? $seo : ['success' => false];
     $blocked = front_bootstrap_get_blocked($supabaseUrl, $serviceRoleKey, $schema, $tenantId, $service);
+    if (($blocked['success'] ?? null) !== true) {
+        front_bootstrap_json(['success' => false, 'error' => 'temporary_unavailable'], 503);
+    }
 
     front_bootstrap_json([
         'success' => true,

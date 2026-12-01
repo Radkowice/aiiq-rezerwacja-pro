@@ -6,6 +6,8 @@
     services: [],
     staff: [],
     globalSettings: {},
+    globalSettingsLoaded: false,
+    globalSettingsLoadSequence: 0,
     planContext: {},
     selectedRef: null,
     loading: false,
@@ -224,18 +226,38 @@
     }
   }
 
-  // Pobiera ustawienia globalne i informacje o funkcjach planu.
+  // Pobiera ustawienia globalne i blokuje zapis, dopóki plan oraz GET nie są potwierdzone.
   async function loadGlobalServiceSettings(options = {}) {
+    const loadId = ++state.globalSettingsLoadSequence;
+    state.globalSettingsLoaded = false;
+    if (els.globalSaveButton) els.globalSaveButton.disabled = true;
+
     try {
       const url = options.forceRefresh ? cacheBustUrl('/api/system/service-settings.php') : '/api/system/service-settings.php';
       const data = await requestJson(url, {
         method: 'GET',
         cache: options.forceRefresh ? 'no-store' : 'default',
       });
-      state.planContext = data.plan_context || {};
+
+      if (loadId !== state.globalSettingsLoadSequence) return false;
+      if (!data || data.success !== true || !data.plan_context || data.plan_context.temporary_error === true) {
+        throw new Error('Nie można potwierdzić uprawnień do ustawień usług.');
+      }
+
+      state.planContext = data.plan_context;
       fillGlobalSettings(data.settings || {});
+      state.globalSettingsLoaded = true;
+      if (els.globalSaveButton) els.globalSaveButton.disabled = false;
+      setMessage(els.globalMessage, '', '');
+      return true;
     } catch (error) {
+      if (loadId !== state.globalSettingsLoadSequence) return false;
+      state.planContext = {};
+      state.globalSettingsLoaded = false;
       fillGlobalSettings({});
+      if (els.globalSaveButton) els.globalSaveButton.disabled = true;
+      setMessage(els.globalMessage, 'Nie udało się pobrać ustawień. Zapis zablokowany — odśwież dane.', 'error');
+      return false;
     }
   }
 
@@ -420,6 +442,11 @@
 
   // Zapisuje ustawienia globalne i wyświetla wynik operacji.
   async function saveGlobalServiceSettings() {
+    if (!state.globalSettingsLoaded) {
+      // Odrzucamy zapis, gdy GET ustawień nie zakończył się pomyślnie.
+      setMessage(els.globalMessage, 'Najpierw odśwież ustawienia. Zapis jest zablokowany.', 'error');
+      return;
+    }
     if (state.savingGlobal) return;
 
     let payload;
@@ -1365,7 +1392,8 @@
     window.setTimeout(() => {
       if (!button || state.saving) return;
       button.textContent = text;
-      button.disabled = false;
+      // Przy nieudanym odczycie ustawień nie odblokowujemy zapisu przez timer.
+      button.disabled = button === els.globalSaveButton && !state.globalSettingsLoaded;
     }, 900);
   }
 

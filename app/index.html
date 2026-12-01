@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="/favicon.png"> 
   <title>Rezerwia</title>
   <link rel="stylesheet" href="assets/css/style.css?v=10">
-  <link rel="stylesheet" href="assets/css/kalendarz.css?v=11"> 
+  <link rel="stylesheet" href="assets/css/kalendarz.css?v=14"> 
   <link rel="stylesheet" href="assets/css/app-loader.css?v=10">
   <link rel="stylesheet" href="assets/css/app-footer.css?v=10">
   <link rel="stylesheet" href="assets/css/privacy-consent.css?v=1">
@@ -25,112 +25,156 @@
   </div>
 </div>
 <main>
-<div class="box" id="bookingApp">
-  <div class="front-branding">
+<div class="box front-modern-booking" id="bookingApp">
+  <!-- Nagłówek marki. Istniejący mechanizm JS ustawia logo; nazwa usługi pozostaje w osobnym nagłówku. -->
+  <header class="front-branding front-modern-brand">
+    <div class="front-modern-brand-identity">
     <img id="frontLogo" class="front-logo" alt="" width="180" height="90" hidden>
-    <h1 id="serviceTitleFront">Rezerwacja konsultacji</h1>
+    <span id="frontBrandName" class="front-modern-brand-name" hidden></span>
+    </div>
+    <div class="front-modern-brand-caption">
+      <span>Rezerwacja online</span>
+      <h1>Wybierz dogodny termin</h1>
+    </div>
+  </header>
+
+  <div class="front-modern-body">
+    <!-- Etap 1: wybór usługi i specjalisty. Zachowujemy istniejące kontenery sterowane przez JS. -->
+    <section class="front-modern-section front-modern-service" aria-labelledby="frontServiceHeading">
+      <div class="front-modern-heading">
+        <span class="front-modern-step" aria-hidden="true">1</span>
+        <h2 id="frontServiceHeading">Usługa</h2>
+      </div>
+      <h3 id="serviceTitleFront">Rezerwacja konsultacji</h3>
+      <div class="front-modern-service-fields">
+        <div id="frontServiceSelectBox" class="front-service-select-box">
+          <label for="serviceSelect">Wybierz usługę *</label>
+          <select id="serviceSelect">
+            <option value="">Wybierz usługę</option>
+          </select>
+        </div>
+        <div id="frontStaffBox" class="front-staff-box hidden" style="display:none;">
+          <label for="staff">Wybierz specjalistę *</label>
+          <select id="staff">
+            <option value="">Specjalista</option>
+          </select>
+          <span class="front-staff-single-label">Specjalista</span>
+          <div id="frontStaffSingleInfo" class="front-staff-single-info hidden"></div>
+        </div>
+      </div>
+      <div id="frontServiceBox" class="front-service-box hidden">
+        <div id="frontServiceText" class="front-service-text hidden">
+          <p id="frontServiceDescription"></p>
+        </div>
+        <div id="frontServicePaymentBox" class="front-service-payment-box hidden">
+          <div id="frontServicePriceRow" class="front-service-price-row hidden">
+            <span>Cena usługi</span>
+            <strong id="frontServicePrice"></strong>
+          </div>
+          <div id="frontPaymentMessage" class="front-payment-message"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Etap 2: kalendarz i godziny. Układ kolumn nada CSS, bez zmiany kolejności DOM. -->
+    <section class="front-modern-section front-modern-appointment" aria-labelledby="frontAppointmentHeading">
+      <div class="front-modern-heading">
+        <span class="front-modern-step" aria-hidden="true">2</span>
+        <h2 id="frontAppointmentHeading">Wybierz datę i godzinę</h2>
+      </div>
+      <div class="front-modern-choice">
+        <section class="front-modern-panel front-modern-date" aria-labelledby="frontDateHeading">
+          <h3 id="frontDateHeading">Data wizyty *</h3>
+          <div id="frontMonthAnnouncement" class="front-modern-sr-only" role="status" aria-live="polite"></div>
+          <div id="calendar"></div>
+          <input type="hidden" id="date">
+          <div id="calendarLoader" style="display:none;">Ładowanie terminów...</div>
+          <div class="front-modern-legend" role="group" aria-label="Legenda kalendarza">
+            <span><i class="front-modern-dot" aria-hidden="true"></i>Dostępny</span>
+            <span><i class="front-modern-dot is-unavailable" aria-hidden="true"></i>Niedostępny</span>
+            <span><i class="front-modern-dot is-selected" aria-hidden="true"></i>Wybrany</span>
+          </div>
+        </section>
+        <section class="front-modern-panel front-modern-time" aria-labelledby="frontTimeHeading">
+          <h3 id="frontTimeHeading">Godzina wizyty</h3>
+          <p id="frontSelectedDateLabel" class="front-modern-date-label" hidden></p>
+          <!-- Pole time pozostaje jedynym polem odczytywanym przez istniejący zapis rezerwacji. -->
+          <label for="time">Wybierz godzinę *</label>
+          <select id="time">
+            <option value="">Wybierz godzinę *</option>
+          </select>
+          <!-- Pusty i ukryty do chwili poprawnej inicjalizacji warstwy prezentacyjnej JS. -->
+          <div id="frontTimeGrid" class="front-modern-time-grid" role="group" aria-label="Godziny wizyty" hidden></div>
+          <div id="frontBookingSummary" class="front-modern-summary" role="status" aria-live="polite" hidden>
+            <span>Podsumowanie rezerwacji</span>
+            <strong id="frontBookingSummaryText"></strong>
+          </div>
+          <p id="frontTimeLegend" class="front-modern-time-legend" hidden>Przekreślone godziny są niedostępne.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- Etap 3: dane klienta. Etykiety for pozwalają istniejącym funkcjom zmieniać nazwy i widoczność pól. -->
+    <section class="front-modern-section front-modern-customer" aria-labelledby="frontCustomerHeading">
+      <div class="front-modern-heading">
+        <span class="front-modern-step" aria-hidden="true">3</span>
+        <h2 id="frontCustomerHeading">Twoje dane</h2>
+      </div>
+      <div class="front-modern-customer-fields">
+        <div class="front-modern-field">
+          <label for="name">Imię i nazwisko *</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" placeholder="Imię i nazwisko *">
+        </div>
+        <div class="front-modern-field">
+          <label for="email">E-mail *</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" placeholder="Adres e-mail *">
+        </div>
+        <div class="front-modern-field">
+          <label for="phone">Telefon *</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" aria-required="true" placeholder="Numer telefonu * np 123456789" required>
+        </div>
+      </div>
+      <div class="front-modern-message">
+        <label for="note">Wiadomość</label>
+        <textarea id="note" name="note" placeholder="Twoja wiadomość..." aria-describedby="frontNotePrivacyHint"></textarea>
+        <p id="frontNotePrivacyHint" class="helper" data-front-field-hint="note">
+          Wpisz tylko informacje organizacyjne dotyczące rezerwacji. Nie podawaj danych wrażliwych ani informacji o stanie zdrowia.
+        </p>
+      </div>
+      <!-- Istniejące zabezpieczenia antybotowe pozostają poza układem wizualnym. -->
+      <input
+        type="text"
+        name="website"
+        id="website"
+        class="booking-honeypot"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      >
+      <input type="hidden" name="form_started_at" id="formStartedAt" value="">
+      <label class="front-consent hidden" id="frontLegalConsent" hidden>
+        <input type="checkbox" id="termsConsent">
+        <span>
+          Akceptuję
+          <a id="frontTermsLink" href="#" data-disabled="true" target="_blank" rel="noopener">regulamin</a>
+          oraz
+          <a id="frontPrivacyLink" href="#" data-disabled="true" target="_blank" rel="noopener">politykę prywatności</a>
+          usługodawcy <span id="frontProviderCompanyName"></span>.
+        </span>
+      </label>
+    </section>
+
+    <!-- Rezerwacja nadal jest obsługiwana przez istniejący listener bookBtn w app.js. -->
+    <div class="front-modern-actions">
+      <div id="frontPaymentRedirectInfo" class="front-payment-redirect-info hidden">
+        Po dokonaniu rezerwacji nastąpi przekierowanie do płatności online.
+      </div>
+      <button id="bookBtn" type="button" disabled>Zarezerwuj termin</button>
+      <div id="successBox" class="success" role="status" aria-live="polite"></div>
+      <div id="errorBox" class="error-box" role="alert"></div>
+      <div id="frontBookingProgress" class="front-modern-sr-only" role="status" aria-live="polite"></div>
+    </div>
   </div>
-
-  <div id="frontServiceSelectBox" class="front-service-select-box">
-    <label for="serviceSelect">Wybierz usługę *</label>
-    <select id="serviceSelect">
-      <option value="">Wybierz usługę</option>
-    </select>
-  </div>
-  
-  <div id="frontServiceBox" class="front-service-box hidden">
-  <div id="frontServiceText" class="front-service-text hidden">
-    <p id="frontServiceDescription"></p>
-  </div>
-
-  <div id="frontServicePaymentBox" class="front-service-payment-box hidden">
-   <div id="frontServicePriceRow" class="front-service-price-row hidden">
-  <span>Cena usługi</span>
-  <strong id="frontServicePrice"></strong>
-</div>
-
-    <div id="frontPaymentMessage" class="front-payment-message"></div>
-  </div>
-</div>
-
-  <input id="name" type="text" placeholder="Imię i nazwisko *">
-  <input id="email" type="email" placeholder="Adres e-mail *">
- <input id="phone" name="phone" type="tel" placeholder="Numer telefonu * np 123456789" required>
-
-<input
-  type="text"
-  name="website"
-  id="website"
-  class="booking-honeypot"
-  tabindex="-1"
-  autocomplete="off"
-  aria-hidden="true"
->
-
-<input
-  type="hidden"
-  name="form_started_at"
-  id="formStartedAt"
-  value=""
->
-
-
-  <div id="frontStaffBox" class="front-staff-box hidden" style="display:none;">
-    <label for="staff">Wybierz specjalistę *</label>
-    <br></br>
-    <select id="staff">
-      <option value="">Specjalista</option>
-    </select>
-    <div id="frontStaffSingleInfo" class="front-staff-single-info hidden"></div>
-  </div>
-  
-  <label for="date">Wybierz datę *</label>
-  <br></br>
- 
-  <div id="calendar"></div>
-<input type="hidden" id="date">
-  <div id="calendarLoader" style="display:none;">Ładowanie terminów...</div>
-  <label for="time">Wybierz godzinę *</label>
-  <select id="time">
-    <option value="">Wybierz godzinę *</option>
-  </select>
-
- <p id="frontNotePrivacyHint" class="helper" data-front-field-hint="note">
-  Wpisz tylko informacje organizacyjne dotyczące rezerwacji. Nie podawaj danych wrażliwych ani informacji o stanie zdrowia.
- </p>
- <textarea id="note" placeholder="Twoja wiadomość..." aria-describedby="frontNotePrivacyHint"></textarea>
-
-<label class="front-consent hidden" id="frontLegalConsent" hidden>
-  <input type="checkbox" id="termsConsent">
-  <span>
-    Akceptuję
-    <a
-      id="frontTermsLink"
-      href="#"
-      data-disabled="true"
-      target="_blank"
-      rel="noopener"
-    >regulamin</a>
-    oraz
-    <a
-      id="frontPrivacyLink"
-      href="#"
-      data-disabled="true"
-      target="_blank"
-      rel="noopener"
-    >politykę prywatności</a>
-    usługodawcy <span id="frontProviderCompanyName"></span>.
-  </span>
-</label>
-
-<div id="frontPaymentRedirectInfo" class="front-payment-redirect-info hidden">
-  Po kliknięciu „Zarezerwuj” zostaniesz przekierowany do płatności online.
-</div>
-
-<button id="bookBtn" type="button">Zarezerwuj</button>
-  
-  <div id="successBox" class="success">Rezerwacja została zapisana, potwierdzenie wyślemy na email.</div>
-  <div id="errorBox" class="error-box"></div>
 </div>
 
 <div class="box" id="tenantNotFoundView" hidden>
@@ -148,7 +192,7 @@
 
 <script src="assets/js/app-loader.js"></script>
 <script src="assets/js/app-loader-init.js"></script>
-<script src="assets/js/app.js?v=16"></script>
+<script src="assets/js/app.js?v=20"></script>
 <script src="assets/js/privacy-consent.js?v=1" defer></script>
 <footer class="front-footer app-footer" data-app-footer>
 

@@ -994,6 +994,27 @@ function booking_temporary_unavailable(string $message = ''): void
     ], 503);
 }
 
+// Zatrzymujemy rezerwację, gdy usługa wymaga przedpłaty, ale PayU nie jest dostępne.
+// W odpowiedzi nie ujawniamy szczegółów planu ani konfiguracji integracji.
+function booking_payment_configuration_error(string $reason): void
+{
+    booking_security_event(
+        'booking_create_payment_configuration_invalid',
+        $reason,
+        409,
+        'failed',
+        'high',
+        ['stage' => 'payment_configuration']
+    );
+
+    header('Cache-Control: no-store');
+    json_response([
+        'success' => false,
+        'error' => 'payment_configuration_invalid',
+        'message' => 'Błąd konfiguracji, skontaktuj się z administratorem.',
+    ], 409);
+}
+
 function booking_tenant_has_feature_or_temporary(string $tenantId, string $featureKey): bool
 {
     $context = plan_features_get_context($tenantId, 'booking_log_supabase_transient_error');
@@ -3518,11 +3539,15 @@ if ($staffId !== '' && !is_array($selectedService)) {
     }
 }
 
+// Brak funkcji PayU w planie nie może anulować przedpłaty przypisanej do usługi.
 if (
-    !booking_context_has_feature($bookingContext, 'online_payments')
-    || !booking_context_has_feature($bookingContext, 'payu')
+    $effectivePaymentRequiredConfigured
+    && (
+        !booking_context_has_feature($bookingContext, 'online_payments')
+        || !booking_context_has_feature($bookingContext, 'payu')
+    )
 ) {
-    $effectivePaymentRequiredConfigured = false;
+    booking_payment_configuration_error('payment_plan_feature_disabled');
 }
 
 if ($effectivePaymentRequiredConfigured && $effectivePaymentAmount <= 0) {
@@ -3566,8 +3591,12 @@ if ($effectivePaymentRequiredConfigured) {
         ? $payuIntegrationResult['row']
         : null;
 
-    if (is_array($payuIntegration)) {
-        $payuEnabled = !empty($payuIntegration['enabled']);
+    // Brak rekordu, wyłączona integracja lub nieprawidłowy typ enabled blokuje rezerwację.
+    $payuEnabled = is_array($payuIntegration)
+        && ($payuIntegration['enabled'] ?? null) === true;
+
+    if (!$payuEnabled) {
+        booking_payment_configuration_error('payu_integration_missing_or_disabled');
     }
 }
 

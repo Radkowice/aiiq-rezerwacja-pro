@@ -25,6 +25,13 @@ const HOLIDAYS = [
 ];
 
 let FRONT_PAYMENT_REQUIRED = false;
+let FRONT_MODERN_PAID = false;
+
+// Etykieta zależy tylko od ceny już otrzymanej z API. Nie ustala płatności ani ceny.
+function frontBookingButtonLabel() {
+  if (!getEl('frontBrandName')) return 'Zarezerwuj';
+  return FRONT_MODERN_PAID ? 'Rezerwuję termin z obowiązkiem zapłaty' : 'Zarezerwuj termin';
+}
 let FRONT_CALENDAR_ENABLED = false;
 let frontLegalDocumentsEnabled = false;
 let frontLegalProviderCompanyName = '';
@@ -283,13 +290,14 @@ function applyCalendarFrontStyle(style = {}) {
   root.style.setProperty('--front-width', `${width || 520}px`);
 }
 
+// Oznaczenie wymaganych pól zgodne z istniejącą walidacją zapisu.
 function setFieldLabel(inputId, text) {
   const input = getEl(inputId);
   if (!input) return;
 
   const label = document.querySelector(`label[for="${inputId}"]`);
   if (label && text) {
-    label.textContent = text;
+    label.textContent = input.required ? `${String(text).trim().replace(/\s*\*+$/, '')} *` : text;
   }
 
   if (text) {
@@ -323,6 +331,13 @@ function applyCalendarFormFields(fields = {}) {
     show_notes: fields.show_notes !== false
   };
 
+  // Telefon wymagany tylko wtedy, gdy jest włączony przez administratora.
+  const phone = getEl('phone');
+  if (phone) {
+    phone.required = FRONT_FORM_FIELDS.show_phone;
+    phone.setAttribute('aria-required', String(phone.required));
+  }
+
   setFieldLabel('name', fields.name_label || 'Imię i nazwisko');
   setFieldLabel('email', fields.email_label || 'E-mail');
   setFieldLabel('phone', fields.phone_label || 'Telefon');
@@ -349,7 +364,16 @@ function setFrontLogo(logoEl, logoUrl, titleText) {
 
   hideFrontLogo(logoEl);
 
-  if (!logoUrl || !publicPlanHasFeature('branding_logo')) {
+  // Jedynie branding nowego formularza: FREE ma stałe logo platformy.
+  const brandName = getEl('frontBrandName');
+  const useFreeLogo = !!brandName && isPublicFreePlan();
+  if (brandName) {
+    brandName.textContent = useFreeLogo ? 'Rezerwia' : (titleText || 'Rezerwacja online');
+    brandName.hidden = false;
+  }
+  if (useFreeLogo) logoUrl = '/assets/media/logo-rezerwia.png';
+
+  if (!logoUrl || (!useFreeLogo && !publicPlanHasFeature('branding_logo'))) {
     return;
   }
 
@@ -370,12 +394,15 @@ function setFrontLogo(logoEl, logoUrl, titleText) {
   logoEl.closest('.front-branding')?.classList.add('has-front-logo');
 
   logoEl.onload = () => {
-    logoEl.alt = titleText || 'Logo';
+    logoEl.alt = useFreeLogo ? 'Rezerwia' : (titleText || 'Logo');
     logoEl.hidden = false;
+    // Nazwa usługodawcy pozostaje widoczna przy jego logo; FREE zachowuje logo platformy.
+    if (brandName) brandName.hidden = useFreeLogo;
   };
 
   logoEl.onerror = () => {
     hideFrontLogo(logoEl);
+    if (brandName) brandName.hidden = false;
   };
 
   logoEl.src = resolvedLogoUrl;
@@ -795,6 +822,7 @@ function getStaffForSelectedService() {
 }
 
 function resetFrontDateAndTimeSelection() {
+  resetFrontTimePresentation();
   const dateInput = getEl('date');
   const timeInput = getEl('time');
 
@@ -831,6 +859,9 @@ function getFrontMonthAvailabilityParams(monthKey) {
 
   if (staffId) {
     params.set('staff_ref', staffId);
+  } else if (!FRONT_STAFF_REQUIRED && params.has('service_ref')) {
+    // Dla usługi bez personelu pobieramy godziny już wyliczone na serwerze.
+    params.set('include_times', '1');
   }
 
   return params;
@@ -841,7 +872,8 @@ function getFrontMonthAvailabilityCacheKey(monthKey) {
   return [
     monthKey,
     params.get('service_ref') || '',
-    params.get('staff_ref') || ''
+    params.get('staff_ref') || '',
+    params.get('include_times') || ''
   ].join('|');
 }
 
@@ -1095,6 +1127,13 @@ function renderFrontService(service) {
 
   FRONT_PAYMENT_REQUIRED = paymentRequired;
 
+  // Nie zmieniamy disabled ani komunikatów zapisu/przekierowania.
+  if (getEl('frontBrandName')) {
+    FRONT_MODERN_PAID = Number.isFinite(Number(service?.price_amount)) && hasPayablePrice;
+    const button = getEl('bookBtn');
+    if (button && !button.disabled) button.textContent = frontBookingButtonLabel();
+  }
+
   if (titleEl) {
     titleEl.textContent = serviceName || 'Rezerwacja terminu';
   }
@@ -1281,7 +1320,7 @@ function showError(message) {
   const errorBox = getEl('errorBox');
   const successBox = getEl('successBox');
 
-  if (successBox) successBox.style.display = 'none';
+  if (successBox) { successBox.style.display = 'none'; successBox.textContent = ''; }
   if (errorBox) {
     errorBox.textContent = message;
     errorBox.style.display = 'block';
@@ -1292,7 +1331,7 @@ function showSuccess(message) {
   const errorBox = getEl('errorBox');
   const successBox = getEl('successBox');
 
-  if (errorBox) errorBox.style.display = 'none';
+  if (errorBox) { errorBox.style.display = 'none'; errorBox.textContent = ''; }
   if (successBox) {
     successBox.textContent = message;
     successBox.style.display = 'block';
@@ -1308,7 +1347,7 @@ function applyFrontCalendarEnabledState() {
   if (FRONT_CALENDAR_ENABLED === true) {
     if (bookBtn) {
       bookBtn.disabled = false;
-      bookBtn.textContent = 'Zarezerwuj';
+      bookBtn.textContent = frontBookingButtonLabel();
     }
 
     if (calendar) {
@@ -1349,6 +1388,7 @@ function applyFrontCalendarEnabledState() {
     dateEl.value = '';
   }
 
+  resetFrontTimePresentation();
   if (timeEl) {
     timeEl.innerHTML = '<option value="">Kalendarz wyłączony</option>';
     timeEl.disabled = true;
@@ -1453,20 +1493,20 @@ function clearMessages() {
   const errorBox = getEl('errorBox');
   const successBox = getEl('successBox');
 
-  if (errorBox) errorBox.style.display = 'none';
-  if (successBox) successBox.style.display = 'none';
+  if (errorBox) { errorBox.style.display = 'none'; errorBox.textContent = ''; }
+  if (successBox) { successBox.style.display = 'none'; successBox.textContent = ''; }
 }
 
 function clearFieldErrors() {
   ['name', 'email', 'phone', 'date', 'time'].forEach(id => {
     const el = getEl(id);
-    if (el) el.classList.remove('field-error');
+    if (el) { el.classList.remove('field-error'); el.removeAttribute('aria-invalid'); }
   });
 }
 
 function markFieldError(id) {
   const el = getEl(id);
-  if (el) el.classList.add('field-error');
+  if (el) { el.classList.add('field-error'); el.setAttribute('aria-invalid', 'true'); }
 }
 
 function validateEmail(email) {
@@ -1615,13 +1655,188 @@ function isGlobalRuleBlocked(dateStr, blockSettings = {}) {
   return false;
 }
 
+// Nowa siatka jest wyłącznie widokiem istniejącego select #time.
+function resetFrontTimePresentation() {
+  const grid = getEl('frontTimeGrid');
+  if (!grid) return;
+  grid.replaceChildren();
+  grid.hidden = true;
+  for (const id of ['frontSelectedDateLabel', 'frontBookingSummary', 'frontTimeLegend']) {
+    const el = getEl(id);
+    if (el) el.hidden = true;
+  }
+  // Nie pozostawiamy poprzedniego terminu w ukrytym podsumowaniu.
+  for (const id of ['frontSelectedDateLabel', 'frontBookingSummaryText']) {
+    const el = getEl(id);
+    if (el) el.textContent = '';
+  }
+  const time = getEl('time');
+  if (time) time.hidden = false;
+  const label = document.querySelector('label[for="time"]');
+  if (label) label.hidden = false;
+}
+
+// Kontekst służy wyłącznie sprawdzeniu aktualności widoku, nie zmienia odpowiedzi API.
+function frontTimePresentationContext() {
+  return JSON.stringify([getEl('date')?.value || '', getEl('serviceSelect')?.value || '', getSelectedStaffId()]);
+}
+
+// Wyświetlamy datę w formacie lokalnym, bez wstawiania HTML.
+function formatFrontSelectedDate(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+  const parsed = new Date(`${date}T00:00:00`);
+  if (!Number.isFinite(parsed.getTime()) || formatLocalDate(parsed) !== date) return '';
+  return new Intl.DateTimeFormat('pl-PL', {day:'numeric', month:'long', year:'numeric'}).format(parsed);
+}
+
+function isFrontTimeValue(value) {
+  return typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+// Spójność listy godzin z odpowiedzią miesięczną; brak danych nie oznacza dostępności.
+function getFrontServiceDayTimes(entry) {
+  if (!entry || !Array.isArray(entry.times) || !entry.times.every(isFrontTimeValue) ||
+      new Set(entry.times).size !== entry.times.length || entry.times_count !== entry.times.length ||
+      entry.available !== (entry.times.length > 0)) {
+    throw new Error('Nie udało się potwierdzić dostępności usługi.');
+  }
+  return [...entry.times];
+}
+
+// Przed zapisem odświeżamy dostępność tej samej usługi; bez zmiany cache i payloadu rezerwacji.
+async function fetchFrontServiceDayTimes(date, serviceRef) {
+  const params = new URLSearchParams({month: date.slice(0, 7), service_ref: serviceRef, include_times: '1'});
+  const res = await fetch(`/api/booking/availability-month.php?${params.toString()}`, {cache: 'no-store'});
+  const data = await res.json().catch(() => null);
+  if (!res.ok || data?.success !== true || data.month !== date.slice(0, 7) || !data.days) {
+    throw new Error('Nie udało się potwierdzić dostępności usługi.');
+  }
+  return getFrontServiceDayTimes(data.days[date]);
+}
+
+// Przekreślenia wyłącznie dla znanej siatki; brak danych nie oznacza zajętości.
+function getFrontPresentationCandidates(date, staffData, settings) {
+  if (!staffData) {
+    if (settings?.serviceSlots === true) {
+      // Siatka służy wyłącznie prezentacji; wybieralne godziny pochodzą z API.
+      const duration = Number(selectedService?.service_duration_minutes ?? calendarSettings.consultation_duration);
+      const pause = Number(selectedService?.service_break_minutes ?? calendarSettings.consultation_break);
+      if (!Number.isInteger(duration) || duration < 1 || duration > 1440 ||
+          !Number.isInteger(pause) || pause < 0 || pause > 1440) return [];
+      return generateTimeSlots(duration, pause).filter(isFrontTimeValue);
+    }
+    if (FRONT_USING_PUBLIC_SERVICES && (
+      (hasFrontValue(selectedService?.service_duration_minutes) && Number(selectedService.service_duration_minutes) !== Number(calendarSettings.consultation_duration)) ||
+      (hasFrontValue(selectedService?.service_break_minutes) && Number(selectedService.service_break_minutes) !== Number(calendarSettings.consultation_break))
+    )) return [];
+    return Array.isArray(settings?.workingHours) ? settings.workingHours.filter(isFrontTimeValue) : [];
+  }
+  if (!Array.isArray(staffData.availability)) return [];
+  const staff = getSelectedFrontStaff();
+  const knownValue = (key, fallback) => staff && Object.prototype.hasOwnProperty.call(staff,key) ? (staff[key] ?? fallback) : undefined;
+  const duration = Number(FRONT_USING_PUBLIC_SERVICES && hasFrontValue(selectedService?.service_duration_minutes)
+    ? selectedService.service_duration_minutes : knownValue('service_duration_minutes', calendarSettings.consultation_duration));
+  const pause = Number(FRONT_USING_PUBLIC_SERVICES && hasFrontValue(selectedService?.service_break_minutes)
+    ? selectedService.service_break_minutes : knownValue('service_break_minutes', calendarSettings.consultation_break));
+  if (!Number.isInteger(duration) || duration < 1 || duration > 1440 || !Number.isInteger(pause) || pause < 0 || pause > 1440) return [];
+  const weekday = new Date(`${date}T00:00:00`).getDay() || 7;
+  const minutes = t => Number(t.slice(0,2))*60 + Number(t.slice(3,5));
+  const candidates = new Set();
+  for (const row of staffData.availability) {
+    if (row?.is_active !== true || Number(row.weekday) !== weekday || !isFrontTimeValue(row.start_time) || !isFrontTimeValue(row.end_time)) continue;
+    for (let t=minutes(row.start_time); t+duration<=minutes(row.end_time); t+=duration+pause) {
+      candidates.add(`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`);
+    }
+  }
+  return [...candidates];
+}
+
+// Podsumowanie odczytuje wartość pola time; nie tworzy własnego stanu rezerwacji.
+function updateFrontTimeSummary() {
+  const grid = getEl('frontTimeGrid');
+  if (!grid) return;
+  const time = getEl('time');
+  const date = formatFrontSelectedDate(getEl('date')?.value || '');
+  const chosen = time?.value || '';
+  const summary = getEl('frontBookingSummary');
+  const text = getEl('frontBookingSummaryText');
+  const show = !grid.hidden && !!date && isFrontTimeValue(chosen) && !time.disabled;
+  if (summary) summary.hidden = !show;
+  if (text) {
+    // Tylko dane już widoczne w formularzu; nie wyliczamy cen ani płatności.
+    const service = getEl('serviceTitleFront')?.textContent?.trim();
+    const staff = getEl('staff');
+    const person = staff && !staff.disabled && staff.value ? staff.selectedOptions[0]?.textContent?.trim() : '';
+    const price = getEl('frontServicePrice')?.textContent?.trim();
+    text.textContent = show ? [service, person, `${date} · ${chosen}`, price, FRONT_MODERN_PAID ? 'Z obowiązkiem zapłaty' : ''].filter(Boolean).join(' · ') : '';
+  }
+  grid.querySelectorAll('button').forEach(button => {
+    const selected = !button.disabled && button.dataset.time === chosen;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+}
+
+// Błąd prezentacji nie może przerywać dotychczasowego przepływu rezerwacji.
+function renderFrontTimeGrid(date, context, staffData, settings) {
+  const grid = getEl('frontTimeGrid');
+  const time = getEl('time');
+  if (!grid || !time) return;
+  resetFrontTimePresentation();
+  if (frontTimePresentationContext() !== context || time.disabled) return;
+  try {
+    const options = Array.from(time.options).filter(o => o.value && !o.disabled);
+    // Nie ukrywamy oryginalnego select, jeśli jego danych nie umiemy bezstratnie przedstawić.
+    if (!options.length || !options.every(o => isFrontTimeValue(o.value))) return;
+    const available = options.map(o=>o.value);
+    const allowed = new Set(available);
+    const candidates = getFrontPresentationCandidates(date,staffData,settings);
+    const candidateSet = new Set(candidates);
+    const known = candidates.length > 0 && available.every(t => candidateSet.has(t));
+    const display = [...new Set(known ? [...candidates, ...available] : available)].sort();
+    const label = document.querySelector('label[for="time"]');
+    for (const value of display) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = value; btn.dataset.time = value;
+      btn.disabled = !allowed.has(value); btn.setAttribute('aria-pressed','false');
+      if (btn.disabled) btn.setAttribute('aria-label',`${value} – niedostępna`);
+      btn.addEventListener('click', () => {
+        if (btn.disabled || time.disabled || frontTimePresentationContext() !== context || !Array.from(time.options).some(o=>o.value===value && !o.disabled)) return;
+        time.value = value;
+        time.dispatchEvent(new Event('change', {bubbles:true}));
+      });
+      grid.appendChild(btn);
+    }
+    const dateLabel = getEl('frontSelectedDateLabel');
+    if (dateLabel) { dateLabel.textContent = formatFrontSelectedDate(date); dateLabel.hidden = !dateLabel.textContent; }
+    grid.hidden = false;
+    time.hidden = true;
+    if (label) label.hidden = true;
+    const legend = getEl('frontTimeLegend');
+    if (legend) legend.hidden = !display.some(t=>!allowed.has(t));
+    updateFrontTimeSummary();
+  } catch (error) {
+    resetFrontTimePresentation();
+    console.warn('Nie udało się wyświetlić kafelków godzin.', error);
+  }
+}
+
+// Numer renderowania odrzuca spóźnione odpowiedzi, także przy powrocie do tego samego dnia.
+let frontTimeRenderId = 0;
 async function renderTimeOptions() {
+  const renderId = ++frontTimeRenderId;
   const timeEl = getEl('time');
   const dateEl = getEl('date');
 
   if (!timeEl || !dateEl) return;
 
   const selectedDate = dateEl.value;
+  resetFrontTimePresentation();
+  let presentationContext = frontTimePresentationContext();
+  const isCurrent = () => renderId === frontTimeRenderId && frontTimePresentationContext() === presentationContext;
+  const serviceWithoutStaff = !FRONT_STAFF_REQUIRED && FRONT_USING_PUBLIC_SERVICES && !!selectedServiceId;
+  let presentationStaff = null;
+  let presentationSettings = null;
 
   timeEl.innerHTML = '<option value="">Wybierz godzinę *</option>';
 
@@ -1629,6 +1844,7 @@ async function renderTimeOptions() {
 
   try {
     const monthAvailabilityState = await ensureFrontMonthAvailabilityForDate(selectedDate);
+    if (!isCurrent()) return;
 
     if (
       !monthAvailabilityState.ready ||
@@ -1661,12 +1877,15 @@ async function renderTimeOptions() {
       });
 
       const staffData = await staffRes.json().catch(() => null);
+      if (!isCurrent()) return;
 
       if (isFrontStaffLockedResponse(staffRes)) {
         resetFrontStaffSelectionState();
         renderFrontServiceSelect();
+        presentationContext = frontTimePresentationContext();
 
         const settings = await getSettings(selectedDate);
+        presentationSettings = settings;
         availableTimes = Array.isArray(settings?.availableTimes)
           ? settings.availableTimes
           : [];
@@ -1676,14 +1895,21 @@ async function renderTimeOptions() {
         }
 
         availableTimes = staffData.availableTimes;
+        presentationStaff = staffData;
       }
+    } else if (serviceWithoutStaff) {
+      // Ten sam algorytm serwerowy, który oznacza dostępne dni, zwraca ich godziny.
+      availableTimes = getFrontServiceDayTimes(monthAvailabilityState.entry);
+      presentationSettings = {serviceSlots: true};
     } else {
       const settings = await getSettings(selectedDate);
+      presentationSettings = settings;
       availableTimes = Array.isArray(settings?.availableTimes)
         ? settings.availableTimes
         : [];
     }
 
+    if (!isCurrent()) return;
     const filteredTimes = filterFrontTimesByMinNotice(selectedDate, availableTimes);
 
     if (!filteredTimes.length) return;
@@ -1694,13 +1920,18 @@ async function renderTimeOptions() {
       option.textContent = time;
       timeEl.appendChild(option);
     });
+    renderFrontTimeGrid(selectedDate, presentationContext, presentationStaff, presentationSettings);
   } catch (e) {
+    if (!isCurrent()) return;
+    resetFrontTimePresentation();
     console.error('renderTimeOptions error:', e);
     timeEl.innerHTML = '';
 
     const option = document.createElement('option');
     option.value = '';
-    option.textContent = 'Nie udało się pobrać dostępnych godzin dla wybranego pracownika. Wybierz inny termin albo spróbuj ponownie.';
+    option.textContent = serviceWithoutStaff
+      ? 'Nie udało się pobrać dostępnych godzin usługi. Wybierz inny termin albo spróbuj ponownie.'
+      : 'Nie udało się pobrać dostępnych godzin dla wybranego pracownika. Wybierz inny termin albo spróbuj ponownie.';
     timeEl.appendChild(option);
   }
 }
@@ -1845,14 +2076,11 @@ async function getSettings(date = '', options = {}) {
   return buildSettingsFromBlockedPayload(data, date);
 }
 
-function generateTimeSlots() {
+function generateTimeSlots(duration = calendarSettings.consultation_duration, breakTime = calendarSettings.consultation_break) {
   const slots = [];
 
   const [startH, startM] = calendarSettings.work_start.split(':').map(Number);
   const [endH, endM] = calendarSettings.work_end.split(':').map(Number);
-
-  const duration = calendarSettings.consultation_duration;
-  const breakTime = calendarSettings.consultation_break;
 
   let current = startH * 60 + startM;
   const end = endH * 60 + endM;
@@ -1923,9 +2151,9 @@ function renderCalendarUI() {
 
   let html = `
     <div class="calendar-header">
-      <button id="prevMonth" type="button">‹</button>
-      <div class="month-title">${monthNames[month]} ${year}</div>
-      <button id="nextMonth" type="button">›</button>
+      <button id="prevMonth" type="button" aria-label="Poprzedni miesiąc">‹</button>
+      <div class="month-title" tabindex="-1">${monthNames[month]} ${year}</div>
+      <button id="nextMonth" type="button" aria-label="Następny miesiąc">›</button>
     </div>
 
     <div class="calendar-weekdays">
@@ -1975,11 +2203,24 @@ function renderCalendarUI() {
     if (isToday) classes.push('today');
     if (isSelected && !dayDisabled) classes.push('selected');
 
-    html += `<div class="${classes.join(' ')}" data-date="${dateStr}">${day}</div>`;
+    // Te same klasy i reguły dnia, tylko dostępny klawiaturą element w nowym widoku.
+    if (getEl('frontTimeGrid')) {
+      html += `<button type="button" class="${classes.join(' ')}" data-date="${dateStr}" aria-label="${formatFrontSelectedDate(dateStr)}${dayDisabled ? ' – niedostępny' : ''}" aria-pressed="${isSelected && !dayDisabled}"${dayDisabled ? ' disabled' : ''}>${day}</button>`;
+    } else {
+      html += `<div class="${classes.join(' ')}" data-date="${dateStr}">${day}</div>`;
+    }
   }
 
   html += '</div>';
+  // Zachowujemy fokus wyłącznie wtedy, gdy znajdował się w przebudowywanym kalendarzu.
+  const active = document.activeElement;
+  const restoreFocus = active && container.contains(active);
+  const activeDay = restoreFocus ? active.dataset.date : '';
+  const activeId = restoreFocus ? active.id : '';
   container.innerHTML = html;
+  const announcement = getEl('frontMonthAnnouncement');
+  const monthLabel = `${monthNames[month]} ${year}`;
+  if (announcement && announcement.textContent !== monthLabel) announcement.textContent = monthLabel;
 
   const prevBtn = getEl('prevMonth');
   const nextBtn = getEl('nextMonth');
@@ -2006,6 +2247,13 @@ function renderCalendarUI() {
         renderCalendarUI();
       }
     };
+  }
+
+  if (restoreFocus) {
+    const target = activeDay
+      ? Array.from(container.querySelectorAll('button[data-date]')).find(el => el.dataset.date === activeDay && !el.disabled)
+      : ['prevMonth', 'nextMonth'].includes(activeId) ? getEl(activeId) : null;
+    (target && !target.disabled ? target : container.querySelector('.month-title'))?.focus({preventScroll: true});
   }
 
   document.querySelectorAll('.day[data-date]:not(.disabled)').forEach(el => {
@@ -2190,12 +2438,17 @@ if (FRONT_STAFF_REQUIRED) {
   if (!booking.time) {
     markFieldError('time');
     showError('Wybierz godzinę konsultacji');
-    timeInput.focus();
+    // Fokus widocznego kafelka zamiast ukrytego select, bez zmiany walidacji.
+    const firstTime = getEl('frontTimeGrid')?.querySelector('button:not(:disabled)');
+    (firstTime || timeInput).focus();
     return;
   }
 
   bookBtn.disabled = true;
   bookBtn.innerHTML = '⏳ Zapisywanie...';
+  bookBtn.setAttribute('aria-busy', 'true');
+  const bookingProgress = getEl('frontBookingProgress');
+  if (bookingProgress) bookingProgress.textContent = 'Zapisywanie rezerwacji.';
 
   try {
     let finalAvailable = [];
@@ -2240,6 +2493,13 @@ if (FRONT_STAFF_REQUIRED) {
         }
 
         finalAvailable = staffData.availableTimes;
+      }
+    } else if (booking.service_ref) {
+      const context = frontTimePresentationContext();
+      finalAvailable = await fetchFrontServiceDayTimes(booking.date, booking.service_ref);
+      if (frontTimePresentationContext() !== context) {
+        showError('Zmieniono termin lub usługę. Sprawdź wybór i spróbuj ponownie.');
+        return;
       }
     } else {
       const settings = await getSettings(booking.date, { forceFresh: true });
@@ -2299,6 +2559,7 @@ if (FRONT_STAFF_REQUIRED) {
     
     if (result.payment_required === true) {
       bookBtn.innerHTML = '⏳ Przekierowanie do płatności...';
+      if (bookingProgress) bookingProgress.textContent = 'Przekierowanie do płatności online.';
 
       const payuRes = await fetch('/api/payments/payu-create-order.php', {
         method: 'POST',
@@ -2336,6 +2597,7 @@ if (FRONT_STAFF_REQUIRED) {
     dateInput.value = '';
     noteInput.value = '';
     timeInput.innerHTML = '<option value="">Wybierz godzinę *</option>';
+    resetFrontTimePresentation();
 
     try {
       await getSettings('', { forceFresh: true });
@@ -2355,8 +2617,10 @@ if (FRONT_STAFF_REQUIRED) {
     console.error('saveBooking error:', error);
     showError('Błąd połączenia z serwerem. Spróbuj ponownie za chwilę.');
   } finally {
+    bookBtn.removeAttribute('aria-busy');
+    if (bookingProgress) bookingProgress.textContent = '';
     bookBtn.disabled = false;
-    bookBtn.innerHTML = 'Zarezerwuj';
+    bookBtn.textContent = frontBookingButtonLabel();
   }
 }
 
@@ -2639,7 +2903,7 @@ async function loadFrontBootstrap() {
     data = await res.json().catch(() => null);
   } catch (error) {
     console.error('loadFrontBootstrap error:', error);
-    return false;
+    return 'temporary_unavailable';
   }
 
   if (res.status === 404 && data?.error === 'tenant_not_found') {
@@ -2648,9 +2912,15 @@ async function loadFrontBootstrap() {
     return 'tenant_not_found';
   }
 
+  if (res.status === 503 && data?.error === 'temporary_unavailable') {
+    // Nie obchodzimy odmowy konfiguracji planu alternatywnymi endpointami.
+    return 'temporary_unavailable';
+  }
+
   if (!res.ok || data?.success !== true) {
-    console.warn('Bootstrap frontu niedostępny, używam starego ładowania.', data?.error || res.status);
-    return false;
+    // Każdy błąd wymaganego bootstrapu kończy wczytywanie formularza.
+    console.warn('Bootstrap frontu niedostępny.', res.status);
+    return 'temporary_unavailable';
   }
 
   applyFrontSeoData(data.seo || {});
@@ -2683,6 +2953,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const bootstrapResult = await loadFrontBootstrap();
 
     if (bootstrapResult === 'tenant_not_found') {
+      return;
+    }
+
+    if (bootstrapResult === 'temporary_unavailable') {
+      const message = 'Nie można chwilowo potwierdzić konfiguracji kalendarza. Odśwież stronę i spróbuj ponownie.';
+      showError(message);
+      if (window.AppLoader) window.AppLoader.fail(message);
       return;
     }
 
@@ -2776,6 +3053,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (timeEl && !timeEl.value) {
     timeEl.innerHTML = '<option value="">Wybierz godzinę *</option>';
   }
+  if (timeEl && getEl('frontTimeGrid')) timeEl.addEventListener('change', updateFrontTimeSummary);
 
   if (serviceSelect) {
     serviceSelect.addEventListener('change', async () => {

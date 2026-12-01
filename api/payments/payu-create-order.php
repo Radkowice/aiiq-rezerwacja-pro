@@ -448,7 +448,29 @@ try {
     // Reconstruct it only from the DB-owned booking_create_request_key, never from frontend input.
     $paymentIdempotencyKey = 'booking-create-payment-v1:' . $requestKey;
 
-    if (!tenant_has_feature($tenantId, 'online_payments') || !tenant_has_feature($tenantId, 'payu')) {
+    $paymentStates = [
+        tenant_feature_state($tenantId, 'online_payments'),
+        tenant_feature_state($tenantId, 'payu'),
+    ];
+
+    if (in_array('unknown', $paymentStates, true)) {
+        payu_create_order_security_event(
+            'payu_create_order_plan_unavailable',
+            'plan_context_unavailable',
+            503,
+            'failed',
+            'medium',
+            $tenantId,
+            null,
+            'feature_check'
+        );
+        payu_create_order_response([
+            'success' => false,
+            'error' => 'Nie można chwilowo rozpocząć płatności. Spróbuj ponownie za moment.',
+        ], 503);
+    }
+
+    if ($paymentStates !== ['enabled', 'enabled']) {
         payu_create_order_security_event(
             'payu_create_order_feature_denied',
             'payu_feature_denied',

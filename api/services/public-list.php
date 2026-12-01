@@ -97,6 +97,13 @@ if (!$tenantId) {
 $tenantId = (string) $tenantId;
 $refSecret = public_response_ref_secret($supabaseKey);
 
+if (!empty(plan_features_get_context($tenantId)['temporary_error'])) {
+    public_services_json([
+        'success' => false,
+        'error' => 'temporary_unavailable',
+    ], 503);
+}
+
 if (!tenant_has_feature($tenantId, 'multiple_services')) {
     public_services_json([
         'success' => true,

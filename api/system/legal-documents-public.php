@@ -71,7 +71,20 @@ $provider = [
     'company_full_name' => getProviderCompanyFullName($supabaseUrl, $serviceRoleKey, $schema, (string) $tenantId),
 ];
 
-if (!tenant_has_feature((string) $tenantId, 'legal_documents')) {
+$legalState = tenant_feature_state((string) $tenantId, 'legal_documents');
+
+if ($legalState === 'unknown') {
+    http_response_code(503);
+    header('Cache-Control: no-store');
+    header('Retry-After: 30');
+    echo json_encode([
+        'success' => false,
+        'error' => 'temporary_unavailable',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($legalState === 'disabled') {
     echo json_encode([
         'success' => true,
         'enabled' => false,

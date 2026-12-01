@@ -214,6 +214,43 @@ function serviceSettingsSupabaseRequest(
     ];
 }
 
+// Odczyt GET wymaga poprawnej listy PostgREST, a nie dowolnego JSON 2xx.
+function serviceSettingsReadRows(array $result, string $tenantId): ?array
+{
+    if (empty($result['ok']) || !is_string($result['body'] ?? null)) {
+        return null;
+    }
+
+    $decoded = json_decode($result['body']);
+    if (!is_array($decoded) || count($decoded) > 1) {
+        return null;
+    }
+
+    foreach ($decoded as $row) {
+        if (!($row instanceof stdClass) || get_object_vars($row) === []) {
+            return null;
+        }
+        // select=* zawiera identyfikator tenanta i pola wymagane przez formularz.
+        if (($row->tenant_id ?? null) !== $tenantId) {
+            return null;
+        }
+        foreach (['service_name', 'payment_required', 'price_amount', 'price_currency'] as $key) {
+            if (!property_exists($row, $key)) {
+                return null;
+            }
+        }
+        if (!is_bool($row->payment_required)
+            || ($row->service_name !== null && !is_string($row->service_name))
+            || ($row->price_currency !== null && !is_string($row->price_currency))
+            || ($row->price_amount !== null && !is_numeric($row->price_amount))) {
+            return null;
+        }
+    }
+
+    $rows = json_decode($result['body'], true);
+    return is_array($rows) && array_is_list($rows) ? $rows : null;
+}
+
 function serviceSettingsPublicSettings($settings): ?array
 {
     if (!is_array($settings)) {
@@ -251,6 +288,16 @@ function serviceSettingsPublicSettings($settings): ?array
 }
 
 if ($method === 'GET') {
+    // Przy nieznanym planie nie zwracamy sukcesu z okrojonymi ustawieniami płatności.
+    if (!empty($planContext['temporary_error'])) {
+        header('Cache-Control: no-store');
+        sendServiceSettingsJson([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie można chwilowo potwierdzić uprawnień. Spróbuj ponownie za moment.',
+        ], 503);
+    }
+
     $url = $supabaseUrl
         . '/rest/v1/tenant_service_settings'
         . '?tenant_id=eq.' . urlencode($tenantId)
@@ -264,14 +311,16 @@ if ($method === 'GET') {
         $schema
     );
 
-    if (!$result['ok']) {
+    $rows = serviceSettingsReadRows($result, $tenantId);
+    if ($rows === null) {
+        // Nie odblokowujemy zapisu ustawień na podstawie błędnego obiektu 200.
         sendServiceSettingsJson([
             'success' => false,
-            'error' => 'Nie udało się pobrać ustawień usługi',
-        ], 500);
+            'error' => 'temporary_unavailable',
+        ], 503);
     }
 
-    $settings = $result['json'][0] ?? null;
+    $settings = $rows[0] ?? null;
 
     sendServiceSettingsJson([
         'success' => true,
@@ -292,6 +341,16 @@ if ($method === 'POST') {
     
     
     $section = (string) ($input['section'] ?? '');
+
+    // Brak pewności planu blokuje zapis sekcji usługi przed jakąkolwiek mutacją.
+    if ($section !== 'company_contact' && !empty($planContext['temporary_error'])) {
+        header('Cache-Control: no-store');
+        sendServiceSettingsJson([
+            'success' => false,
+            'error' => 'temporary_unavailable',
+            'message' => 'Nie można chwilowo potwierdzić uprawnień. Spróbuj ponownie za moment.',
+        ], 503);
+    }
 
     if ($section === 'company_contact') {
         $forbiddenFields = [
