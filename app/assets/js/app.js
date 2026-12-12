@@ -2424,14 +2424,20 @@ if (FRONT_STAFF_REQUIRED) {
   if (!booking.date) {
     markFieldError('date');
     showError('Wybierz datę konsultacji');
-    dateInput.focus();
+    const calendar = getEl('calendar');
+    if (dateInput.type !== 'hidden') dateInput.focus();
+    else (calendar?.querySelector('button[data-date]:not(:disabled)') ||
+      calendar?.querySelector('.month-title'))?.focus();
     return;
   }
 
   if (!isDateAllowed(booking.date)) {
     markFieldError('date');
     showError('Wybrana data jest niedostępna');
-    dateInput.focus();
+    const calendar = getEl('calendar');
+    if (dateInput.type !== 'hidden') dateInput.focus();
+    else (calendar?.querySelector('button[data-date]:not(:disabled)') ||
+      calendar?.querySelector('.month-title'))?.focus();
     return;
   }
 
@@ -2547,7 +2553,7 @@ if (FRONT_STAFF_REQUIRED) {
     try {
       result = JSON.parse(text);
     } catch (e) {
-      console.error('Nieprawidłowy JSON z book.php:', text);
+      console.error('Nieprawidłowy JSON z book.php. HTTP:', res.status);
       showError('Rezerwacja mogła zostać zapisana, ale odpowiedź serwera była nieprawidłowa');
       return;
     }
@@ -2575,7 +2581,7 @@ if (FRONT_STAFF_REQUIRED) {
       try {
         payuResult = JSON.parse(payuText);
       } catch (e) {
-        console.error('Nieprawidłowy JSON z payu-create-order.php:', payuText);
+        console.error('Nieprawidłowy JSON z payu-create-order.php. HTTP:', payuRes.status);
         showError('Rezerwacja została zapisana, ale odpowiedź płatności była nieprawidłowa.');
         return;
       }

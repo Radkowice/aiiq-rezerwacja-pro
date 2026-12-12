@@ -1,1257 +1,743 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="pl">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rezerwia | AI-IQ Rezerwacja Pro – kalendarz rezerwacji dla firm</title>
-  <meta name="description"
-    content="Przyjmuj rezerwacje online, porządkuj terminarz, zarządzaj personelem i udostępnij klientom wygodną stronę zapisów.">
-  <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#142238">
-
-  <link rel="canonical" href="https://rezerwacja-ai-iq.pl/">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-
-  <meta property="og:locale" content="pl_PL">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Rezerwia | AI-IQ Rezerwacja Pro – kalendarz rezerwacji dla firm">
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="index,follow" name="robots" />
+  <title>Rezerwia – system rezerwacji online dla firm usługowych</title>
+  <meta
+    content="Rezerwacje online dla salonów, masażu, fryzjerów, trenerów i innych firm usługowych. Mniej chaosu, więcej spokoju. Wypróbuj demo Rezerwii."
+    name="description" />
+  <script src="/sprzedaz/assets/lejek-theme.js?v=559764e7dd6a"></script>
+  <link href="/sprzedaz/assets/oferta.css?v=34c104e75f63" rel="stylesheet" />
+  <script defer="" src="/sprzedaz/assets/lejek-k28.js?v=cf0de6f58d97"></script>
+  <link rel="canonical" href="https://rezerwacja-ai-iq.pl/" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+  <meta name="theme-color" content="#142238" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Rezerwia – system rezerwacji online dla firm usługowych" />
   <meta property="og:description"
-    content="Przyjmuj zapisy online, zarządzaj terminarzem, usługami i personelem w jednym miejscu.">
-  <meta property="og:url" content="https://rezerwacja-ai-iq.pl/">
-  <meta property="og:image" content="https://rezerwacja-ai-iq.pl/sprzedaz/media/rezerwacje.png">
-
-  <link rel="stylesheet" href="/sprzedaz/assets/oferta.css?v=20261110-2">
+    content="Mniej chaosu. Więcej spokoju. Klienci sami wybierają terminy, a Ty zajmujesz się tym, co robisz najlepiej. Sprawdź Rezerwię." />
+  <meta property="og:url" content="https://rezerwacja-ai-iq.pl/" />
+  <meta property="og:image" content="https://rezerwacja-ai-iq.pl/sprzedaz/media/rezerwia-og-k29-v16.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="570" />
+  <meta property="og:image:alt" content="Demonstracyjny panel administratora Rezerwii" />
 </head>
 
-<body>
-  <section id="aiiq-rezerwacja-pro" class="aiiq-rp-page" aria-label="Rezerwia">
-    <header class="aiiq-rp-site-header">
-      <div class="aiiq-rp-shell aiiq-rp-site-header-inner">
-        <a class="aiiq-rp-brand" href="https://ai-iq.pl/"
-          aria-label="Producent AI-IQ — przejdź do strony głównej ai-iq.pl">
-          <img class="aiiq-rp-brand-logo" src="/favicon.png" width="44" height="44" alt="">
-          <span class="aiiq-rp-brand-copy">
-            <strong>AI-IQ</strong>
-          </span>
-        </a>
-
-        <nav class="aiiq-rp-primary-nav" aria-label="Nawigacja po stronie Rezerwia">
-          <a href="#demo">Demo</a>
-          <a href="#funkcje">Funkcje</a>
-          <a href="#plany">Plany</a>
-          <a href="#porownanie">Porównanie</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-
-        <div class="aiiq-rp-header-actions">
-          <a class="aiiq-rp-header-link aiiq-rp-header-link--home" href="https://ai-iq.pl/">Producent AI-IQ</a>
-          <a class="aiiq-rp-header-link aiiq-rp-header-link--home"
-            href="https://ai-iq.pl/instrukcja-rezerwia/">Instrukcja</a>
-          <a class="aiiq-rp-header-link" href="https://ai-iq.pl/kontakt/">Kontakt</a>
-        </div>
-      </div>
-    </header>
-
-    <div class="aiiq-rp-hero">
-      <div class="aiiq-rp-shell aiiq-rp-hero-grid">
-        <div class="aiiq-rp-hero-copy">
-          <!-- Logo produktu: zasób publiczny tylko na domenie sprzedażowej. -->
-          <div class="aiiq-rp-product-mark">
-            <img src="/sprzedaz/media/logo-rezerwia.png" alt="Rezerwia" width="2172" height="724" decoding="async"
-              fetchpriority="high">
-          </div>
-          <p class="aiiq-rp-kicker">Kalendarz rezerwacji dla firm</p>
-          <h1 class="aiiq-rp-hero-title">Rezerwia – mniej telefonów, więcej uporządkowanych rezerwacji</h1>
-          <p class="aiiq-rp-hero-lead">Pozwól klientom umawiać wizyty bez telefonowania, także po godzinach pracy.
-            W jednym miejscu sprawdzisz rezerwacje, wolne terminy i grafik zespołu. Zacznij za darmo lub wypróbuj demo.
-          </p>
-          <div class="aiiq-rp-actions">
-            <a class="aiiq-rp-button aiiq-rp-button--ghost" href="#demo">Zobacz system przed zakupem</a>
-            <a class="aiiq-rp-button" href="/rejestracja-free.html">Załóż konto Free</a>
-            <a class="aiiq-rp-button aiiq-rp-button--ghost" href="/rejestracja-pro.html">Wybierz plan Pro</a>
-            <a class="aiiq-rp-button aiiq-rp-button--ghost" href="/rejestracja-vip.html">Wybierz plan VIP</a>
-          </div>
-          <div class="aiiq-rp-chips" aria-label="Najważniejsze informacje">
-            <span class="aiiq-rp-chip">Plan Free bez opłat</span>
-            <span class="aiiq-rp-chip">Bez instalowania aplikacji</span>
-            <span class="aiiq-rp-chip">Plan Pro i VIP bez automatycznego odnawiania</span>
-          </div>
-        </div>
-
-        <div class="aiiq-rp-browser" aria-label="Podgląd rejestracji w planie Pro">
-          <div class="aiiq-rp-browser-bar" aria-hidden="true">
-            <span class="aiiq-rp-browser-dot"></span>
-            <span class="aiiq-rp-browser-dot"></span>
-            <span class="aiiq-rp-browser-dot"></span>
-          </div>
-          <img class="aiiq-rp-image" src="/sprzedaz/media/rezerwacje.png"
-            alt="Panel Rezerwia z terminarzem i listą rezerwacji">
-        </div>
-      </div>
+<body><a class="skip" href="#s01">Przejdź do treści</a>
+  <header class="nav">
+    <div class="wrap"><img alt="Rezerwia" class="logo" height="120" sizes="(max-width: 520px) 130px, 174px"
+        src="/sprzedaz/media/logo-rezerwia-360.webp?v=de6f0b915b30"
+        srcset="/sprzedaz/media/logo-rezerwia-360.webp?v=de6f0b915b30 360w, /sprzedaz/media/logo-rezerwia-720.webp?v=22968576203e 720w"
+        width="360" />
+      <nav aria-label="Nawigacja" class="navlinks"><a href="#s08">Jak działa</a><a href="#s11">Demo</a><a class="btn"
+          href="#plany">Plany i ceny</a><button type="button" class="theme-switch" id="lejek-theme-switch" role="switch"
+          aria-checked="false" aria-label="Tryb ciemny" title="Tryb ciemny" hidden><svg class="theme-sun"
+            aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg><span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span><svg
+            class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
+          </svg></button></nav>
     </div>
-
-
-    <section id="demo" class="aiiq-rp-section aiiq-rp-section--demo" aria-labelledby="aiiq-rp-demo-title">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Sprawdź bez rejestracji</p>
-        <h2 class="aiiq-rp-title" id="aiiq-rp-demo-title">Zobacz demo kalendarza oraz panel zarządzania.</h2>
-        <p class="aiiq-rp-lead">Najpierw sprawdź, czy Rezerwia pasuje do Twojej firmy. Klikaj, wybieraj terminy i poznaj
-          panel, zanim wybierzesz plan.</p>
-        <div class="aiiq-rp-demo-grid">
-          <article class="aiiq-rp-demo-card">
-            <span class="aiiq-rp-demo-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <rect x="7" y="11" width="34" height="29" rx="6" stroke="currentColor" stroke-width="2.5" />
-                <path d="M15 7v9M33 7v9M7 21h34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-                <path d="m18 31 4 4 9-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-            <div class="aiiq-rp-demo-card-body">
-              <p class="aiiq-rp-demo-eyebrow">Widok dla klienta</p>
-              <h3>Umów przykładową wizytę</h3>
-              <p>Wybierz usługę, specjalistę i godzinę — dokładnie w takim formularzu klient zapisuje się do Twojej
-                firmy.</p>
-              <ul class="aiiq-rp-demo-mini-list">
-                <li>Wolne i zajęte dni</li>
-                <li>Wybór usługi i godziny</li>
-                <li>Przykładowe usługi płatne i bezpłatne</li>
-              </ul>
-              <a class="aiiq-rp-button" href="https://ai-iq.pl/systemy/demo-rezerwia/kalendarz/index.html"
-                target="_blank" rel="noopener noreferrer">Wypróbuj kalendarz <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero" id="s01">
+      <div class="wrap">
+        <div class="split">
+          <div><span class="eyebrow">Mniej chaosu. Więcej spokoju.</span>
+            <h1>Nie musisz odbierać telefonu, żeby przyjąć kolejną rezerwację.</h1>
+            <p>Prowadzisz salon, gabinet masażu albo inną firmę usługową? Z Rezerwią klienci mogą samodzielnie wybierać
+              dostępne terminy, także wtedy, gdy Ty pracujesz lub odpoczywasz.</p>
+            <p>Zajmij się tym, co robisz najlepiej. Rezerwacje zostaw nam. Ty ustalasz zasady, a Rezerwia udostępnia klientom
+              wolne terminy zgodnie z Twoimi ustawieniami.</p>
+            <div class="actions"><a class="btn light" href="#s08">Zobacz, jak to działa</a><a class="btn outline"
+                href="#plany">Zobacz plany i ceny</a></div>
+            <p class="small"><a href="#s11">Wypróbuj demo bez rejestracji</a> · Bezpłatny plan Free.</p>
+            <p class="small"><a href="#branze">Sprawdź, dla jakich branż jest Rezerwia</a></p>
+          </div>
+          <div class="hero-art">
+            <figure class="shot hero-panel"><a class="gallery-link"
+                href="/sprzedaz/media/panel-admin-demo.webp?v=1a51731486f8"
+                aria-label="Powiększ: Panel administratora w wersji demo"><img alt="Panel administratora w wersji demo"
+                  decoding="async" fetchpriority="high" height="912"
+                  src="/sprzedaz/media/panel-admin-demo.webp?v=1a51731486f8" width="1919" /><span class="gallery-zoom"
+                  aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" focusable="false">
+                    <circle cx="10" cy="10" r="6" />
+                    <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                  </svg></span></a>
+              <figcaption>Panel administratora – demo</figcaption>
+            </figure>
+            <div class="hero-demo-row">
+              <div class="hero-benefits">
+                <h2>Twoja firma pod kontrolą</h2>
+                <ul>
+                  <li>Rezerwacje online 24/7</li>
+                  <li>Wszystkie wizyty w jednym miejscu</li>
+                  <li>Automatyczne powiadomienia</li>
+                  <li>Zarządzanie dostępnością</li>
+                  <li>Mniej telefonów, więcej czasu</li>
+                </ul>
+                <p>Ty pracujesz lub odpoczywasz. Rezerwia przyjmuje rezerwacje.</p>
+              </div>
+              <figure class="shot hero-phone"><a class="gallery-link"
+                  href="/sprzedaz/media/kalendarz-mobile-usluga.webp?v=120d44e0bbe9"
+                  aria-label="Powiększ: Mobilny kalendarz demo, wybór usługi"><img
+                    alt="Mobilny kalendarz demo, wybór usługi" decoding="async" fetchpriority="high" height="820" src="/sprzedaz/media/kalendarz-mobile-usluga.webp?v=120d44e0bbe9" width="477" 
+                    /><span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" focusable="false">
+                      <circle cx="10" cy="10" r="6" />
+                      <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                    </svg></span></a>
+                <figcaption>Kalendarz klienta – demo</figcaption>
+              </figure>
             </div>
-          </article>
-          <article class="aiiq-rp-demo-card aiiq-rp-demo-card--admin">
-            <span class="aiiq-rp-demo-icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" fill="none">
-                <rect x="5" y="8" width="38" height="31" rx="5" stroke="currentColor" stroke-width="2.5" />
-                <path d="M16 8v31M21 17h16M21 24h16M21 31h9" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" />
-                <circle cx="11" cy="17" r="2" fill="currentColor" />
-              </svg>
-            </span>
-            <div class="aiiq-rp-demo-card-body">
-              <p class="aiiq-rp-demo-eyebrow">Widok właściciela firmy</p>
-              <h3>Zajrzyj do panelu administratora</h3>
-              <p>Sprawdź, gdzie pojawiają się rezerwacje, jak wygląda kalendarz blokad i jakie ustawienia możesz mieć
-                pod ręką.</p>
-              <ul class="aiiq-rp-demo-mini-list">
-                <li>Przegląd zakładek</li>
-                <li>Przykładowe blokady dni</li>
-                <li>Wygląd ustawień firmy</li>
-              </ul>
-              <a class="aiiq-rp-button aiiq-rp-button--outline"
-                href="https://ai-iq.pl/systemy/demo-rezerwia/panel-admina/index.html" target="_blank"
-                rel="noopener noreferrer">Zobacz panel administratora <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+            <p class="hero-caption">Rzeczywiste widoki demonstracyjne Rezerwii.</p>
+          </div>
         </div>
-        <p class="aiiq-rp-demo-disclaimer"><strong>To wersja demonstracyjna.</strong> Możesz ją przeglądać, ale nie
-          zapisuje prawdziwych rezerwacji, nie wysyła wiadomości ani nie pobiera pieniędzy. Pokazuje przykładowy wygląd
-          i możliwości płatnego planu. Zakres funkcji zależy od wybranego planu i ustawień firmy.</p>
       </div>
     </section>
-
-    <div class="aiiq-rp-section aiiq-rp-section--white">
-      <div class="aiiq-rp-shell aiiq-rp-intro-grid">
-        <div>
-          <p class="aiiq-rp-kicker">Codzienna organizacja</p>
-          <h2 class="aiiq-rp-title">Rezerwacje nie powinny zajmować całego dnia</h2>
-          <p class="aiiq-rp-lead">Gdy zapisy przychodzą telefonicznie, przez wiadomości i z kilku różnych miejsc, łatwo
-            stracić kontrolę nad terminami. Kalendarz rezerwacji porządkuje ten proces bez dokładania kolejnego
-            skomplikowanego
-            narzędzia.</p>
+    <section class="white" id="s02">
+      <div class="wrap">
+        <div class="narrow"><span class="eyebrow">Codzienność</span>
+          <h2>Czy tak właśnie wygląda Twój dzień pracy?</h2>
+          <p>Czwartek, szesnasta. Telefon dzwoni, notujesz kolejny masaż. Chwilę później znajdujesz kartkę z wizytą
+            zapisaną na tę samą godzinę. Teraz trzeba oddzwonić, przeprosić i ustalić nowy termin.</p>
+          <p>Nawet kawa zdążyła wystygnąć. To scenariusz, który może zdarzyć się nie tylko masażystce. Jeśli przyjmujesz
+            klientów na umówione godziny, być może znasz ten problem.</p>
         </div>
-        <div class="aiiq-rp-problem-card">
-          <ul class="aiiq-rp-checklist">
-            <li>Twój klient wybiera dostępny termin także poza godzinami pracy Twojej firmy.</li>
-            <li>Widzisz wszystkie rezerwacje w jednym uporządkowanym panelu.</li>
-            <li>Ustawiasz grafik personelu i blokady, aby ograniczyć pomyłki w dostępności.</li>
-            <li>Twój klient otrzymuje wiadomości związane z rezerwacją według ustawień Twojej firmy.</li>
-            <li>Korzystasz z kalendarza rezerwacji w przeglądarce na komputerze i telefonie.</li>
-          </ul>
+        <div class="narrow" id="branze">
+          <h3>Dla kogo jest Rezerwia?</h3>
+          <p>Jedno rozwiązanie dla różnych firm, które umawiają klientów na konkretne usługi i terminy. Prowadzisz jednoosobową działalność czy zarządzasz zespołem? Dopasuj kalendarz do swojego sposobu pracy.</p>
         </div>
-      </div>
-    </div>
-
-    <div id="funkcje" class="aiiq-rp-section aiiq-rp-section--soft">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Najważniejsze korzyści</p>
-        <h2 class="aiiq-rp-title">Porządek w zapisach bez zbędnej komplikacji</h2>
-        <p class="aiiq-rp-lead">W jednym miejscu obsługujesz rezerwacje, usługi, personel i dostępne terminy.</p>
-
-        <div class="aiiq-rp-grid aiiq-rp-grid--3 aiiq-rp-grid--spaced">
-          <article class="aiiq-rp-card">
-            <span class="aiiq-rp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9" stroke-width="1.8" />
-                <path d="M12 7v5l3 2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg></span>
-            <h3>Rezerwacje dostępne 24/7</h3>
-            <p>Twój klient sprawdza dostępne terminy i wysyła rezerwację wtedy, gdy ma na to czas — także po zamknięciu
-              Twojej firmy.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <span class="aiiq-rp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-                <rect x="4" y="5" width="16" height="15" rx="2" stroke-width="1.8" />
-                <path d="M8 3v4M16 3v4M4 10h16" stroke-width="1.8" stroke-linecap="round" />
-              </svg></span>
-            <h3>Jeden terminarz</h3>
-            <p>W jednym panelu widzisz rezerwacje, statusy i najważniejsze informacje zamiast szukać ich w notesie i
-              kilku
-              komunikatorach.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <span class="aiiq-rp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-                <path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM16.5 10a3.5 3.5 0 1 0 0-7" stroke-width="1.8" />
-                <path
-                  d="M2.5 21v-2.2A5.8 5.8 0 0 1 8.3 13h.4a5.8 5.8 0 0 1 5.8 5.8V21M15 13.5h1.6a4.9 4.9 0 0 1 4.9 4.9V21"
-                  stroke-width="1.8" stroke-linecap="round" />
-              </svg></span>
-            <h3>Wygodna obsługa personelu</h3>
-            <p>Zarządzasz personelem, a pracownicy korzystają z własnego widoku zgodnie z nadanymi przez Ciebie
-              uprawnieniami.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <span class="aiiq-rp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-                <path d="M6 6l12 12M18 6 6 18" stroke-width="1.8" stroke-linecap="round" />
-                <circle cx="12" cy="12" r="9" stroke-width="1.8" />
-              </svg></span>
-            <h3>Blokowanie terminów</h3>
-            <p>Oznaczasz niedostępne dni i godziny dla firmy albo konkretnych osób, aby Twój klient nie wybrał zajętego
-              terminu.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <span class="aiiq-rp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 5h16v12H8l-4 4V5Z" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M8 9h8M8 13h5" stroke-width="1.8" stroke-linecap="round" />
-              </svg></span>
-            <h3>Informacje dla Twoich klientów</h3>
-            <p>Klient może dostać potwierdzenie, przypomnienie o wizycie lub informację o zmianie terminu. Sprawdź
-              przykłady poniżej.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <span class="aiiq-rp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-                <path d="M4 19V5h16v14H4Z" stroke-width="1.8" />
-                <path d="M8 15l2.5-3 2 2 3.5-4 2 3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none" />
-              </svg></span>
-            <h3>Wygląd dopasowany do firmy</h3>
-            <p>Możesz ustawić logo, kolory i wybrane elementy strony rezerwacji, aby lepiej pasowała do wizerunku firmy.
-            </p>
-          </article>
+        <div class="cards industry-cards" aria-label="Przykładowe branże">
+          <article class="card"><h3>Masaż i wellness</h3><p>Klienci sami wybierają termin masażu lub zabiegu, także wtedy, gdy obsługujesz inną osobę.</p></article>
+          <article class="card"><h3>Gabinety i ośrodki terapeutyczne</h3><p>Umawiaj wizyty u psychologów i logopedów oraz terminy w poradniach psychologicznych i ośrodkach diagnostycznych.</p></article>
+          <article class="card"><h3>Salony beauty i kosmetyka</h3><p>Pozwól klientom wybrać zabieg, termin i – w odpowiednim planie – pracownika.</p></article>
+          <article class="card"><h3>Fryzjerzy i barberzy</h3><p>Ustal czas trwania usług oraz grafik, zamiast uzgadniać każdy termin przez telefon.</p></article>
+          <article class="card"><h3>Trenerzy i instruktorzy</h3><p>Udostępnij terminy indywidualnych treningów, lekcji i zajęć.</p></article>
+          <article class="card"><h3>Konsultanci i doradcy</h3><p>Przyjmuj zapisy na spotkania oraz konsultacje w ustalonych godzinach.</p></article>
+          <article class="card"><h3>Serwisy, warsztaty i firmy sprzątające</h3><p>Umawiaj klientów na dostępne terminy usług według własnego harmonogramu.</p></article>
         </div>
-      </div>
-    </div>
-
-    <div class="aiiq-rp-section aiiq-rp-section--white">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Jak to działa</p>
-        <h2 class="aiiq-rp-title">Od założenia konta do pierwszych rezerwacji</h2>
-        <div class="aiiq-rp-steps">
-          <article class="aiiq-rp-step"><span class="aiiq-rp-step-number">1</span>
-            <h3>Zakładasz konto</h3>
-            <p>Wybierasz plan Free albo przechodzisz do informacji o planie Pro.</p>
-          </article>
-          <article class="aiiq-rp-step"><span class="aiiq-rp-step-number">2</span>
-            <h3>Ustawiasz swoją firmę</h3>
-            <p>Wpisujesz dane firmy, dodajesz usługi, ustalasz godziny pracy i — w odpowiednich planach — pracowników.
-            </p>
-          </article>
-          <article class="aiiq-rp-step"><span class="aiiq-rp-step-number">3</span>
-            <h3>Udostępniasz stronę</h3>
-            <p>Udostępniasz Twojemu klientowi adres rezerwacji, który możesz także podłączyć do swojej strony
-              internetowej.</p>
-          </article>
-          <article class="aiiq-rp-step"><span class="aiiq-rp-step-number">4</span>
-            <h3>Obsługujesz zapisy</h3>
-            <p>Widzisz rezerwacje w swoim panelu, a pracownicy korzystają ze swoich kont, jeśli Twój plan je obejmuje.
-            </p>
-          </article>
-        </div>
-      </div>
-    </div>
-
-    <div class="aiiq-rp-section aiiq-rp-section--soft">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Zobacz kalendarz rezerwacji</p>
-        <h2 class="aiiq-rp-title">Narzędzia do codziennej pracy firmy</h2>
-        <p class="aiiq-rp-lead">Każdy obszar ma konkretne zadanie: przyjąć rezerwację, pokazać ją właściwej osobie i
-          ułatwić zarządzanie ofertą oraz dostępnością.</p>
-
-        <article class="aiiq-rp-showcase aiiq-rp-showcase-list">
-          <div class="aiiq-rp-showcase-copy">
-            <p class="aiiq-rp-kicker">Strona dla Twojego klienta</p>
-            <h3>Rezerwacja bez dzwonienia do firmy</h3>
-            <p>Twój klient wybiera usługę, termin i godzinę w przejrzystym formularzu. Stronę udostępniasz pod osobnym
-              adresem albo podłączasz do swojej obecnej witryny.</p>
-          </div>
-          <div class="aiiq-rp-media"><img class="aiiq-rp-image" src="/sprzedaz/media/rezerwacja-front2.png"
-              alt="Widok wyboru daty i godziny na stronie rezerwacji Twojego klienta" loading="lazy"></div>
-        </article>
-
-        <article class="aiiq-rp-showcase aiiq-rp-showcase--reverse">
-          <div class="aiiq-rp-showcase-copy">
-            <p class="aiiq-rp-kicker">Panel personelu</p>
-            <h3>Właściwe informacje dla właściwej osoby</h3>
-            <p>Pracownicy sprawdzają przypisane rezerwacje i swoje blokady w oddzielnym panelu. Ty zachowujesz osobny
-              dostęp do zarządzania firmą.</p>
-          </div>
-          <div class="aiiq-rp-media"><img class="aiiq-rp-image" src="/sprzedaz/media/panel-personelu.png"
-              alt="Panel pracownika z listą przypisanych rezerwacji" loading="lazy"></div>
-        </article>
-
-        <article class="aiiq-rp-showcase">
-          <div class="aiiq-rp-showcase-copy">
-            <p class="aiiq-rp-kicker">Usługi i grafik</p>
-            <h3>Oferta i dostępność dopasowane do firmy</h3>
-            <p>Tworzysz usługi, ustalasz ich czas, cenę i przypisujesz personel. W grafiku tygodniowym określasz, kiedy
-              dana osoba jest dostępna.</p>
-          </div>
-          <div class="aiiq-rp-media aiiq-rp-media--pair">
-            <img class="aiiq-rp-image" src="/sprzedaz/media/uslugi.png" alt="Panel konfiguracji usług w Rezerwia"
-              loading="lazy">
-            <img class="aiiq-rp-image" src="/sprzedaz/media/personel-grafik.png"
-              alt="Panel ustawiania tygodniowego grafiku personelu" loading="lazy">
-          </div>
-        </article>
-
-        <!-- Rzeczywisty zrzut konfiguracji przełożenia rezerwacji z panelu administratora. -->
-        <article class="aiiq-rp-showcase aiiq-rp-showcase--reschedule">
-          <div class="aiiq-rp-showcase-copy">
-            <p class="aiiq-rp-kicker">Wygodna zmiana terminu</p>
-            <h3>Klient może przełożyć wizytę. Ty ustalasz zasady.</h3>
-            <p>W panelu administratora decydujesz, czy klient może samodzielnie przełożyć rezerwację z wiadomości
-              e-mail. Możesz włączyć lub wyłączyć tę możliwość dla danej usługi.</p>
-            <p>Ustalasz również, ile dni przed wizytą opcja przełożenia ma zostać zablokowana. Dzięki temu klienci mają
-              elastyczność, a Ty zachowujesz kontrolę nad terminarzem.</p>
-          </div>
-          <div class="aiiq-rp-reschedule-illustration">
-            <a class="aiiq-rp-reschedule-image-link" href="/sprzedaz/media/admin-przeloz-rezerwacje.png" target="_blank"
-              rel="noopener noreferrer" aria-label="Otwórz zrzut ustawień przełożenia rezerwacji w pełnym rozmiarze">
-              <img class="aiiq-rp-image" src="/sprzedaz/media/admin-przeloz-rezerwacje.png"
-                alt="Widok ustawień usługi w panelu administratora: możliwość przełożenia rezerwacji przez klienta oraz liczba dni przed wizytą, po której zmiana terminu jest blokowana"
-                width="562" height="203" loading="lazy" decoding="async">
-            </a>
-          </div>
-        </article>
-
-        <article class="aiiq-rp-showcase aiiq-rp-showcase--reverse">
-          <div class="aiiq-rp-showcase-copy">
-            <p class="aiiq-rp-kicker">Widoczność w Google — Pro, VIP i Business</p>
-            <h3>Jak Twoja strona rezerwacji wygląda w Google</h3>
-            <p>Wpisz nazwę i opis swojej strony rezerwacji, które mogą być wyświetlane w wynikach wyszukiwania Google.
-              Nie gwarantuje to konkretnego miejsca na liście wyników.
-            </p>
-          </div>
-          <div class="aiiq-rp-media"><img class="aiiq-rp-image" src="/sprzedaz/media/widocznosc-google.png"
-              alt="Ustawienia widoczności publicznej strony rezerwacji w Google" loading="lazy"></div>
-        </article>
-      </div>
-    </div>
-
-
-
-    <section id="wiadomosci" class="aiiq-rp-section aiiq-rp-section--mail" aria-labelledby="aiiq-rp-mail-title">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Wiadomości o rezerwacjach</p>
-        <h2 id="aiiq-rp-mail-title" class="aiiq-rp-title">Klient wie, kiedy ma wizytę. Ty wiesz, co dzieje się z
-          zapisami.</h2>
-        <p class="aiiq-rp-lead">Po rezerwacji system może wysłać szczegóły wizyty, przypomnieć o terminie lub
-          poinformować o zmianie. Poniżej zobaczysz przykładowe wiadomości z fikcyjnymi danymi.</p>
-        <div class="aiiq-rp-mail-grid">
-          <div class="aiiq-rp-mail-overview">
-            <h3>Jakie wiadomości obsługuje Rezerwia?</h3>
-            <ul class="aiiq-rp-mail-events">
-              <li><strong>Potwierdzenie rezerwacji</strong><span>Po potwierdzeniu wizyty klient otrzymuje datę, godzinę
-                  i szczegóły.</span></li>
-              <li><strong>Przypomnienie przed wizytą</strong><span>Wiadomość dzień wcześniej lub w dniu wizyty.</span>
-              </li>
-              <li><strong>Zmiana lub anulowanie terminu</strong><span>Informacja, gdy zdarzenie zostanie zarejestrowane
-                  w systemie.</span></li>
-              <li><strong>Wiadomości o płatnościach</strong><span>W planach z płatnościami: link do zapłaty,
-                  przypomnienie lub informacja o braku potwierdzenia płatności.</span></li>
-              <li><strong>Wiadomości dla właściciela firmy</strong><span>Na przykład o nowej rezerwacji, zmianie terminu
-                  lub sprawie wymagającej sprawdzenia.</span></li>
-            </ul>
-            <p class="aiiq-rp-mail-configuration">W panelu można ustawić własny adres nadawcy oraz treść potwierdzenia
-              rezerwacji. W planach z personelem dostępne są także osobne wiadomości dla pracowników. Poszczególne
-              wysyłki zależą od ustawień, rodzaju rezerwacji i działania usługi pocztowej.</p>
-          </div>
-          <div class="aiiq-rp-mail-previews" aria-label="Przykładowy wygląd wiadomości">
-            <article class="aiiq-rp-mail-preview">
-              <div class="aiiq-rp-mail-preview-top"><span class="aiiq-rp-mail-mark">1</span><span>Do klienta · po
-                  potwierdzeniu</span></div>
-              <p class="aiiq-rp-mail-preview-subject">Potwierdzenie rezerwacji – 14.10.2026, 10:00</p>
-              <div class="aiiq-rp-mail-paper"><span class="aiiq-rp-mail-from">Spokojna Przestrzeń · przykład</span>
-                <h4>Rezerwacja potwierdzona</h4>
-                <p>Dziękujemy za rezerwację. Oto szczegóły wizyty:</p>
-                <dl>
-                  <div>
-                    <dt>Usługa</dt>
-                    <dd>Konsultacja psychologiczna</dd>
-                  </div>
-                  <div>
-                    <dt>Data</dt>
-                    <dd>14.10.2026</dd>
-                  </div>
-                  <div>
-                    <dt>Godzina</dt>
-                    <dd>10:00</dd>
-                  </div>
-                  <div>
-                    <dt>Specjalista</dt>
-                    <dd>Jan Nowak</dd>
-                  </div>
-                </dl>
-              </div>
-            </article>
-            <article class="aiiq-rp-mail-preview">
-              <div class="aiiq-rp-mail-preview-top"><span class="aiiq-rp-mail-mark">2</span><span>Do klienta · przed
-                  wizytą</span></div>
-              <p class="aiiq-rp-mail-preview-subject">Przypomnienie o jutrzejszej wizycie</p>
-              <div class="aiiq-rp-mail-paper"><span class="aiiq-rp-mail-from">Spokojna Przestrzeń · przykład</span>
-                <h4>Do zobaczenia jutro!</h4>
-                <p>Przypominamy o wizycie 14.10.2026 o godzinie 10:00.</p>
-                <p class="aiiq-rp-mail-paper-note">Konsultacja psychologiczna · Jan Nowak</p>
-              </div>
-            </article>
-            <article class="aiiq-rp-mail-preview">
-              <div class="aiiq-rp-mail-preview-top"><span class="aiiq-rp-mail-mark">3</span><span>Do klienta · usługa
-                  płatna</span></div>
-              <p class="aiiq-rp-mail-preview-subject">Twoja rezerwacja — link do płatności</p>
-              <div class="aiiq-rp-mail-paper"><span class="aiiq-rp-mail-from">Spokojna Przestrzeń · przykład</span>
-                <h4>Opłać rezerwację</h4>
-                <p>Twoja rezerwacja oczekuje na potwierdzenie płatności. Szczegóły i termin zapłaty otrzymasz w
-                  wiadomości.</p><span class="aiiq-rp-mail-fake-action">Opłać rezerwację</span>
-                <p class="aiiq-rp-mail-paper-note">Przycisk jest wyłącznie podglądem — nie prowadzi do płatności.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-        <p class="aiiq-rp-demo-disclaimer"><strong>Uwaga:</strong> to poglądowe przykłady, nie kopie rzeczywistych
-          wiadomości klientów. Treści i wygląd mogą się różnić w zależności od ustawień firmy, użytego szablonu i
-          rodzaju zdarzenia. Wersja demo nie wysyła e-maili.</p>
+        <p class="note">To przykładowe zastosowania. Rezerwia sprawdzi się również w innych usługach opartych na umówionych terminach. Zakres funkcji zależy od planu i konfiguracji.</p>
       </div>
     </section>
-
-    <div class="aiiq-rp-section aiiq-rp-section--white">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Płatności w planie Pro i wyższych</p>
-        <h2 class="aiiq-rp-title">Klient może zapłacić za wizytę podczas rezerwacji</h2>
-        <p class="aiiq-rp-lead">Jeśli wybierzesz Pro lub VIP, możesz połączyć własne konto PayU, określić cenę wizyty i
-          zdecydować, za które usługi klient zapłaci online. Pieniądze za usługę rozlicza Twoja firma z operatorem
-          płatności.</p>
-
-        <div class="aiiq-rp-grid aiiq-rp-grid--4 aiiq-rp-grid--spaced">
-          <article class="aiiq-rp-card">
-            <h3>Własne konto PayU</h3>
-            <p>Płatność za usługę trafia na konto PayU należące do Twojej firmy. Rezerwia nie staje się
-              sprzedawcą usługi.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <h3>Cena w PLN i termin płatności</h3>
-            <p>Ustalasz cenę w PLN, czas na opłacenie rezerwacji oraz własny komunikat widoczny dla Twojego klienta.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <h3>Informacja o płatności w Twoim panelu</h3>
-            <p>W swoim panelu widzisz, czy rezerwacja oczekuje na płatność, została opłacona, nieopłacona, anulowana
-              albo
-              zakończona niepowodzeniem.</p>
-          </article>
-          <article class="aiiq-rp-card">
-            <h3>Weryfikacja zapłaty</h3>
-            <p>System sprawdza informację o zapłacie u operatora. Samo zamknięcie okna lub powrót na stronę nie oznacza,
-              że pieniądze dotarły.</p>
-          </article>
+    <section class="soft" id="s03">
+      <div class="wrap">
+        <div class="split">
+          <div><span class="eyebrow">Dwa etaty</span>
+            <h2>Masz własną firmę? Czy przypadkiem nie pracujesz w niej na dwóch etatach?</h2>
+            <p>Pierwszy to praca, którą wykonujesz dla klientów. Drugi to wszystko, co robisz, żeby umówić ich wizyty.
+            </p>
+            <p>Te dodatkowe obowiązki zabierają Ci czas, choć nie są Twoją właściwą usługą.</p>
+          </div>
+          <div class="art"><img alt="Praca dla klientów i obsługa zapisów" decoding="async" height="320" loading="lazy"
+              src="/sprzedaz/media/S03-dwa-etaty.svg?v=e1d35aea2d1d" width="640" /></div>
         </div>
-        <p class="aiiq-rp-note">Platforma nie przechowuje pełnych numerów kart ani kodów CVV. Ty odpowiadasz za
-          sprzedaż,
-          ceny, zwroty, reklamacje, podatki i informacje przekazywane Twoim klientom.</p>
       </div>
-    </div>
-
-    <div class="aiiq-rp-section aiiq-rp-section--soft">
-      <div class="aiiq-rp-shell aiiq-rp-intro-grid">
-        <div>
-          <p class="aiiq-rp-kicker">Dokumenty prawne — Pro, VIP i Business</p>
-          <h2 class="aiiq-rp-title">Regulamin i polityka prywatności Twojej firmy przy rezerwacji</h2>
-          <p class="aiiq-rp-lead">W planie Pro i wyższych dodajesz własny regulamin oraz własną politykę prywatności dla
-            Twoich klientów. Dokumenty Twojej firmy pozostają oddzielone od Regulaminu i Polityki prywatności Platformy.
-          </p>
+    </section>
+    <section class="white" id="s04">
+      <div class="wrap">
+        <div class="narrow">
+          <h2>Klienci płacą Ci za Twoje usługi. A kto płaci Ci za ich umawianie?</h2>
+          <p>Notes może nic nie kosztować, ale Twój czas ma wartość. Możesz go przeznaczyć na klientów, rozwój firmy
+            albo odpoczynek.</p>
+          <p>Ile naprawdę go poświęcasz? Sprawdźmy.</p>
         </div>
-        <div class="aiiq-rp-problem-card">
-          <ul class="aiiq-rp-checklist">
-            <li>Twój regulamin usług i rezerwacji.</li>
-            <li>Twoja polityka prywatności.</li>
-            <li>Pokazujesz dokumenty na swojej stronie rezerwacji.</li>
-            <li>Dokumenty Twojej firmy pozostają oddzielone od dokumentów Rezerwia.</li>
+      </div>
+    </section>
+    <section class="soft" id="s05">
+      <div class="wrap"><span class="eyebrow">Policz swój czas</span>
+        <h2>Sprawdź, ile Twojego czasu pochłania umawianie wizyt.</h2>
+        <p>Wprowadź dane dotyczące swojej firmy i oszacuj czas przeznaczany na ręczną obsługę rezerwacji.</p>
+        <div class="calc">
+          <div aria-label="Założenia kalkulatora" id="k28-inputs" role="group">
+            <fieldset>
+              <legend>Twoje założenia</legend>
+              <div class="field"><label for="contacts">Kontakty dotyczące rezerwacji dziennie</label><input
+                  id="contacts" inputmode="numeric" max="60" min="0" step="1" type="number" value="10" /></div>
+              <div class="field"><label for="minutes">Średni czas kontaktu (min)</label><input id="minutes"
+                  inputmode="numeric" max="20" min="1" step="1" type="number" value="4" /></div>
+              <div class="field"><label for="days">Dni pracy w miesiącu</label><input id="days" inputmode="numeric"
+                  max="31" min="1" step="1" type="number" value="22" /></div>
+              <div class="field"><label for="rate">Szacowana wartość godziny pracy (zł, opcjonalnie)</label><input
+                  id="rate" inputmode="numeric" max="500" min="0" step="1" type="number" value="100" /></div>
+              <div class="field"><label for="reduction">Zakładane ograniczenie ręcznej obsługi</label><select
+                  id="reduction">
+                  <option value="25">25%</option>
+                  <option selected="" value="50">50%</option>
+                  <option value="75">75%</option>
+                </select></div>
+              <button class="btn outline" id="calc-reset" type="button">Przywróć dane przykładowe</button>
+            </fieldset>
+            <p class="note" hidden="" id="calc-error" role="status">Wprowadź liczby całkowite w podanych zakresach:
+              kontakty 0–60, minuty 1–20, dni 1–31, stawka 0–500 zł lub puste pole.</p>
+          </div>
+          <div aria-atomic="true" aria-live="polite" class="result">
+            <p>Czas ręcznej obsługi miesięcznie</p><output class="medium" id="monthly-time">14 godz. 40 min</output>
+            <p>Czas ręcznej obsługi rocznie</p><output class="big" id="yearly-time">176 godz.</output>
+            <hr />
+            <p>Potencjalnie odzyskany czas rocznie</p><output class="big" id="saved-time">88 godz.</output>
+            <p id="saved-value">Szacowana wartość tego czasu: 8 800 zł rocznie</p>
+          </div>
+        </div><noscript>
+          <p class="note">Aby przeliczać własne dane, włącz JavaScript. Powyżej pokazano przykład dla 10 kontaktów po 4
+            minuty przez 22 dni w miesiącu.</p>
+        </noscript>
+        <p class="note calc-explanation">To symulacja oparta na Twoich założeniach, nie gwarancja oszczędności ani
+          przychodów. Roczna projekcja zakłada 12 podobnych miesięcy. Dane pozostają w przeglądarce.</p>
+        <p class="calc-reflection">Na co przeznaczysz odzyskany czas? Na dodatkowego klienta, spokojną przerwę, a może
+          wieczór z bliskimi?</p>
+      </div>
+    </section>
+    <section class="dark" id="s06">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>A gdyby tak Twoja firma przyjmowała rezerwacje bez Twojego udziału?</h2>
+            <p>Wyobraź sobie ten sam wieczór, ale bez telefonu przy uchu i kartek na biurku. Pijesz herbatę, a klient
+              sam wybiera wolny termin w Twoim kalendarzu online.</p>
+            <p>Nowa rezerwacja trafia do panelu. Możesz do niej zajrzeć, gdy masz czas, zamiast przerywać odpoczynek
+              kolejną rozmową o terminie.</p>
+            <p>Nie chodzi o kolejny notes do wypełniania. Chodzi o to, aby klient sam mógł się zapisać, a Ty odzyskać
+              więcej czasu dla siebie.</p>
+          </div>
+          <div class="art"><img alt="Przejście od ręcznych zapisów do kalendarza online" decoding="async" height="320"
+              loading="lazy" src="/sprzedaz/media/S06-zmiana-sposobu-rezerwacji.svg?v=c4dde0d1875e" width="640" /></div>
+        </div>
+      </div>
+    </section>
+    <section class="white" id="s07">
+      <div class="wrap">
+        <h2>Ty zajmujesz się swoją pracą. Rezerwia pomaga Ci organizować wizyty.</h2>
+        <p>Udostępnij klientom własny kalendarz rezerwacji online. To Ty decydujesz, jakie usługi oferujesz i kiedy
+          przyjmujesz wizyty.</p>
+        <p>Klienci wybierają dostępne terminy, a Ty możesz sprawdzać zapisy w swoim panelu. Jeśli potrzebujesz więcej
+          możliwości, dostępne są również plany wspierające pracę personelu, płatności online i personalizację.</p>
+        <div class="product-grid">
+          <figure class="shot front-shot"><a class="gallery-link"
+              href="/sprzedaz/media/kalendarz-demo.webp?v=3a337e045c0b"
+              aria-label="Powiększ: Formularz rezerwacji w demonstracji"><img alt="Formularz rezerwacji w demonstracji"
+                decoding="async" height="795" loading="lazy" src="/sprzedaz/media/kalendarz-demo.webp?v=3a337e045c0b"
+                width="552" /><span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                </svg></span></a>
+            <figcaption>Pełny formularz demonstracyjny</figcaption>
+          </figure>
+          <figure class="shot admin-shot"><a class="gallery-link"
+              href="/sprzedaz/media/lista-rezerwacji-anon.webp?v=bb7d09c9d253"
+              aria-label="Powiększ: Zanonimizowana lista rezerwacji w panelu"><img
+                alt="Zanonimizowana lista rezerwacji w panelu" decoding="async" height="741" loading="lazy"
+                src="/sprzedaz/media/lista-rezerwacji-anon.webp?v=bb7d09c9d253" width="1647" /><span
+                class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" focusable="false">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                </svg></span></a>
+            <figcaption>Widok listy rezerwacji – dane zasłonięte</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="soft" id="s08">
+      <div class="wrap">
+        <h2>Od wyboru terminu do nowej rezerwacji.</h2>
+        <div class="steps">
+          <article class="card"><span class="num">01</span>
+            <h3>Ustalasz dostępność i usługi.</h3>
+          </article>
+          <article class="card"><span class="num">02</span>
+            <h3>Udostępniasz klientom adres swojego kalendarza.</h3>
+          </article>
+          <article class="card"><span class="num">03</span>
+            <h3>Klient wybiera dostępny termin i dokonuje rezerwacji.</h3>
+          </article>
+          <article class="card"><span class="num">04</span>
+            <h3>Sprawdzasz zapis w swoim panelu.</h3>
+          </article>
+        </div>
+        <div class="mobile-gallery">
+          <figure class="shot"><a class="gallery-link"
+              href="/sprzedaz/media/kalendarz-mobile-usluga.webp?v=120d44e0bbe9"
+              aria-label="Powiększ: Wybór usługi i specjalisty"><img alt="Wybór usługi i specjalisty" decoding="async"
+                height="820" loading="lazy" src="/sprzedaz/media/kalendarz-mobile-usluga.webp?v=120d44e0bbe9"
+                width="477" /><span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                </svg></span></a>
+            <figcaption>1. Usługa</figcaption>
+          </figure>
+          <figure class="shot"><a class="gallery-link"
+              href="/sprzedaz/media/kalendarz-mobile-termin.webp?v=d2dc86d8a84d"
+              aria-label="Powiększ: Wybór daty w kalendarzu demo"><img alt="Wybór daty w kalendarzu demo"
+                decoding="async" height="843" loading="lazy"
+                src="/sprzedaz/media/kalendarz-mobile-termin.webp?v=d2dc86d8a84d" width="471" /><span
+                class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" focusable="false">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                </svg></span></a>
+            <figcaption>2. Data i termin</figcaption>
+          </figure>
+          <figure class="shot"><a class="gallery-link"
+              href="/sprzedaz/media/kalendarz-mobile-formularz.webp?v=6034971af71b"
+              aria-label="Powiększ: Formularz przed wysłaniem"><img alt="Formularz przed wysłaniem" decoding="async"
+                height="842" loading="lazy" src="/sprzedaz/media/kalendarz-mobile-formularz.webp?v=6034971af71b"
+                width="461" /><span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+                </svg></span></a>
+            <figcaption>3. Formularz przed wysłaniem</figcaption>
+          </figure>
+        </div>
+        <p>Nie musisz osobiście uzgadniać każdej wizyty przyjmowanej przez internet. Nadal decydujesz o zasadach pracy
+          swojej firmy.</p>
+        <div class="actions"><a class="btn" href="#s11">Wypróbuj demo Rezerwii</a></div>
+      </div>
+    </section>
+    <section class="white" id="s09">
+      <div class="wrap">
+        <h2>Odkryj, jak wiele codziennych obowiązków możesz ograniczyć dzięki Rezerwii.</h2>
+        <div class="cards">
+          <article class="card"><span class="num">01</span>
+            <p>Przyjmuj rezerwacje, nawet kiedy skończysz pracę.</p>
+          </article>
+          <article class="card"><span class="num">02</span>
+            <p>Ogranicz liczbę telefonów. Pozwól klientom samodzielnie wybierać wolne terminy.</p>
+          </article>
+          <article class="card"><span class="num">03</span>
+            <p>Zarządzaj rezerwacjami przyjętymi w Rezerwii w jednym miejscu.</p>
+          </article>
+          <article class="card"><span class="num">04</span>
+            <p>Zaplanuj czas dla siebie. Blokuj terminy, w których nie przyjmujesz klientów.</p>
+          </article>
+          <article class="card"><span class="num">05</span>
+            <p>Korzystaj z automatycznych przypomnień o wizytach bez ręcznego przygotowywania wiadomości.</p>
+          </article>
+        </div>
+        <p class="note">Zakres zależy od planu i konfiguracji.</p>
+        <!-- K29 v1.1: czytelna prezentacja możliwości Pro zamiast małych zrzutów ustawień. -->
+        <div class="pro-features" aria-labelledby="pro-features-heading">
+          <span class="eyebrow">Rozwijaj swoją firmę z planem Pro</span>
+          <h3 id="pro-features-heading">Co otrzymujesz w planie Pro?</h3>
+          <p>Wszystko z Free oraz więcej możliwości zarządzania zespołem, zapisami i własną marką.</p>
+          <div class="pro-feature-grid">
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="M8 9h8M8 13h8M8 17h4" />
+                </svg></span>
+              <h4>Usługi</h4>
+              <p>Do 30 usług z własnymi opisami, czasem trwania i zasadami rezerwacji. Klient sam wybiera usługę.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <circle cx="9" cy="7" r="3" />
+                  <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2" />
+                </svg></span>
+              <h4>Personel</h4>
+              <p>Do 20 pracowników z własnymi kontami. Przypisuj im usługi i wizyty.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M7 3v4m10-4v4M3 10h18m-13 5 2 2 4-4" />
+                </svg></span>
+              <h4>Grafik i blokady</h4>
+              <p>Ustal grafik personelu i blokuj terminy firmy lub pracownika, np. na urlop.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <path d="M20 7H5l4-4M4 17h15l-4 4M20 7l-4 4M4 17l4-4" />
+                </svg></span>
+              <h4>Przekładanie rezerwacji</h4>
+              <p>Ustal, czy i do kiedy klient może przełożyć wizytę z e-maila.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg></span>
+              <h4>E-mail i własne szablony</h4>
+              <p>Własny nadawca i własny szablon potwierdzenia. Przypomnienia zgodnie z ustawieniami.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="M3 10h18M7 15h4" />
+                </svg></span>
+              <h4>Płatności online – PayU</h4>
+              <p>Przyjmuj płatności za wizyty przez własne konto PayU i sprawdzaj ich status w panelu.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M7 3v4m10-4v4M3 10h18M12 13v5m-2-3h4" />
+                </svg></span>
+              <h4>Integracja Google Calendar</h4>
+              <p>Połącz Rezerwię z Kalendarzem Google.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <circle cx="10" cy="10" r="6" />
+                  <path d="m14.5 14.5 6 6M7 10h6" />
+                </svg></span>
+              <h4>SEO i widoczność w Google</h4>
+              <p>Ustaw własny tytuł i opis strony rezerwacji na potrzeby wyszukiwarki Google.</p>
+            </article>
+            <article class="card pro-feature"><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true" focusable="false">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 9h18M7 13h4M7 16h7" />
+                  <circle cx="17" cy="14" r="2" />
+                </svg></span>
+              <h4>Wygląd i dokumenty firmy</h4>
+              <p>Własne logo i kolory kalendarza oraz regulamin i polityka prywatności Twojej firmy.</p>
+            </article>
+          </div>
+          <p class="note">Możliwości dostępne również w VIP i Business zgodnie z zakresem planu. Integracje wymagają
+            konfiguracji. Indeksowanie i pozycja w wynikach wyszukiwania zależą od Google.</p>
+          <a class="btn outline" href="#plany">Zobacz plany i ceny</a>
+        </div>
+      </div>
+    </section>
+    <section class="soft" id="s10">
+      <div class="wrap">
+        <h2>Twoja firma. Twoja marka. Twoje zasady rezerwacji.</h2>
+        <p>Nie musisz mieć własnej strony internetowej. Możesz wysłać klientom adres swojego kalendarza lub dodać link
+          na stronie firmowej i w mediach społecznościowych.</p>
+        <p>W odpowiednich płatnych planach dopasujesz logo, kolory oraz dokumenty firmy. Rezerwacje online mogą stać się
+          naturalną częścią Twojej marki.</p>
+        <div class="visibility-grid">
+          <article class="card"><span class="eyebrow">Twój indywidualny adres</span>
+            <h3>Własna strona rezerwacji, nawet bez strony WWW</h3>
+            <p>Każdy plan Rezerwii zapewnia osobny adres kalendarza w subdomenie systemu. Udostępniaj go klientom w
+              mediach społecznościowych, wiadomościach i na swojej stronie internetowej.</p>
+            <p class="address-example"><strong>twoja-firma.rezerwacja-ai-iq.pl</strong></p>
+            <p class="note">Przykładowy adres. Dostępność wybranej nazwy sprawdzisz podczas rejestracji. W VIP własna
+              domena po uzgodnieniu; w Business zgodnie z indywidualną ofertą. Zmiana adresu wymaga uzgodnienia dalszej
+              dostępności dotychczasowej subdomeny.</p>
+          </article>
+          <article class="card"><span class="eyebrow">Widoczność w Google</span>
+            <h3>Daj klientom dodatkową szansę na znalezienie Twojej firmy</h3>
+            <p>W planach Pro, VIP i Business możesz ustawić nazwę (tytuł) i opis publicznej strony rezerwacji na
+              potrzeby wyszukiwarki Google. Publiczna strona może być indeksowana, jeśli pozwalają na to ustawienia i
+              warunki techniczne.</p>
+            <p class="note">Indeksowanie i pozycja w wynikach zależą od Google. Rezerwia nie gwarantuje obecności w
+              indeksie ani konkretnej pozycji.</p>
+          </article>
+        </div>
+        <figure class="shot branding-shot"><a class="gallery-link"
+            href="/sprzedaz/media/personalizacja-anon.webp?v=342d11852c84"
+            aria-label="Powiększ: Ustawienia logo, wyglądu i formularza"><img
+              alt="Ustawienia logo, wyglądu i formularza" decoding="async" height="898" loading="lazy"
+              src="/sprzedaz/media/personalizacja-anon.webp?v=342d11852c84" width="1629" /><span class="gallery-zoom"
+              aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" focusable="false">
+                <circle cx="10" cy="10" r="6" />
+                <path d="m14.5 14.5 5.5 5.5M7 10h6m-3-3v6" />
+              </svg></span></a>
+          <figcaption>Personalizacja – widok ustawień, marka przykładowa zasłonięta</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="white" id="s11">
+      <div class="wrap">
+        <h2>Nie musisz wierzyć nam na słowo. Sprawdź Rezerwię samodzielnie.</h2>
+        <p>Zobacz, jak Twój klient może wybrać termin, a następnie poznaj panel, w którym możesz zarządzać wizytami.</p>
+        <p>To wersje demonstracyjne na przykładowych danych, a nie formularze rzeczywistych rezerwacji. Mogą pokazywać
+          możliwości płatnych planów.</p>
+        <div class="actions"><a class="btn" href="https://ai-iq.pl/systemy/demo-rezerwia/kalendarz/index.html">Wypróbuj
+            demo kalendarza</a><a class="btn outline"
+            href="https://ai-iq.pl/systemy/demo-rezerwia/panel-admina/index.html">Zobacz demo panelu</a></div>
+      </div>
+    </section>
+    <section class="dark" id="s12">
+      <div class="wrap"><span class="eyebrow">Zaufanie</span>
+        <h2>Twój klient ufa Tobie. Ty powinieneś móc zaufać swojemu systemowi rezerwacji.</h2>
+        <p>Za każdą rezerwacją stoi człowiek, który powierza Ci swoje dane. Dlatego w AI-IQ budujemy Rezerwię od podstaw
+          z myślą o ich ochronie, a nie tylko o wygodnym kalendarzu.</p>
+        <h3>Mniej pośredników. Więcej kontroli nad bezpieczeństwem.</h3>
+        <div class="trust-grid">
+          <article>
+            <h3>Autorskie rozwiązania AI-IQ</h3>
+            <p>Rozwijamy własne mechanizmy kontroli dostępu i ochrony danych. Kluczową logikę systemu utrzymujemy pod
+              naszą kontrolą, ograniczając potrzebę korzystania z pośrednich platform automatyzacji.</p>
+          </article>
+          <article>
+            <h3>Monitoring i reagowanie</h3>
+            <p>Rozwijamy mechanizmy monitorowania dostępności systemu i zdarzeń bezpieczeństwa. Rozwijamy własnego
+              Strażnika AI-IQ, aby usprawniać wykrywanie problemów i reakcję zespołu technicznego.</p>
+          </article>
+          <article>
+            <h3>Ochrona od podstaw</h3>
+            <p>Projektujemy rozdzielenie danych firm, ograniczanie uprawnień, kopie zapasowe i kontrolowane
+              aktualizacje. Naszym celem jest ograniczenie ryzyka dla Twojej firmy i jej klientów.</p>
+          </article>
+        </div>
+        <p>Własne rozwiązania dają nam większą kontrolę nad przepływem danych i zmianami. Zewnętrzne integracje, takie
+          jak Google Calendar i PayU, pozostają dostępne zgodnie z planem i konfiguracją.</p>
+        <p>Przed podjęciem decyzji poznaj warunki korzystania z usługi, politykę prywatności i skontaktuj się z nami.
+        </p>
+        <div class="anchorlinks"><a href="/legal/regulamin.html">Regulamin Platformy</a><a
+            href="/legal/polityka-prywatnosci.html">Polityka prywatności Platformy</a><a
+            href="https://ai-iq.pl/kontakt/">Kontakt z AI-IQ</a></div>
+      </div>
+    </section>
+    <section class="soft" id="s13">
+      <div class="wrap">
+        <h2>Ile jest dla Ciebie wart spokojniejszy dzień pracy?</h2>
+        <div class="bonus"><span class="eyebrow">Bonus do oferty</span>
+          <h3>Spokojny start – pomoc w konfiguracji Rezerwii</h3>
+          <p>Nie musisz samodzielnie odkrywać wszystkich ustawień. Pomożemy Ci dopasować system do sposobu działania
+            Twojej firmy, żeby łatwiej rozpocząć przyjmowanie rezerwacji online.</p>
+          <ul>
+            <li>Ustawienie usług i godzin przyjmowania klientów</li>
+            <li>Dopasowanie dostępności i zasad rezerwacji</li>
+            <li>Pomoc przy wyglądzie kalendarza i dostępnych integracjach</li>
+            <li>Wskazówki, jak udostępnić kalendarz klientom</li>
           </ul>
+          <p class="bonus-value">Pomoc w konfiguracji bez dodatkowej opłaty w ramach uzgodnionego zakresu.</p>
+          <p class="note">Zakres pomocy zależy od wybranego planu i uzgodnionych warunków. Nie obejmuje płatnej
+            integracji z istniejącą stroną WWW.</p>
         </div>
-      </div>
-    </div>
-
-    <div class="aiiq-rp-section aiiq-rp-section--white">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Dla firm pracujących na terminy</p>
-        <h2 class="aiiq-rp-title aiiq-rp-title--center">Kalendarz rezerwacji, który można dopasować do różnych usług
-        </h2>
-        <p class="aiiq-rp-lead aiiq-rp-lead--center">Rezerwia sprawdzi się wszędzie tam, gdzie Twój klient
-          umawia konkretną usługę, osobę albo godzinę.</p>
-        <ul class="aiiq-rp-industry-list">
-          <li>Salony kosmetyczne</li>
-          <li>Fryzjerzy i barberzy</li>
-          <li>Gabinety i usługi zdrowotne</li>
-          <li>Serwisy i warsztaty</li>
-          <li>Trenerzy i instruktorzy</li>
-          <li>Konsultanci</li>
-          <li>Firmy sprzątające</li>
-          <li>Inne usługi na terminy</li>
-        </ul>
-        <p class="aiiq-rp-note">Stronę rezerwacji możesz udostępnić jako osobny adres albo podłączyć do praktycznie
-          każdej
-          istniejącej strony internetowej za pomocą przycisku, odnośnika lub dedykowanej sekcji.</p>
-      </div>
-    </div>
-
-    <div id="plany" class="aiiq-rp-section aiiq-rp-section--soft">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Plany</p>
-        <h2 class="aiiq-rp-title">Zacznij od Free albo wybierz plan dopasowany do swojej firmy</h2>
-        <p class="aiiq-rp-lead">W planie Free uruchamiasz podstawowe rezerwacje. Pro dodaje personel, płatności online,
-          połączenie z Kalendarzem Google, ustawienia widoczności w wyszukiwarce oraz własne logo i dokumenty firmy.
-          VIP ma te same funkcje, ale pomieści do 60 usług i 40 pracowników. Własny adres strony można uzgodnić osobno.
-          Business przygotowujemy według potrzeb firmy.</p>
-
-
-        <div class="aiiq-rp-grid aiiq-rp-grid--4 aiiq-rp-plans">
-          <article class="aiiq-rp-plan">
-            <h3 class="aiiq-rp-plan-name">Free</h3>
-            <p class="aiiq-rp-plan-price">0 zł</p>
-            <p class="aiiq-rp-plan-billing">Bez opłat za rozpoczęcie korzystania.</p>
-            <p class="aiiq-rp-plan-description">Dla Ciebie, gdy chcesz uruchomić podstawowe rezerwacje online i
-              sprawdzić
-              kalendarz rezerwacji w codziennej pracy.</p>
-            <p class="aiiq-rp-plan-limits">1 usługa · bez osobnych kont pracowników</p>
-            <ul class="aiiq-rp-plan-features">
-              <li>Publiczna strona rezerwacji</li>
-              <li>Twój panel i blokady firmy</li>
-              <li>Wiadomości dla Twoich klientów</li>
-              <li>Szukanie rezerwacji i pobieranie ich do pliku</li>
-            </ul>
-            <a class="aiiq-rp-button aiiq-rp-button--outline" href="/rejestracja-free.html">Załóż konto Free</a>
-          </article>
-
-          <article class="aiiq-rp-plan aiiq-rp-plan--pro" data-offer-plan="pro">
-            <h3 class="aiiq-rp-plan-name">Pro</h3>
-            <p class="aiiq-rp-plan-price">
-              <span data-offer-price="monthly-net">Cena chwilowo niedostępna</span>
-              <small data-offer-price="monthly-period" hidden>/ miesiąc</small>
-            </p>
-            <p class="aiiq-rp-plan-billing">
-              <span data-offer-price="details" hidden>
-                <strong data-offer-price="yearly-net"></strong><br>
-                <span data-offer-price="yearly-savings" hidden></span>
-              </span>
-              Płatność jednorazowa za wybrany okres, bez automatycznego odnawiania.
-            </p>
-            <p class="aiiq-rp-plan-description">Dla firmy z pracownikami i kilkoma usługami. Pozwala przyjmować
-              płatności online i dopasować wygląd rezerwacji do marki.</p>
-            <p class="aiiq-rp-plan-limits">Do 30 usług · do 20 pracowników</p>
-            <ul class="aiiq-rp-plan-features">
-              <li>Wszystkie możliwości Free</li>
-              <li>Osobny dostęp i grafik dla pracowników</li>
-              <li>Rezerwacje z płatnością przez Twoje konto PayU</li>
-              <li>Połączenie z Kalendarzem Google i ustawienia widoczności strony w Google</li>
-              <li>Własne logo, kolory, regulamin i polityka prywatności</li>
-            </ul>
-            <a class="aiiq-rp-button" href="/rejestracja-pro.html">Wybierz plan Pro</a>
-          </article>
-
-          <article class="aiiq-rp-plan" data-offer-plan="vip">
-            <h3 class="aiiq-rp-plan-name">VIP</h3>
-            <p class="aiiq-rp-plan-price">
-              <span data-offer-price="monthly-net">Cena chwilowo niedostępna</span>
-              <small data-offer-price="monthly-period" hidden>/ miesiąc</small>
-            </p>
-            <p class="aiiq-rp-plan-billing">
-              <span data-offer-price="details" hidden>
-                <strong data-offer-price="yearly-net"></strong><br>
-                <span data-offer-price="yearly-savings" hidden></span>
-              </span>
-              Płatność jednorazowa za wybrany okres, bez automatycznego odnawiania.
-            </p>
-            <p class="aiiq-rp-plan-description">Wszystko, co masz w Pro, ale dla większego zespołu i większej liczby
-              usług. Własny adres strony rezerwacji po uzgodnieniu.</p>
-            <p class="aiiq-rp-plan-limits">Do 60 usług · do 40 pracowników</p>
-            <ul class="aiiq-rp-plan-features">
-              <li>Wszystkie możliwości Free</li>
-              <li>Osobny dostęp i grafik dla pracowników</li>
-              <li>Rezerwacje z płatnością przez Twoje konto PayU</li>
-              <li>Połączenie z Kalendarzem Google i ustawienia widoczności strony w Google</li>
-              <li>Własne logo, kolory, regulamin i polityka prywatności</li>
-              <li>Możliwość podłączenia własnego adresu internetowego</li>
-
-              <li><strong>Dodatkowo:</strong> do 60 usług, do 40 pracowników i własny adres strony po uzgodnieniu</li>
-            </ul>
-            <a class="aiiq-rp-button aiiq-rp-button--outline" href="/rejestracja-vip.html">Wybierz plan VIP</a>
-          </article>
-
-          <article class="aiiq-rp-plan">
-            <h3 class="aiiq-rp-plan-name">Business</h3>
-            <p class="aiiq-rp-plan-price aiiq-rp-plan-price--text">Wycena indywidualna</p>
-            <p class="aiiq-rp-plan-billing">Zakres ustalany po analizie potrzeb organizacji.</p>
-            <p class="aiiq-rp-plan-description">Dla większej organizacji lub firmy ze specjalnymi potrzebami. Zakres,
-              limity i sposób uruchomienia ustalamy wspólnie przed podpisaniem umowy.</p>
-            <p class="aiiq-rp-plan-limits">Usługi i personel — indywidualnie</p>
-            <ul class="aiiq-rp-plan-features">
-              <li>Funkcje planów płatnych</li>
-              <li>Zakres i limity według umowy</li>
-              <li>Możliwość przygotowania oddzielnego środowiska dla firmy</li>
-              <li>Uzgodnione zasady uruchomienia i ochrony danych</li>
-              <li>Możliwość podłączenia własnego adresu internetowego</li>
-            </ul>
-            <a class="aiiq-rp-button aiiq-rp-button--outline" href="https://ai-iq.pl/kontakt/">Porozmawiajmy o
-              Business</a>
-          </article>
-        </div>
-
-        <p class="aiiq-rp-price-note">* ceny netto.</p>
-
-        <div id="porownanie" class="aiiq-rp-comparison">
-          <div class="aiiq-rp-comparison-head">
-            <div>
-              <h3 class="aiiq-rp-comparison-title">Szczegółowe porównanie funkcji</h3>
-              <p class="aiiq-rp-comparison-copy">Zobacz, które możliwości są dostępne w każdym planie i gdzie zakres
-                jest
-                ustalany indywidualnie.</p>
-            </div>
-            <p class="aiiq-rp-comparison-note">VIP obejmuje funkcje Pro oraz limity do 60 usług i 40 pracowników.
-              Business
-              zachowuje zakres funkcji planów płatnych, a liczba usług, sposób uruchomienia i dodatkowe oddzielenie
-              środowiska są ustalane
-              indywidualnie.</p>
-          </div>
-
-          <p class="aiiq-rp-table-hint">Na mniejszym ekranie przesuń tabelę w bok, aby zobaczyć wszystkie plany.</p>
-          <div class="aiiq-rp-plan-table-wrap" role="region" aria-label="Porównanie planów Rezerwia" tabindex="0">
-            <table class="aiiq-rp-plan-table">
-              <caption>Porównanie funkcji planów Free, Pro, VIP i Business</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Funkcja</th>
-                  <th scope="col">Free</th>
-                  <th scope="col">Pro</th>
-                  <th scope="col">VIP</th>
-                  <th scope="col">Business</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Publiczna strona rezerwacji</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Rezerwacje online dostępne 24/7</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Osobny adres strony rezerwacji od Rezerwii</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Odnośnik do rezerwacji na Twojej stronie internetowej</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Twój panel do zarządzania rezerwacjami</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Widoki: nadchodzące, dzisiejsze, historia i wszystkie</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Wyszukiwanie w rezerwacjach</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Pobranie listy i historii rezerwacji do pliku (np. do Excela)</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Wiadomości e-mail dla Twojego klienta</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Samodzielna zmiana terminu przez Twojego klienta</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Włączanie i wyłączanie publicznego kalendarza</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Obsługa przez przeglądarkę na komputerze i telefonie</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Blokowanie terminów całej firmy</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Blokowanie terminów konkretnego pracownika</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Tygodniowa dostępność personelu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Liczba usług</th>
-                  <td><span class="aiiq-rp-table-value">1 usługa</span></td>
-                  <td><span class="aiiq-rp-table-value">Do 30 usług</span></td>
-                  <td><span class="aiiq-rp-table-value">Do 60 usług</span></td>
-                  <td><span class="aiiq-rp-table-value aiiq-rp-table-value--custom">Indywidualnie</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Nazwa usługi widoczna dla klienta</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Opisy usług</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Wiele usług w jednej firmie</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Przypisywanie usług do personelu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Podstawowy wygląd strony rezerwacji</th>
-                  <td><span class="aiiq-rp-table-value">1 wariant wyglądu</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-table-value aiiq-rp-table-value--custom">Według ustaleń</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Liczba pracowników</th>
-                  <td><span class="aiiq-rp-table-value">Brak modułu</span></td>
-                  <td><span class="aiiq-rp-table-value">Do 20 osób</span></td>
-                  <td><span class="aiiq-rp-table-value">Do 40 osób</span></td>
-                  <td><span class="aiiq-rp-table-value aiiq-rp-table-value--custom">Indywidualnie</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Osobne konta dla pracowników</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Oddzielny panel pracownika</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Przypisywanie rezerwacji do pracownika</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Zmiana lub odłączenie personelu od rezerwacji</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Powiadomienia o działaniach personelu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Osobne treści wiadomości e-mail dla pracowników</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Rezerwacje wymagające płatności online</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Połączenie z własnym kontem PayU firmy</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Cena usługi w PLN</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Termin na dokonanie płatności</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Własny komunikat dotyczący płatności</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Informacje o płatnościach w Twoim panelu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Przypomnienia dotyczące płatności</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Sprawdzanie statusu płatności u operatora</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Kalendarz Google</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Płatności za wizyty przez PayU</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Jak Twoja strona rezerwacji wygląda w Google</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Możliwość podłączenia własnego adresu internetowego</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-table-value aiiq-rp-table-value--custom">Po uzgodnieniu</span></td>
-                  <td><span class="aiiq-rp-table-value aiiq-rp-table-value--custom">Indywidualnie</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Logo firmy</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Ikonka strony na karcie przeglądarki</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Kolory i wygląd strony rezerwacji</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Wygląd kalendarza i własne podpisy pól</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Miejsce na dokumenty prawne Twojej firmy</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Własny regulamin dla Twoich klientów</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Własna polityka prywatności firmy</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Udostępnianie dokumentów na stronie rezerwacji</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Oddzielenie danych poszczególnych firm</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Sprawdzanie uprawnień i poprawności danych</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Oddzielne uprawnienia dla Ciebie i personelu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--na" aria-label="Nie dotyczy">—</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Kopie zapasowe danych systemu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">90 dni ochrony danych z płatnego planu po jego zakończeniu</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--na" aria-label="Nie dotyczy">—</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                  <td><span class="aiiq-rp-table-value aiiq-rp-table-value--custom">Według umowy</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Możliwość oddzielnego środowiska dla firmy</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Uzgodniony sposób uruchomienia i ochrony danych</th>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--no" aria-label="Niedostępne">×</span></td>
-                  <td><span class="aiiq-rp-status aiiq-rp-status--yes" aria-label="Dostępne">✓</span></td>
-                </tr>
-              </tbody>
-              <tfoot class="aiiq-rp-comparison-cta">
-                <tr>
-                  <td aria-hidden="true"></td>
-                  <td><a class="aiiq-rp-button aiiq-rp-button--outline" href="/rejestracja-free.html">Załóż konto
-                      Free</a></td>
-                  <td><a class="aiiq-rp-button" href="/rejestracja-pro.html">Wybierz plan Pro</a></td>
-                  <td><a class="aiiq-rp-button aiiq-rp-button--outline" href="/rejestracja-vip.html">Wybierz plan
-                      VIP</a></td>
-                  <td><a class="aiiq-rp-button aiiq-rp-button--outline" href="https://ai-iq.pl/kontakt/">Porozmawiajmy o
-                      Business</a></td>
-                </tr>
-              </tfoot>
-            </table>
+        <p>Wybierz rozwiązanie dopasowane do Twojej firmy. Nie musisz płacić za większy zakres, jeśli go nie
+          potrzebujesz. Możesz rozpocząć bezpłatnie lub od razu wybrać płatny plan.</p>
+        <div id="plany">
+          <p class="price-basis-note">Cennik dla przedsiębiorców: ceny abonamentów Pro i VIP są cenami netto. VAT
+            doliczany jest, jeżeli jest należny.</p>
+          <div class="plans">
+            <article class="plan">
+              <h3>Free</h3>
+              <p class="plan-subtitle">Zacznij bezpłatnie.</p>
+              <div class="price">0 zł</div>
+              <p>0 zł za abonament Free. Jedna usługa, bez osobnych kont pracowników. Publiczny kalendarz, panel
+                administratora, blokady firmy, wiadomości e-mail, wyszukiwanie i eksport rezerwacji. Indywidualny adres
+                kalendarza w subdomenie Rezerwii.</p><a class="btn" href="/rejestracja-free.html">Załóż konto Free</a>
+            </article>
+            <article class="plan pro">
+              <h3>Pro</h3>
+              <p class="plan-subtitle">Uporządkuj rozwijający się biznes.</p>
+              <div class="price"><span>83 zł</span> <small>/ miesiąc</small></div>
+              <div class="price-details"><strong>913 zł / rok</strong><span>Przy płatności rocznej oszczędzasz 83 zł.</span><small>Względem 12 zakupów miesięcznych po obecnej cenie.</small></div>
+              <p>Wszystko z Free. Do 30 usług i 20 pracowników, osobne konta i grafiki, płatności przez własne konto
+                PayU, połączenie z Kalendarzem Google, własne logo, kolory i dokumenty firmy. Samodzielna zmiana terminu
+                przez klienta według ustawień usługi. Ustawienia widoczności publicznej strony w Google.</p><a
+                class="btn" href="/rejestracja-pro.html">Wybierz plan Pro</a>
+            </article>
+            <article class="plan">
+              <h3>VIP</h3>
+              <p class="plan-subtitle">Zyskaj przestrzeń na większą skalę działania.</p>
+              <div class="price"><span>165 zł</span> <small>/ miesiąc</small></div>
+              <div class="price-details"><strong>1815 zł / rok</strong><span>Przy płatności rocznej oszczędzasz 165 zł.</span><small>Względem 12 zakupów miesięcznych po obecnej cenie.</small></div>
+              <p>Możliwości Pro z limitami do 60 usług i 40 pracowników. Ustawienia widoczności w Google. Możliwość
+                podłączenia własnej domeny po uzgodnieniu.</p><a class="btn" href="/rejestracja-vip.html">Wybierz plan
+                VIP</a>
+            </article>
+            <article class="plan">
+              <h3>Business</h3>
+              <p class="plan-subtitle">Rozwiązanie dopasowane do Twojej organizacji.</p>
+              <div class="price">Indywidualnie</div>
+              <p>Wycena indywidualna. Zakres, limity, sposób uruchomienia i warunki uzgadniamy osobno. Możliwość
+                oddzielnego środowiska po uzgodnieniu zakresu.</p><a class="btn"
+                href="https://ai-iq.pl/kontakt/">Porozmawiajmy o Business</a>
+            </article>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="aiiq-rp-section aiiq-rp-security">
-      <div class="aiiq-rp-shell aiiq-rp-intro-grid">
-        <div>
-          <p class="aiiq-rp-kicker">Bezpieczeństwo od początku</p>
-          <h2 class="aiiq-rp-title">Rezerwacje to również dane Twoich klientów</h2>
-          <p class="aiiq-rp-copy aiiq-rp-copy--spaced">Bezpieczeństwo jest częścią systemu od początku. Dostęp,
-            poprawność
-            danych i rozdzielenie informacji między firmami są sprawdzane podczas działania platformy.</p>
+        <p class="note">Ceny netto. Płatne plany opłacasz jednorazowo za wybrany okres, bez automatycznego odnawiania. Przed
+          złożeniem zamówienia otrzymasz informację o pełnej kwocie do zapłaty wraz z należnymi podatkami.</p>
+        <p class="note">Nie musisz kupować w ciemno: wypróbuj demo lub rozpocznij od planu Free dla jednej usługi.</p>
+        <div class="offers">
+          <h2>Twoja strona. Twoje rezerwacje.</h2>
+          <p>Masz już stronę internetową? Możesz samodzielnie dodać link do swojego kalendarza albo skorzystać z naszej
+            pomocy.</p>
+          <div class="cards">
+            <article class="card"><span class="num">01</span>
+              <h3>Integracja WWW – 90 zł netto</h3>
+              <p>Dodanie zakładki „Rezerwacja online”, odnośnika do indywidualnego kalendarza, podstawowe dopasowanie
+                wyglądu i test na komputerze oraz telefonie.</p><a class="btn outline"
+                href="https://ai-iq.pl/kontakt/">Zapytaj o integrację</a>
+            </article>
+            <article class="card"><span class="num">02</span>
+              <h3>Audyt WWW – 190 zł netto</h3>
+              <p>Podstawowa kontrola bezpieczeństwa, wydajności, SEO, wersji mobilnej i odnośników. Raport bez
+                wykonywania poprawek.</p><a class="btn outline" href="https://ai-iq.pl/kontakt/">Zapytaj o audyt WWW</a>
+            </article>
+            <article class="card"><span class="num">03</span>
+              <h3>WWW PRO – od 390 zł netto</h3>
+              <p>Audyt, uzgodnione drobne poprawki i integracja Rezerwii ze stroną. Większy zakres wyceniamy
+                indywidualnie.</p><a class="btn outline" href="https://ai-iq.pl/kontakt/">Zapytaj o WWW PRO</a>
+            </article>
+          </div>
+          <p class="note">Usługi opcjonalne, jednorazowe, niezależne od abonamentu. Zakres i łączną cenę ustalamy przed
+            zamówieniem. Płatność przelewem na podstawie pro formy.</p>
         </div>
-        <ul class="aiiq-rp-security-list">
-          <li>Dane każdej firmy są oddzielone od danych pozostałych firm.</li>
-          <li>Dostęp jest kontrolowany po stronie systemu.</li>
-          <li>System sprawdza dane i uprawnienia przed zapisem lub zmianą.</li>
-          <li>Odpowiedzi ograniczają zakres zwracanych danych.</li>
-          <li>Wykonywane są kopie zapasowe i kontrole ich zgodności.</li>
-          <li>Status płatności jest potwierdzany po stronie operatora.</li>
-          <li>Twoje uprawnienia i uprawnienia personelu są rozdzielone.</li>
-          <li>Plan Business może działać w dodatkowo oddzielonym środowisku, zgodnie z umową.</li>
-        </ul>
       </div>
-    </div>
-
-    <div id="faq" class="aiiq-rp-section aiiq-rp-section--white">
-      <div class="aiiq-rp-shell">
-        <p class="aiiq-rp-kicker">Najczęstsze pytania</p>
-        <h2 class="aiiq-rp-title aiiq-rp-title--center">Zanim uruchomisz rezerwacje</h2>
-        <div class="aiiq-rp-faq">
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy mogę zobaczyć system przed założeniem konta?</summary>
-            <div class="aiiq-rp-faq-answer">Tak. <a href="#demo">Otwórz demo kalendarza i panelu właściciela</a>. Wersja
-              demonstracyjna używa przykładowych danych i pokazuje możliwości płatnych planów — nie zapisuje wizyt ani
-              nie wysyła wiadomości.</div>
-          </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy mogę zacząć od planu Free?</summary>
-            <div class="aiiq-rp-faq-answer">Tak. Plan Free pozwala uruchomić podstawową stronę rezerwacji z jedną usługą
-              i
-              jednym wyglądem strony. Później możesz przejść do planu Pro.</div>
-          </details>
-          <details class="aiiq-rp-faq-item">
+    </section>
+    <section class="white" id="s14">
+      <div class="wrap">
+        <h2>Spokojniejszy start. Decyzja należy do Ciebie.</h2>
+        <p>Sprawdź kalendarz i panel administratora w demo. Możesz też rozpocząć od bezpłatnego planu Free dla jednej
+          usługi. Jeśli od razu potrzebujesz większych możliwości, wybierz Pro lub VIP.</p>
+        <p>Płatny abonament przedłużasz tylko wtedy, kiedy sam się na to zdecydujesz.</p>
+        <h3>Co dalej, kiedy wybierzesz plan?</h3>
+        <p>W Free wypełniasz formularz i postępujesz zgodnie z instrukcją aktywacji przesłaną e-mailem. W Pro lub VIP wybierasz
+          okres abonamentu i przechodzisz do płatności. Po aktywacji ustawiasz usługi, dostępność i udostępniasz klientom
+          adres swojego kalendarza.</p><a class="btn" href="#plany">Wybierz plan dla swojej firmy</a>
+      </div>
+    </section>
+    <section class="soft" id="s15">
+      <div class="wrap">
+        <div class="faq">
+          <h2>Zastanawiasz się, czy Rezerwia sprawdzi się w Twojej firmie?</h2>
+          <details>
             <summary>Czy potrzebuję własnej strony internetowej?</summary>
-            <div class="aiiq-rp-faq-answer">Nie. Strona rezerwacji może działać pod osobnym adresem. Gdy masz już stronę
-              firmową, możesz dodać na niej przycisk lub odnośnik prowadzący do rezerwacji.</div>
+            <p>Nie. Otrzymujesz osobny adres publicznego kalendarza w subdomenie Rezerwii. Możesz go udostępnić klientom
+              lub podłączyć jako odnośnik na swojej stronie.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy kalendarz rezerwacji działa na telefonie?</summary>
-            <div class="aiiq-rp-faq-answer">Tak. Twoi klienci korzystają ze strony rezerwacji na telefonie, a Ty i
-              personel macie dostęp do swoich paneli przez przeglądarkę.</div>
+          <details>
+            <summary>Czy moja strona rezerwacji może pojawić się w Google?</summary>
+            <p>W Pro, VIP i Business dostępne są ustawienia tytułu i opisu publicznej strony rezerwacji. Indeksowanie
+              zależy od ustawień, dostępności strony i decyzji Google; nie gwarantujemy pozycji ani wpisu w indeksie.
+            </p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy pracownicy mają własny dostęp?</summary>
-            <div class="aiiq-rp-faq-answer">Tak, w planach obejmujących obsługę personelu pracownicy korzystają z
-              oddzielnego panelu zgodnie z nadanymi uprawnieniami.</div>
+          <details>
+            <summary>Czy mogę korzystać z własnej domeny?</summary>
+            <p>W VIP podłączenie własnej domeny wymaga uzgodnienia i konfiguracji technicznej. W Business zakres
+              ustalamy indywidualnie. Standardowy adres w subdomenie Rezerwii jest dostępny przy uruchomieniu każdego
+              planu. Przed podłączeniem własnej domeny uzgodnimy również, co stanie się z dotychczasowym adresem.</p>
           </details>
-
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy mój klient może zapłacić podczas rezerwacji?</summary>
-            <div class="aiiq-rp-faq-answer">Tak. W planach Pro i VIP możesz podłączyć własne konto PayU, ustawić cenę
-              wizyty i czas na zapłatę. System sprawdza potwierdzenie u operatora płatności.</div>
+          <details>
+            <summary>Czy muszę instalować aplikację?</summary>
+            <p>Rezerwia działa w przeglądarce internetowej.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy mogę dodać własny regulamin i politykę prywatności?</summary>
-            <div class="aiiq-rp-faq-answer">Tak. W planie Pro, VIP i Business dodajesz dokumenty swojej firmy i
-              pokazujesz
-              je Twoim klientom. Pozostają one oddzielone od dokumentów Platformy.</div>
+          <details>
+            <summary>Czy mogę zacząć bezpłatnie?</summary>
+            <p>Tak. Free obejmuje podstawowe rezerwacje jednej usługi, bez osobnych kont pracowników.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Jakie limity ma plan VIP?</summary>
-            <div class="aiiq-rp-faq-answer">VIP ma te same funkcje co Pro. Pozwala dodać do 60 usług i do 40 pracowników
-              (w Pro odpowiednio 30 i 20). Można też uzgodnić korzystanie z własnego adresu strony.</div>
+          <details>
+            <summary>Czy muszę zacząć od Free?</summary>
+            <p>Nie. Możesz od razu wybrać Pro lub VIP.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy plan Pro lub VIP odnawia się automatycznie?</summary>
-            <div class="aiiq-rp-faq-answer">Nie. Płatność za plan Pro lub VIP jest jednorazowa, za wybrany okres.
-              Aktywacja lub przedłużenie
-              następuje po potwierdzeniu płatności przez operatora.</div>
+          <details>
+            <summary>Czy klienci mogą umawiać wizyty po godzinach?</summary>
+            <p>Tak, w dostępnym kalendarzu online według ustalonych przez Ciebie zasad.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Co dzieje się po zakończeniu planu Pro?</summary>
-            <div class="aiiq-rp-faq-answer">Funkcje Pro zostają ograniczone, natomiast dane związane z płatnym planem są
-              chronione przez
-              90
-              dni. W tym czasie możesz odnowić plan bez natychmiastowej utraty tych danych.</div>
+          <details>
+            <summary>Czy abonament odnawia się sam?</summary>
+            <p>Nie. Przedłużenie wymaga Twojej decyzji i dokonania płatności.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Jak chronione są dane moich klientów?</summary>
-            <div class="aiiq-rp-faq-answer">System rozdziela dane poszczególnych firm, sprawdza dostęp i poprawność
-              danych, ogranicza zakres zwracanych informacji oraz wykonuje kopie zapasowe. Twoje uprawnienia i
-              uprawnienia
-              personelu są oddzielone.</div>
+          <details>
+            <summary>Czy mogę przyjmować płatności za wizyty?</summary>
+            <p>W odpowiednich płatnych planach, po skonfigurowaniu własnego konta PayU. Warunki operatora płatności
+              obowiązują niezależnie od abonamentu Rezerwii.</p>
           </details>
-          <details class="aiiq-rp-faq-item">
-            <summary>Czy mogę zmienić plan w przyszłości?</summary>
-            <div class="aiiq-rp-faq-answer">Tak. Możesz zacząć od Free, przejść do Pro, a przy większych potrzebach
-              omówić
-              wariant VIP lub Business.</div>
+          <details>
+            <summary>Co po wygaśnięciu płatnego planu?</summary>
+            <p>Konto może przejść do zakresu Free. Wybrane dane i konfiguracje premium mogą być zachowane przez 90 dni
+              zgodnie z regulaminem. Nie oznacza to dalszego dostępu premium ani gwarancji zachowania wszystkich danych.
+            </p>
+          </details>
+          <details>
+            <summary>Czy demo tworzy prawdziwe rezerwacje?</summary>
+            <p>To demonstracja na przykładowych danych, a nie rzeczywista usługa rezerwowania wizyt.</p>
+          </details>
+          <details>
+            <summary>Czy mogę przenieść dotychczasowe rezerwacje?</summary>
+            <p>Skontaktuj się z nami w sprawie sposobu przejścia na Rezerwię.</p>
           </details>
         </div>
       </div>
+    </section>
+    <section class="dark" id="s16">
+      <div class="wrap">
+        <div class="narrow center">
+          <h2>Mniej chaosu. Więcej spokoju.</h2>
+          <p>Zamiast kończyć dzień z telefonem w ręku i listą spraw do załatwienia, możesz spokojnie wypić herbatę.
+            Pozwól klientom samodzielnie wybierać terminy, a odzyskany czas przeznacz na to, co dla Ciebie ważne.</p>
+          <p>Twój dzień pracy może się skończyć. Przyjmowanie rezerwacji nie musi.</p>
+          <p>Dostępne demo. Płatne plany bez automatycznego odnawiania.</p>
+          <p>Zajmij się tym, co robisz najlepiej. Rezerwacje zostaw nam.</p>
+          <p>Rezerwia — Twój biznes. Twój czas. Twój spokój.</p><a class="btn light" href="#plany">Wybierz plan dla swojej
+            firmy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div><strong>Rezerwia – produkt AI-IQ</strong>
+        <p>Biznes IQ sp. z o.o.<br />ul. Barlickiego 14, 99-300 Kutno<br />NIP: 775-266-51-02<br /><a
+            href="mailto:kontakt@ai-iq.pl">kontakt@ai-iq.pl</a> · <a href="tel:+48667011964">+48 667 011 964</a></p>
+        <nav aria-label="Media społecznościowe AI-IQ" class="social-links"><a aria-label="Facebook (otwiera nową kartę)"
+            class="social-link" href="https://www.facebook.com/automatyzacjeaiiq" rel="noopener noreferrer"
+            target="_blank" title="Facebook"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.7.3-1 1-1z"></path>
+            </svg></a><a aria-label="Instagram (otwiera nową kartę)" class="social-link"
+            href="https://www.instagram.com/automatyzacje_aiiq" rel="noopener noreferrer" target="_blank"
+            title="Instagram"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <rect fill="none" height="18" rx="5" stroke="currentColor" stroke-width="2" width="18" x="3" y="3"></rect>
+              <circle cx="12" cy="12" fill="none" r="4" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="17.5" cy="6.5" r="1.2"></circle>
+            </svg></a><a aria-label="LinkedIn – profil Radosława (otwiera nową kartę)" class="social-link"
+            href="https://www.linkedin.com/in/rados%C5%82aw-saczuk-6b1a55255/" rel="noopener noreferrer" target="_blank"
+            title="LinkedIn – profil Radosława"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5" cy="5" r="2"></circle>
+              <path
+                d="M3 9h4v12H3zM10 9h4v1.7c.8-1.3 2-2 3.7-2 3.1 0 4.3 2 4.3 5.2V21h-4v-6.2c0-1.5-.5-2.4-1.8-2.4-1.5 0-2.2 1-2.2 2.4V21h-4z">
+              </path>
+            </svg></a></nav>
+      </div>
+      <nav aria-label="Informacje i dokumenty" class="foot-links"><a href="https://ai-iq.pl/">AI-IQ</a><a
+          href="https://ai-iq.pl/kontakt/">Kontakt</a><a href="https://ai-iq.pl/instrukcja-rezerwia/">Instrukcja
+          Rezerwii</a><a href="/legal/regulamin.html">Regulamin</a><a href="/legal/polityka-prywatnosci.html">Polityka
+          prywatności</a></nav>
     </div>
-
-    <div class="aiiq-rp-section aiiq-rp-cta">
-      <div class="aiiq-rp-shell aiiq-rp-cta-box">
-        <div>
-          <h2>Uporządkuj rezerwacje bez przebudowy całej firmy</h2>
-          <p>Zacznij od bezpłatnego planu albo sprawdź, jak Pro lub VIP pomoże Ci uporządkować rezerwacje, pracę
-            personelu i
-            obsługę Twoich klientów.</p>
-        </div>
-        <div class="aiiq-rp-actions">
-          <a class="aiiq-rp-button aiiq-rp-button--light" href="/rejestracja-free.html">Załóż konto Free</a>
-          <a class="aiiq-rp-button aiiq-rp-button--ghost" href="/rejestracja-pro.html">Rozpocznij rejestrację Pro</a>
-          <a class="aiiq-rp-button aiiq-rp-button--light" href="/rejestracja-vip.html">Rozpocznij rejestrację VIP</a>
-        </div>
-      </div>
+  </footer>
+  <dialog id="lejek-gallery" class="gallery-dialog" aria-labelledby="gallery-title">
+    <div class="gallery-toolbar">
+      <h2 id="gallery-title">Galeria Rezerwii</h2>
+      <div class="gallery-toolbar-actions"><button class="gallery-control" type="button" id="gallery-zoom"
+          aria-pressed="false">Powiększ</button><button class="gallery-control" type="button" id="gallery-close"
+          autofocus>Zamknij <span aria-hidden="true">×</span></button></div>
     </div>
-
-    <footer class="aiiq-rp-site-footer">
-      <div class="aiiq-rp-shell">
-        <div class="aiiq-rp-footer-grid">
-          <div class="aiiq-rp-footer-brand">
-            <a class="aiiq-rp-brand aiiq-rp-brand--footer" href="https://ai-iq.pl/"
-              aria-label="Producent AI-IQ — przejdź do strony głównej ai-iq.pl">
-              <img class="aiiq-rp-brand-logo" src="/favicon.png" width="44" height="44" alt="">
-              <span class="aiiq-rp-brand-copy">
-                <strong>AI-IQ</strong>
-              </span>
-            </a>
-            <p>Kalendarz rezerwacji online rozwijany przez AI-IQ dla firm, które chcą uporządkować terminy, personel i
-              obsługę klientów.</p>
-            <div class="aiiq-rp-footer-social" role="group" aria-label="Rezerwia w mediach społecznościowych">
-              <a class="aiiq-rp-social-icon" href="https://www.facebook.com/automatyzacjeaiiq" target="_blank"
-                rel="noopener noreferrer" aria-label="Facebook AI-IQ — otwórz w nowej karcie" title="Facebook AI-IQ">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path
-                    d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.03 3.66 9.2 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.25.2 2.25.2V8.6h-1.27c-1.25 0-1.65.78-1.65 1.58v1.88h2.81l-.45 2.91h-2.36V22c4.78-.74 8.44-4.91 8.44-9.94Z" />
-                </svg>
-              </a>
-
-              <!-- Instagram AI-IQ: odnośnik do oficjalnego profilu. -->
-              <a class="aiiq-rp-social-icon" href="https://www.instagram.com/automatyzacje_aiiq/" target="_blank"
-                rel="noopener noreferrer" aria-label="Instagram AI-IQ — otwórz w nowej karcie" title="Instagram AI-IQ">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.7" cy="6.3" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-
-              <!-- LinkedIn: odnośnik do profilu Radosława Saczuka. -->
-              <a class="aiiq-rp-social-icon" href="https://www.linkedin.com/in/rados%C5%82aw-saczuk-6b1a55255/"
-                target="_blank" rel="noopener noreferrer"
-                aria-label="LinkedIn Radosława Saczuka — otwórz w nowej karcie" title="LinkedIn — Radosław Saczuk">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path
-                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
-                </svg>
-              </a>
-
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <h2 class="aiiq-rp-footer-heading">Kontakt</h2>
-            <address class="aiiq-rp-footer-contact">
-              <strong>Biznes IQ sp. z o.o.</strong>
-              <span>ul. Barlickiego 14, 99-300 Kutno</span>
-              <span>NIP: 775-266-51-02</span>
-              <a href="tel:+48667011964">+48 667 011 964</a>
-              <a href="mailto:kontakt@ai-iq.pl">kontakt@ai-iq.pl</a>
-              <a href="mailto:biuro@ai-iq.pl">biuro@ai-iq.pl</a>
-            </address>
-          </div>
-
-          <div>
-            <h2 class="aiiq-rp-footer-heading">Przydatne linki</h2>
-            <nav class="aiiq-rp-footer-links" aria-label="Linki Rezerwia">
-              <a href="https://ai-iq.pl/">Producent AI-IQ</a>
-              <a href="https://ai-iq.pl/instrukcja-rezerwia/">Instrukcja</a>
-              <a href="https://ai-iq.pl/kontakt/">Kontakt</a>
-              <a href="/rejestracja-free.html">Załóż konto Free</a>
-              <a href="/rejestracja-pro.html">Wybierz plan Pro</a>
-              <a href="/rejestracja-vip.html">Wybierz plan VIP</a>
-              <a href="/legal/regulamin.html">Regulamin Platformy</a>
-              <a href="/legal/polityka-prywatnosci.html">Polityka prywatności Platformy</a>
-            </nav>
-          </div>
-        </div>
-
-        <div class="aiiq-rp-footer-bottom">
-          <p>© 2026 Biznes IQ sp. z o.o. — Rezerwia</p>
-          <a href="#aiiq-rezerwacja-pro">Wróć na górę</a>
-        </div>
-      </div>
-    </footer>
-
-  </section>
-  <script src="/sprzedaz/assets/oferta-prices.js?v=3" defer></script>
+    <div class="gallery-stage"><button class="gallery-control gallery-prev" id="gallery-prev" type="button"
+        aria-label="Poprzednie zdjęcie">‹</button>
+      <div class="gallery-image-wrap" id="gallery-image-wrap" role="region"
+        aria-label="Zdjęcie – po powiększeniu przewijaj, aby zobaczyć szczegóły"><img id="gallery-image" alt="" /></div>
+      <button class="gallery-control gallery-next" id="gallery-next" type="button"
+        aria-label="Następne zdjęcie">›</button>
+    </div>
+    <p class="gallery-status" id="gallery-status" aria-live="polite" aria-atomic="true"></p>
+    <p id="gallery-error" class="gallery-status" hidden="">Nie udało się wczytać zdjęcia. Wybierz inne zdjęcie lub
+      zamknij galerię.</p>
+  </dialog>
 </body>
 
 </html>

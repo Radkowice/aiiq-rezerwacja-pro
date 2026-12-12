@@ -538,6 +538,10 @@ main:has(> #bookingApp.front-modern-booking) { width: 100%; min-width: 0; }
   border-bottom: 1px solid var(--modern-border);
 }
 #bookingApp.front-modern-booking .front-modern-brand #frontLogo { display: block; margin: 0; width: 205px; height: 68px; max-width: 100%; max-height: 90px; object-fit: contain; }
+/* Desktop: wyrównanie obrazu logo do lewej krawędzi jego ramki. */
+@media (min-width: 900px) {
+  #bookingApp.front-modern-booking .front-modern-brand #frontLogo { object-position: left center; }
+}
 #bookingApp.front-modern-booking .front-modern-brand #frontLogo[hidden] { display: none !important; }
 #bookingApp.front-modern-booking .front-modern-brand-name { font-size: 25px; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
 #bookingApp.front-modern-booking .front-modern-brand-caption { display: grid; gap: 3px; margin-left: auto; text-align: right; min-width: 0; }

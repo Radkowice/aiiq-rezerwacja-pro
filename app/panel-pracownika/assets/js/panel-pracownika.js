@@ -1570,7 +1570,48 @@
     }
   }
 
+  // Motyw to wyłącznie lokalna preferencja wizualna, nie stan sesji.
+  const EMPLOYEE_THEME_COOKIE = 'aiiq_staff_theme';
+
+  function readEmployeeTheme() {
+    try {
+      const prefix = EMPLOYEE_THEME_COOKIE + '=';
+      const matches = document.cookie.split(';').map(part => part.trim())
+        .filter(part => part.startsWith(prefix));
+      // Nie akceptujemy nieznanych wartości ani niejednoznacznych duplikatów.
+      return matches.length === 1 && matches[0] === prefix + 'dark' ? 'dark' : 'light';
+    } catch (error) {
+      return 'light';
+    }
+  }
+
+  function applyEmployeeTheme(theme, toggle) {
+    // Do DOM trafia wyłącznie jedna z dwóch stałych wartości.
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    document.body.dataset.employeeTheme = normalized;
+    if (toggle) toggle.setAttribute('aria-checked', String(normalized === 'dark'));
+    return normalized;
+  }
+
+  function initEmployeeTheme() {
+    const toggle = getElement('employeeThemeToggle');
+    let theme = applyEmployeeTheme(readEmployeeTheme(), toggle);
+    if (!toggle) return;
+    toggle.addEventListener('click', () => {
+      theme = applyEmployeeTheme(theme === 'dark' ? 'light' : 'dark', toggle);
+      try {
+        // Bez Domain: ciasteczko host-only. Brak identyfikatorów i tokenów.
+        document.cookie = EMPLOYEE_THEME_COOKIE + '=' + theme
+          + '; Max-Age=31536000; Path=/panel-pracownika/; Secure; SameSite=Lax';
+      } catch (error) {
+        // Gdy zapis jest zablokowany, motyw działa nadal w bieżącym dokumencie.
+      }
+    });
+    toggle.hidden = false;
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
+    initEmployeeTheme();
     const logoutBtn = getElement('employeeLogoutBtn');
     const refreshBtn = getElement('employeeRefreshBookingsBtn');
     const blocksRefreshBtn = getElement('employeeRefreshBlocksBtn');

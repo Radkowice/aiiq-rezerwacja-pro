@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/favicon.png">
   <title>Panel personelu</title>
-  <link rel="stylesheet" href="/panel-pracownika/assets/css/panel-pracownika.css?v=20261110-menu-1">
+  <link rel="stylesheet" href="/panel-pracownika/assets/css/panel-pracownika.css?v=20261206-personel-2">
   <link rel="stylesheet" href="/assets/css/app-footer.css">
 </head>
 <body class="employee-panel-body">
@@ -33,17 +33,17 @@
       </div>
 
       <nav class="employee-panel-tabs" aria-label="Zakładki panelu personelu">
-        <button type="button" class="employee-panel-tab is-active" data-panel-tab="reservations">
+        <button type="button" class="employee-panel-tab is-active" data-panel-tab="reservations" aria-label="Moje rezerwacje">
           <span class="employee-panel-tab-label">Moje rezerwacje</span>
-          <span class="employee-panel-tab-icon" aria-hidden="true">&#128197;</span>
+          <span class="employee-panel-tab-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h2m4 0h2"/></svg></span>
         </button>
-        <button type="button" class="employee-panel-tab" data-panel-tab="blocks">
+        <button type="button" class="employee-panel-tab" data-panel-tab="blocks" aria-label="Moje blokady">
           <span class="employee-panel-tab-label">Moje blokady</span>
-          <span class="employee-panel-tab-icon" aria-hidden="true">&#128683;</span>
+          <span class="employee-panel-tab-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m6 3 6 6m0-6-6 6"/></svg></span>
         </button>
-        <button type="button" class="employee-panel-tab" data-panel-tab="information">
+        <button type="button" class="employee-panel-tab" data-panel-tab="information" aria-label="Informacje">
           <span class="employee-panel-tab-label">Informacje</span>
-          <span class="employee-panel-tab-icon" aria-hidden="true">&#8505;</span>
+          <span class="employee-panel-tab-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span>
         </button>
       </nav>
     </aside>
@@ -73,9 +73,17 @@
           </div>
         </div>
 
-        <button type="button" class="employee-panel-logout" id="employeeLogoutBtn">
-          Wyloguj
-        </button>
+        <div class="employee-topbar-actions">
+          <!-- Preferencja wizualna, niezależna od sesji i ustawień firmy. -->
+          <button type="button" id="employeeThemeToggle" class="employee-theme-toggle"
+                  role="switch" aria-checked="false" hidden>
+            <span>Tryb ciemny</span>
+            <span class="employee-theme-track" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="employee-panel-logout" id="employeeLogoutBtn">
+            Wyloguj
+          </button>
+        </div>
       </header>
 
       <main class="employee-panel-content">
@@ -354,7 +362,7 @@
     </div>
   </div>
 
-  <script src="/panel-pracownika/assets/js/panel-pracownika.js?v=20261110-menu-1"></script>
+  <script src="/panel-pracownika/assets/js/panel-pracownika.js?v=20261206-personel-2"></script>
   <script src="/assets/js/app-footer.js" defer></script>
 </body>
 </html>

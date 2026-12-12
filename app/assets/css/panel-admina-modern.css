@@ -1,0 +1,230 @@
+/* AI-IQ Rezerwia — warstwa prezentacji v3.
+   Wyłącznie motywy jasny i szary panelu. Istniejące klasy, blokady planów,
+   mechanizmy JS, ustawienia kolorów klienta oraz motyw ciemny pozostają zachowane. */
+body:is(.theme-light,.theme-gray) .admin-page {
+  --color-bg:#f3f6fb; --color-card:#fff; --color-card-soft:#f7f9fc;
+  --color-surface-elevated:#fff; --color-surface-subtle:#f0f4fa; --color-surface-sunken:#e8eef6;
+  --color-text:#172033; --color-muted:#52647a; --color-border:#dfe6f0; --color-border-strong:#bdcadd;
+  --color-primary:#2455c7; --color-primary-hover:#1d439d; --color-primary-soft:#e8f0ff; --color-primary-text:#fff;
+  --color-input-bg:var(--color-card); --color-input-border:#bdcadd;
+  --color-focus-ring:rgba(36,85,199,.22); --shadow-main:0 2px 6px rgba(27,48,80,.06);
+  --admin-card-padding:16px; --admin-section-gap:16px; --admin-card-radius:12px; --admin-input-radius:8px;
+  --admin-control-height:40px; --admin-font-size:14px; --admin-heading-weight:650;
+  background:var(--color-bg); padding:12px 16px; font-size:14px;
+}
+body.theme-gray .admin-page {
+  --color-bg:#b8c1cc; --color-card:#d2d9e1; --color-card-soft:#c7d0da;
+  --color-surface-elevated:#d9dfe6; --color-surface-subtle:#c7d0da; --color-surface-sunken:#adb8c5;
+  /* RC1-03: kontrast aktywnych przełączników na szarych powierzchniach. */
+  --aiiq-switch-off-bg:#526174; --aiiq-switch-off-border:#526174; --aiiq-switch-on-bg:#12623c;
+  --color-border:#7f8b99; --color-border-strong:#5f6d7e; --color-input-border:#7f8b99;
+}
+/* Ten sam breakpoint 1100px co initSidebar(). Nie zmieniamy logiki menu. */
+body:is(.theme-light,.theme-gray) .admin-page .admin-layout {gap:16px;}
+@media (min-width:1101px) {
+  body:is(.theme-light,.theme-gray) .admin-page .admin-layout {grid-template-columns:234px minmax(0,1fr);}
+  body:is(.theme-light,.theme-gray) .admin-page .admin-layout.sidebar-collapsed {grid-template-columns:64px minmax(0,1fr);}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar {top:12px;}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar.collapsed {padding:8px;}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar.collapsed .sidebar-toggle {width:44px;min-width:44px;}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar.collapsed .menu-item {padding:10px 0;justify-content:center;}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar.collapsed .sidebar-menu {gap:4px;}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar.collapsed .menu-item:nth-child(5), body:is(.theme-light,.theme-gray) .admin-page .sidebar.collapsed .menu-item:nth-child(9) {margin-top:8px;}
+}
+body:is(.theme-light,.theme-gray) .admin-page .sidebar {padding:12px;}
+body:is(.theme-light,.theme-gray) .admin-page .sidebar-header {margin-bottom:12px;}
+body:is(.theme-light,.theme-gray) .admin-page .sidebar-menu {gap:4px;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item {flex-direction:row-reverse;justify-content:flex-end;min-height:40px;padding:9px 10px;text-align:left;gap:10px;font-size:13px;border-radius:8px;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item .label {min-width:0;overflow-wrap:anywhere;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item .icon {flex:0 0 20px;display:grid;place-items:center;}
+/* RC1-01: HTML span[hidden] chroni przed podwójną ikoną także bez nowego CSS. */
+svg.aiiq-modern-menu-icon {display:none;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item .aiiq-modern-menu-icon-wrap[hidden] {display:contents;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item .aiiq-legacy-icon {display:none;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item .aiiq-modern-menu-icon {display:block;width:19px;height:19px;}
+body:is(.theme-light,.theme-gray) .admin-page .menu-item:nth-child(5), body:is(.theme-light,.theme-gray) .admin-page .menu-item:nth-child(9) {margin-top:12px;}
+body:is(.theme-light,.theme-gray) .admin-page .sidebar-account-summary {padding-top:12px;margin-top:18px;}
+body:is(.theme-light,.theme-gray) .admin-page .sidebar-account-value {font-weight:600;}
+body:is(.theme-light,.theme-gray) .admin-page .topbar {padding:8px 16px;margin-bottom:16px;min-height:66px;gap:12px;}
+body:is(.theme-light,.theme-gray) .admin-page .topbar-left {display:flex;align-items:center;gap:12px;min-width:0;}
+body:is(.theme-light,.theme-gray) .admin-page .topbar-left > p {font-size:12px;margin:0;}
+body:is(.theme-light,.theme-gray) .admin-page .topbar-brand {padding:2px 6px;border-radius:8px;flex-shrink:0;}
+body:is(.theme-light,.theme-gray) .admin-page .topbar-brand img {width:120px;height:auto;}
+body:is(.theme-light,.theme-gray) .admin-page .topbar-actions {flex:0 0 auto;gap:8px;}
+body:is(.theme-light,.theme-gray) .admin-page .admin-notifications-toggle {width:38px;height:38px;}
+body:is(.theme-light,.theme-gray) .admin-page .logout-btn {min-height:38px;}
+body:is(.theme-light,.theme-gray) .admin-page .main-content {background:var(--color-bg);}
+/* Wspólne karty i formularze, bez zmieniania reguł widoczności i uprawnień. */
+body:is(.theme-light,.theme-gray) .admin-page .panel-card:not([data-section="rezerwacje"]) {padding:18px;border-radius:12px;}
+body:is(.theme-light,.theme-gray) .admin-page .panel-header {gap:12px;margin-bottom:16px;}
+body:is(.theme-light,.theme-gray) .admin-page .panel-header h2 {font-size:24px;font-weight:700;letter-spacing:-.4px;}
+body:is(.theme-light,.theme-gray) .admin-page .panel-header p {color:var(--color-muted);font-size:13px;}
+body:is(.theme-light,.theme-gray) .admin-page :is(.settings-card,.account-card,.admin-card,.service-payments-card,.integration-card,.admin-info-card,.legal-card,.personel-card) {border-radius:12px;box-shadow:var(--shadow-xs)!important;}
+body:is(.theme-light,.theme-gray) .admin-page :is(.settings-card,.account-card,.admin-card,.service-payments-card,.integration-card,.admin-info-card,.legal-card,.personel-card) h3 {font-weight:650;font-size:17px;}
+body:is(.theme-light,.theme-gray) .admin-page :is(.settings-desc,.settings-help,.personel-muted,.account-help,.service-payments-desc,.admin-info-desc) {line-height:1.55;}
+body:is(.theme-light,.theme-gray) .admin-page :is(.btn,.refresh-btn,.save-btn) {min-height:38px;max-width:100%;border-radius:8px;white-space:normal;line-height:1.35;}
+body:is(.theme-light,.theme-gray) .admin-page :is(.btn-primary,.save-btn,#save-smtp-settings-btn,#save-email-settings-btn,#save-staff-email-template-btn,#save-payu-settings-btn,#seo-google-save-btn,#save-legal-documents-btn,#save-settings-btn,#save-company-btn,#save-branding-btn,#save-reservations-style-btn,#save-front-style-btn,#save-form-fields-btn) {background:var(--color-primary)!important;color:var(--color-primary-text)!important;border-color:var(--color-primary)!important;}
+body:is(.theme-light,.theme-gray) .admin-page :is(.btn-primary,.save-btn,#save-smtp-settings-btn,#save-email-settings-btn,#save-staff-email-template-btn,#save-payu-settings-btn,#seo-google-save-btn,#save-legal-documents-btn,#save-settings-btn,#save-company-btn,#save-branding-btn,#save-reservations-style-btn,#save-front-style-btn,#save-form-fields-btn):hover:not(:disabled) {background:var(--color-primary-hover)!important;}
+body:is(.theme-light,.theme-gray) .admin-page :is(button,input,select,textarea):focus-visible {outline:2px solid var(--color-primary);outline-offset:2px;}
+/* Przełączniki: biała lista konkretnych istniejących pól, nie wszystkie checkboxy.
+   Wygląd nie zmienia checked, disabled, change, potwierdzeń ani zapisu. */
+body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox) {
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;
+  flex:0 0 42px;width:42px!important;min-width:42px!important;max-width:42px!important;height:24px!important;min-height:24px;
+  padding:0!important;margin:0 5px 0 0!important;vertical-align:middle;border:1px solid var(--aiiq-switch-off-border,#71839a)!important;
+  background:var(--aiiq-switch-off-bg,#8191a6)!important;border-radius:999px!important;cursor:pointer;transition:background .15s ease;
+}
+body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox)::after {content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .15s ease;}
+body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox):checked {background:var(--aiiq-switch-on-bg,#197c4c)!important;border-color:var(--aiiq-switch-on-bg,#197c4c)!important;}
+body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox):checked::after {transform:translateX(18px);}
+body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox):disabled {opacity:.55;cursor:not-allowed;}
+@media (forced-colors:active) {
+  body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox) {appearance:auto;-webkit-appearance:auto;width:20px!important;min-width:20px!important;max-width:20px!important;height:20px!important;min-height:20px;flex:0 0 20px;background:Canvas!important;border-color:CanvasText!important;border-radius:3px!important;}
+  body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox)::after {display:none;}
+}
+/* UI-01: flex-basis nie może wymuszać wysokości w kontenerze kolumnowym;
+   auto zachowuje także natywne wymiary w trybie forced-colors. */
+body:is(.theme-light,.theme-gray) .admin-page .integration-switch input[type="checkbox"]:is(#google-calendar-enabled,#payu-enabled) {flex:0 0 auto;}
+/* Kolory rezerwacji pochodzą z auth.js i istniejącego arkusza rezerwacji. Nie nadpisujemy palety ani promienia klienta. */
+body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] {border:0!important;box-shadow:none;padding:0;}
+body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .admin-calendar-status-card {padding:16px;margin-bottom:16px;}
+body:is(.theme-light,.theme-gray) .admin-page .calendar-status-content {gap:16px;}
+body:is(.theme-light,.theme-gray) .admin-page .calendar-status-text h3 {font-size:16px;font-weight:650;}
+body:is(.theme-light,.theme-gray) .admin-page .calendar-status-text p {font-size:13px;}
+body:is(.theme-light,.theme-gray) .admin-page .calendar-status-toggle {background:transparent;border:0;padding:4px 0;}
+body:is(.theme-light,.theme-gray) .admin-page .calendar-status-control {gap:10px;}
+body:is(.theme-light,.theme-gray) .admin-page .calendar-status-control .admin-inline-message:empty {display:none;}
+body:is(.theme-light,.theme-gray) .admin-page .dashboard-cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px;}
+body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .dash-card {min-width:0;min-height:94px;padding:15px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative;border-left:4px solid var(--reservations-border-color)!important;}
+/* UI-03: akcenty wyłącznie dla istniejącej domyślnej palety. */
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .dash-card:nth-child(1) {border-left-color:#2455c7!important;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .dash-card:nth-child(2) {border-left-color:#7140bb!important;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .dash-card:nth-child(3) {border-left-color:#b56b0b!important;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .dash-card:nth-child(4) {border-left-color:#197c4c!important;}
+body:is(.theme-light,.theme-gray) .admin-page .dash-title {font-size:12px;font-weight:600;}
+body:is(.theme-light,.theme-gray) .admin-page .dash-value {font-size:28px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;}
+body:is(.theme-light,.theme-gray) .admin-page #stat-system {font-size:clamp(16px,1.8vw,25px);}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] #stat-system[style*="rgb(22, 163, 74)"] {color:#166534!important;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] #stat-system[style*="rgb(245, 158, 11)"] {color:#92400e!important;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] #stat-system[style*="rgb(220, 38, 38)"] {color:#b42318!important;}
+/* Filtry generowane przez istniejący initBookingFilters i wiersze z renderera JS. */
+body:is(.theme-light,.theme-gray) .admin-page .booking-view-toolbar {margin:0;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,300px);gap:10px;align-items:center;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-view-top {gap:8px;align-items:center;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-view-tabs {gap:4px;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-search-tools {width:100%;min-width:0;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-search-field {min-width:0;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-retention-info {grid-column:1/-1;padding:0;font-size:12px;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-view-btn, body:is(.theme-light,.theme-gray) .admin-page .booking-history-download-btn, body:is(.theme-light,.theme-gray) .admin-page .booking-search-clear {font-size:12px;min-height:36px;padding:7px 10px;border-radius:7px;box-shadow:none;white-space:normal;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .booking-view-btn.active {background:var(--color-primary)!important;color:#fff!important;border-color:var(--color-primary);box-shadow:none;}
+body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .table-wrap {border-radius:var(--reservations-radius);box-shadow:var(--shadow-xs);}
+body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table {min-width:930px;border-collapse:collapse;border-spacing:0;table-layout:auto;}
+body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table thead th {font-size:12px;font-weight:650;padding:12px 10px;}
+/* UI-04: własny kolor tekstu nagłówka wyliczany przez auth.js. */
+body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .rezerwacje-table thead th {color:var(--reservations-header-text-color)!important;}
+body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table :is(th,td).col-service {min-width:180px;}
+body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table :is(th,td).col-actions {min-width:180px;}
+body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row td {background:var(--reservations-table-color);border:0;border-bottom:1px solid var(--reservations-border-color);border-radius:0;padding:14px 10px;box-shadow:none;overflow-wrap:anywhere;}
+body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row:hover td {background:color-mix(in srgb,var(--reservations-table-color) 93%,var(--reservations-header-color));}
+body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row:last-child td {border-bottom:0;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:none;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-actions button {width:auto;min-width:0;max-width:100%;min-height:33px;height:auto;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3;padding:6px 9px;border-radius:7px;font-size:11.5px;}
+body:is(.theme-light,.theme-gray) .admin-page .booking-actions button[data-booking-action="change-staff"] {background:var(--color-info-bg);color:var(--color-info-text);border:1px solid var(--color-info-border);}
+body:is(.theme-light,.theme-gray) .admin-page .booking-actions button[data-booking-action="detach-staff"] {background:var(--color-warning-bg);color:var(--color-warning-text);border:1px solid var(--color-warning-border);}
+body:is(.theme-light,.theme-gray) .admin-page .payment-badge {border-radius:7px;box-shadow:none;}
+body:is(.theme-light,.theme-gray) .admin-page .footer {margin-top:16px;padding:10px;background:transparent;border:0;}
+@media (max-width:1400px) {
+  body:is(.theme-light,.theme-gray) .admin-page .booking-view-toolbar {grid-template-columns:1fr;}
+  body:is(.theme-light,.theme-gray) .admin-page .booking-search-tools {max-width:500px;}
+}
+@media (max-width:1250px) {
+  body:is(.theme-light,.theme-gray) .admin-page .dashboard-cards {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:1100px) {
+  body:is(.theme-light,.theme-gray) .admin-page .admin-layout, body:is(.theme-light,.theme-gray) .admin-page .admin-layout.sidebar-collapsed {grid-template-columns:minmax(0,1fr);}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar {top:0;padding:16px;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar {flex-direction:row;align-items:center;flex-wrap:wrap;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-left {width:auto;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-actions {width:auto;}
+}
+@media (max-width:768px) {
+  body:is(.theme-light,.theme-gray) .admin-page .topbar {padding:8px 12px;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-left {flex:1;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-left > p {display:none;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-brand-row {justify-content:flex-start;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-brand {margin-inline:0;}
+  body:is(.theme-light,.theme-gray) .admin-page .sidebar-mobile-trigger {position:static;width:40px;height:40px;min-width:40px;}
+  body:is(.theme-light,.theme-gray) .admin-page .logout-btn {width:auto;}
+  body:is(.theme-light,.theme-gray) .admin-page .admin-notifications-dropdown {position:fixed;top:78px;left:auto;right:12px;width:min(360px,calc(100vw - 24px));}
+  body:is(.theme-light,.theme-gray) .admin-page .panel-card:not([data-section="rezerwacje"]) {padding:12px;}
+  body:is(.theme-light,.theme-gray) .admin-page .panel-header h2 {font-size:22px;}
+  body:is(.theme-light,.theme-gray) .admin-page .calendar-status-content {flex-direction:column;align-items:flex-start;}
+  body:is(.theme-light,.theme-gray) .admin-page .booking-view-toolbar {padding:10px;}
+  body:is(.theme-light,.theme-gray) .admin-page .booking-view-tabs {grid-template-columns:repeat(2,minmax(0,1fr));}
+  body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table {min-width:0;}
+  body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table :is(th,td):is(.col-service,.col-actions) {min-width:0;}
+  body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:var(--reservations-card-color);box-shadow:none;padding:10px;}
+  body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row td {border:0;border-bottom:1px solid var(--reservations-border-color);border-radius:0;padding:8px;text-align:left;align-items:flex-start;box-shadow:none;min-width:0;}
+  body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row td:is(.col-name,.col-contact,.col-actions) {grid-column:1/-1;}
+  body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row td::before {text-align:left;border:0;padding:0;font-size:10px;}
+  body:is(.theme-light,.theme-gray) .admin-page .booking-actions {justify-content:flex-start;margin:0;}
+  body:is(.theme-light,.theme-gray) .admin-page .booking-staff-name, body:is(.theme-light,.theme-gray) .admin-page .payment-badge {margin-left:0;margin-right:0;}
+  body:is(.theme-light,.theme-gray) .admin-page .booking-service-name, body:is(.theme-light,.theme-gray) .admin-page .booking-term-date, body:is(.theme-light,.theme-gray) .admin-page .booking-term-time {text-align:left;}
+}
+@media (max-width:520px) {
+  body:is(.theme-light,.theme-gray) .admin-page {padding:8px;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar {gap:6px;min-height:60px;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-brand img {width:104px;}
+  body:is(.theme-light,.theme-gray) .admin-page .topbar-actions {gap:5px;}
+  body:is(.theme-light,.theme-gray) .admin-page .logout-btn {font-size:12px;padding:6px 9px;}
+  body:is(.theme-light,.theme-gray) .admin-page .dashboard-cards {gap:8px;}
+  body:is(.theme-light,.theme-gray) .admin-page .panel-card[data-section="rezerwacje"] .dash-card {padding:12px;min-height:84px;}
+  body:is(.theme-light,.theme-gray) .admin-page .dash-value {font-size:25px;}
+  body:is(.theme-light,.theme-gray) .admin-page .calendar-status-control {justify-content:flex-start;}
+  body:is(.theme-light,.theme-gray) .admin-page .form-row {grid-template-columns:minmax(0,1fr);}
+}
+@media (prefers-reduced-motion:reduce) {
+  body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox), body:is(.theme-light,.theme-gray) .admin-page input[type="checkbox"]:is(#calendar-enabled-toggle,#block-saturdays,#block-sundays,#block-holidays,#personel-is-active,#global-service-payment-required,#service-reschedule-enabled,#service-payments-enabled,#service-is-active,#service-visible-on-front,#google-calendar-enabled,#payu-enabled,#seo-google-indexing-enabled,#legal-is-enabled,#toggle-phone-field,#toggle-notes-field,.personel-day-checkbox)::after {transition:none;}
+}
+
+/* Główna akcja kalendarza — akcent tylko w domyślnej palecie rezerwacji. */
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page #save-calendar-enabled-btn {background:var(--color-primary)!important;color:var(--color-primary-text)!important;border-color:var(--color-primary)!important;}
+html[style*="--reservations-bg-color: #e5ebf2" i][style*="--reservations-card-color: #f8fafc" i][style*="--reservations-table-color: #eef2f7" i][style*="--reservations-header-color: #cbd5e1" i][style*="--reservations-border-color: #94a3b8" i] body:is(.theme-light,.theme-gray) .admin-page #save-calendar-enabled-btn:hover:not(:disabled) {background:var(--color-primary-hover)!important;}
+
+/* Dwa istniejące pola usług mają siatkę o kolumnie 18 px; zwiększamy wyłącznie ich kolumnę. */
+body:is(.theme-light,.theme-gray) .admin-page .service-payments-form-grid .service-payments-check:has(> input:is(#service-is-active,#service-visible-on-front)) {grid-template-columns:42px minmax(0,1fr);}
+
+/* V3: linie kolumn w kolorze ramek wybranym przez administratora.
+   Nie dodajemy separatorów do wierszy szczegółów ani kart mobilnych. */
+@media (min-width:769px) {
+  body:is(.theme-light,.theme-gray) .admin-page .rezerwacje-table thead th + th,
+  body:is(.theme-light,.theme-gray) .admin-page #bookingList tr.booking-row td + td {
+    border-left:1px solid var(--reservations-border-color);
+  }
+  /* Przy wyłączonych płatnościach ukryta kolumna pozostaje ukryta. */
+}
+/* V3: wspólny rozmiar i kolor trzech przycisków odświeżania modułów.
+   !important tylko dla geometrii nadpisywanej przez istniejący JS usług. */
+body:is(.theme-light,.theme-gray) .admin-page :is(#refreshBtn,#admin-block-refresh-btn,#service-payments-refresh-btn) {
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto!important;width:144px!important;min-width:0!important;max-width:100%!important;
+  height:40px;min-height:40px;padding:6px 12px;margin-left:auto!important;
+  border:1px solid var(--color-border-strong);border-radius:8px;
+  background:var(--color-card);color:var(--color-primary);font-size:13px;font-weight:600;
+  line-height:1.2;white-space:nowrap;box-shadow:none;
+}
+body:is(.theme-light,.theme-gray) .admin-page :is(#refreshBtn,#admin-block-refresh-btn,#service-payments-refresh-btn):hover:not(:disabled) {
+  background:var(--color-primary-soft);border-color:var(--color-primary);color:var(--color-primary);
+}
+body:is(.theme-light,.theme-gray) .admin-page :is(#refreshBtn,#admin-block-refresh-btn,#service-payments-refresh-btn):disabled {opacity:.6;cursor:not-allowed;}
+
+/* UI-05: respektowanie natywnego hidden, bez zmian stanu disabled. */
+body:is(.theme-light,.theme-gray) .admin-page :is(#personel-delete-btn,#personel-resend-invite-btn)[hidden] {
+  display: none !important;
+}
+/* UI-07: długie dane personelu nie rozszerzają siatki przypisań. */
+body:is(.theme-light,.theme-gray) .admin-page .service-staff-item > span {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* RC1-04: nie nadpisuj hidden na elementach z wymuszonym display w RC1. */
+body:is(.theme-light,.theme-gray) .admin-page :is(.menu-item .icon,.topbar-left,.dash-card,#refreshBtn)[hidden] {display:none!important;}

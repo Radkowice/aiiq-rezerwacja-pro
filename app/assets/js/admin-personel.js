@@ -464,8 +464,9 @@
       html: `
         <div class="staff-delete-modal">
           <p>
-            Ta operacja usunie pracownika z systemu. Historyczne rezerwacje nie blokują usunięcia,
-            ale tej operacji nie można cofnąć.
+            Ta operacja jest nieodwracalna. Usunięcie nie jest dozwolone, gdy pracownik
+            ma powiązane rezerwacje (również historyczne). W takiej sytuacji
+            dezaktywuj pracownika, aby zachować historię rezerwacji.
           </p>
           <ul>
             <li>Pracownik: <strong>${escapeHtml(selected.display_name || 'bez nazwy')}</strong></li>
@@ -501,6 +502,13 @@
     if (reason === 'staff_has_future_bookings' || (data && data.has_future_bookings)) {
       return {
         message: 'Ten pracownik ma zaplanowane rezerwacje. Najpierw zmień obsługę tych terminów albo anuluj rezerwacje.',
+        icon: '📅',
+      };
+    }
+
+    if (reason === 'staff_has_booking_history') {
+      return {
+        message: 'Pracownik ma historię rezerwacji. Nie usuwaj go — zachowaj profil jako nieaktywny.',
         icon: '📅',
       };
     }
